@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/</loc>
+    <loc>https://studio.sajivjess.dev/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/agency-partnerships/</loc>
+    <loc>https://studio.sajivjess.dev/agency-partnerships/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/ai-automation/</loc>
+    <loc>https://studio.sajivjess.dev/ai-automation/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/computer-vision/</loc>
+    <loc>https://studio.sajivjess.dev/computer-vision/</loc>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/work/kaaval-ai.html</loc>
+    <loc>https://studio.sajivjess.dev/work/kaaval-ai.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/work/npsh-developers.html</loc>
+    <loc>https://studio.sajivjess.dev/work/npsh-developers.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/work/pathrose-marine.html</loc>
+    <loc>https://studio.sajivjess.dev/work/pathrose-marine.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/work/offline-rag.html</loc>
+    <loc>https://studio.sajivjess.dev/work/offline-rag.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/work/victim-locator.html</loc>
+    <loc>https://studio.sajivjess.dev/work/victim-locator.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/work/museflow.html</loc>
+    <loc>https://studio.sajivjess.dev/work/museflow.html</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sajivjess-freelancer.netlify.app/llms.txt</loc>
+    <loc>https://studio.sajivjess.dev/llms.txt</loc>
     <priority>0.6</priority>
   </url>
 </urlset>

@@ -26,4 +26,4 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
-Sitemap: https://sajivjess-freelancer.netlify.app/sitemap.xml
+Sitemap: https://studio.sajivjess.dev/sitemap.xml
