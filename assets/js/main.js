@@ -204,12 +204,18 @@
 
   const tryNetlifyForms = async (targetForm, formData) => {
     const host = window.location.hostname;
-    if (!host || host === "localhost" || host === "127.0.0.1" || !targetForm.hasAttribute("data-netlify")) {
+    const formName =
+      targetForm.getAttribute("name") ||
+      targetForm.querySelector('input[name="form-name"]')?.value ||
+      "";
+    // Note: Netlify removes data-netlify="true" from HTML during build processing,
+    // so detect active forms via form-name rather than data-netlify in DOM.
+    if (!host || host === "localhost" || host === "127.0.0.1" || !formName) {
       return false;
     }
     try {
       const params = new URLSearchParams();
-      params.append("form-name", targetForm.getAttribute("name") || "project-enquiry");
+      params.append("form-name", formName);
       formData.forEach((v, k) => {
         if (k !== "form-name") params.append(k, String(v));
       });
@@ -222,7 +228,13 @@
         },
         7000
       );
-      return response.ok;
+      if (!response.ok) return false;
+      const bodyText = await response.text().catch(() => "");
+      // Avoid false-positive if a non-Netlify host serves the homepage HTML back to POST /
+      if (bodyText.includes('id="contactForm"') || bodyText.includes("id='contactForm'")) {
+        return false;
+      }
+      return true;
     } catch (_) {
       return false;
     }
