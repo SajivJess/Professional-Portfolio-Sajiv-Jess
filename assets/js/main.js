@@ -114,13 +114,161 @@
   }
 
   // ------------------------------------------
-  // 4. DIRECT EMAIL ENQUIRY HANDLER (FormSubmit -> sajiv2580@gmail.com + Netlify Forms backup)
+  // 4. DIRECT EMAIL ENQUIRY HANDLER (Gmail Function -> Netlify Forms / FormSubmit w/ Timeout + Mailto Fallback)
   // ------------------------------------------
   const form = document.getElementById("contactForm");
   const formWrapper = document.getElementById("contactFormWrapper");
   const thankYou = document.getElementById("thankYou");
   const formError = document.getElementById("formError");
   const resetBtn = document.getElementById("sendAnotherBtn");
+
+  const fetchWithTimeout = async (url, options, timeoutMs = 8000) => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      return await fetch(url, { ...options, signal: controller.signal });
+    } finally {
+      window.clearTimeout(timer);
+    }
+  };
+
+  const buildMailtoHref = (payload) => {
+    const subject = payload._subject || "New Engineering Enquiry — studio.sajivjess.dev";
+    const lines = [
+      `Name: ${payload.name || ""}`,
+      `Email: ${payload.email || ""}`,
+      payload.company ? `Company: ${payload.company}` : "",
+      payload.website ? `Website: ${payload.website}` : "",
+      payload.service ? `Service: ${payload.service}` : "",
+      payload.budget ? `Budget: ${payload.budget} (${payload.currency || "USD"})` : "",
+      payload.timeline ? `Timeline: ${payload.timeline}` : "",
+      payload.phone ? `Phone / WhatsApp: ${payload.phone}` : "",
+      "",
+      "Project Brief:",
+      payload.message || "",
+    ].filter((line, idx, arr) => line !== "" || (idx > 0 && arr[idx - 1] !== ""));
+
+    return `mailto:sajiv2580@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+  };
+
+  const firstSuccess = (promises) =>
+    new Promise((resolve) => {
+      if (!promises.length) {
+        resolve(false);
+        return;
+      }
+      let remaining = promises.length;
+      let resolved = false;
+      promises.forEach((p) => {
+        Promise.resolve(p)
+          .then((ok) => {
+            if (ok && !resolved) {
+              resolved = true;
+              resolve(true);
+            }
+          })
+          .catch(() => {})
+          .finally(() => {
+            remaining -= 1;
+            if (remaining === 0 && !resolved) {
+              resolve(false);
+            }
+          });
+      });
+    });
+
+  const tryDirectEmailFunction = async (payload) => {
+    if (!window.location.protocol.startsWith("http")) return false;
+    try {
+      const response = await fetchWithTimeout(
+        "/.netlify/functions/contact",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        },
+        9000
+      );
+      if (!response.ok) return false;
+      const result = await response.json().catch(() => null);
+      return Boolean(result && result.success === true);
+    } catch (_) {
+      return false;
+    }
+  };
+
+  const tryNetlifyForms = async (targetForm, formData) => {
+    const host = window.location.hostname;
+    if (!host || host === "localhost" || host === "127.0.0.1" || !targetForm.hasAttribute("data-netlify")) {
+      return false;
+    }
+    try {
+      const params = new URLSearchParams();
+      params.append("form-name", targetForm.getAttribute("name") || "project-enquiry");
+      formData.forEach((v, k) => {
+        if (k !== "form-name") params.append(k, String(v));
+      });
+      const response = await fetchWithTimeout(
+        "/",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString(),
+        },
+        7000
+      );
+      return response.ok;
+    } catch (_) {
+      return false;
+    }
+  };
+
+  const tryFormSubmitAjax = async (endpoint, payload) => {
+    if (!endpoint) return false;
+    try {
+      const ajaxEndpoint =
+        endpoint.includes("formsubmit.co/") && !endpoint.includes("/ajax/")
+          ? endpoint.replace("formsubmit.co/", "formsubmit.co/ajax/")
+          : endpoint;
+      const response = await fetchWithTimeout(
+        ajaxEndpoint,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        },
+        8000
+      );
+      if (!response.ok) return false;
+      const result = await response.json().catch(() => null);
+      return !result || result.success === true || result.success === "true";
+    } catch (_) {
+      return false;
+    }
+  };
+
+  const showFallbackError = (errorEl, payload) => {
+    if (!errorEl) return;
+    errorEl.textContent = "";
+    const msg = document.createElement("div");
+    msg.textContent =
+      "Unable to deliver automatically within 8 seconds. Your details are intact — click below to send in one click via your email app, or email sajiv2580@gmail.com directly.";
+    const link = document.createElement("a");
+    link.className = "form-error-mailto";
+    link.href = buildMailtoHref(payload);
+    link.textContent = "Open pre-filled email to sajiv2580@gmail.com →";
+    errorEl.appendChild(msg);
+    errorEl.appendChild(link);
+    errorEl.classList.add("show");
+  };
 
   if (form && formWrapper && thankYou) {
     let formStarted = false;
@@ -140,7 +288,7 @@
     form.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      // Honeypot check (_honey for FormSubmit, _gotcha compatibility)
+      // Honeypot check (_honey for FormSubmit/Netlify, _gotcha compatibility)
       const honey = form.querySelector('input[name="_honey"], input[name="_gotcha"]');
       if (honey && honey.value.trim() !== "") {
         return;
@@ -172,44 +320,21 @@
       payload._template = "table";
       payload._captcha = "false";
 
-      // Convert standard FormSubmit action URL to its AJAX endpoint
-      const endpoint = form.action.includes("formsubmit.co/") && !form.action.includes("/ajax/")
-        ? form.action.replace("formsubmit.co/", "formsubmit.co/ajax/")
-        : form.action;
+      const formsubmitRaw =
+        form.getAttribute("data-formsubmit") ||
+        (form.action && form.action.includes("formsubmit.co/") ? form.action : "");
 
       try {
-        // Optional parallel Netlify Forms capture when deployed on live domain
-        const host = window.location.hostname;
-        if (host && host !== "localhost" && host !== "127.0.0.1" && form.hasAttribute("data-netlify")) {
-          const netlifyParams = new URLSearchParams();
-          netlifyParams.append("form-name", form.getAttribute("name") || "project-enquiry");
-          formData.forEach((v, k) => netlifyParams.append(k, String(v)));
-          fetch("/", {
-            method: "POST",
-            headers: { "Content-Type": "application/x-www-form-urlencoded" },
-            body: netlifyParams.toString(),
-          }).catch(() => {});
+        let delivered = await tryDirectEmailFunction(payload);
+
+        if (!delivered) {
+          delivered = await firstSuccess([
+            tryNetlifyForms(form, formData),
+            tryFormSubmitAjax(formsubmitRaw, payload),
+          ]);
         }
 
-        const response = await fetch(endpoint, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            Accept: "application/json",
-          },
-          body: JSON.stringify(payload),
-        });
-
-        let result = null;
-        try {
-          result = await response.json();
-        } catch (_) {
-          result = null;
-        }
-
-        const isSuccess = response.ok && (!result || result.success === true || result.success === "true");
-
-        if (isSuccess) {
+        if (delivered) {
           if (typeof window.sjTrack === "function") {
             window.sjTrack("contact_form_success", {
               service: serviceSelect ? serviceSelect.value : "unspecified",
@@ -220,20 +345,10 @@
           thankYou.focus();
           form.reset();
         } else {
-          const errMsg =
-            (result && result.message) ||
-            "Unable to send right now. Your details were kept — please retry or email sajiv2580@gmail.com directly.";
-          if (formError) {
-            formError.textContent = errMsg;
-            formError.classList.add("show");
-          }
+          showFallbackError(formError, payload);
         }
       } catch (_) {
-        if (formError) {
-          formError.textContent =
-            "Network error while sending. Your message is still intact — please retry or email sajiv2580@gmail.com.";
-          formError.classList.add("show");
-        }
+        showFallbackError(formError, payload);
       } finally {
         submitBtn.innerHTML = originalHTML;
         submitBtn.disabled = false;

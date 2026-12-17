@@ -8,3 +8,7 @@ html/
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Node dependencies (reinstalled by Netlify build)
+node_modules/
+npm-debug.log*
