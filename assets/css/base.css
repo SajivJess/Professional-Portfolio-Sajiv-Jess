@@ -469,6 +469,76 @@ code, .mono {
   color: var(--text-muted);
 }
 
+/* Focused Solutions Quick-Access Strip */
+.solutions-strip {
+  padding: 30px 0;
+  background: var(--bg-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.solutions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.solution-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.solution-tile-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.solution-tile-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+}
+
+.solution-tile-arrow {
+  color: var(--text-muted);
+  font-weight: 600;
+  transition: transform 220ms var(--ease-premium), color 220ms ease;
+}
+
+.solution-tile:hover .solution-tile-arrow {
+  transform: translateX(4px);
+  color: var(--gold-primary);
+}
+
+.solution-tile h3 {
+  font-size: 0.98rem;
+  line-height: 1.25;
+  margin-bottom: 4px;
+}
+
+.solution-tile p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
 /* Cards & Grids */
 .grid-3 {
   display: grid;
@@ -1658,7 +1728,8 @@ code, .mono {
   .engagement-grid {
     grid-template-columns: repeat(2, 1fr);
   }
-  .arch-flow {
+  .arch-flow,
+  .solutions-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
@@ -1747,8 +1818,14 @@ code, .mono {
   .form-row,
   .skills-matrix,
   .engagement-grid,
-  .arch-flow {
+  .arch-flow,
+  .solutions-grid {
     grid-template-columns: 1fr;
+  }
+  .solutions-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
   .specialist-card {
     flex-direction: column;

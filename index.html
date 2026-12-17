@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=2">
-  <link rel="stylesheet" href="assets/css/enhancements.css">
+  <link rel="stylesheet" href="assets/css/base.css?v=3">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=2">
 
   <script type="application/ld+json">
   {
@@ -214,6 +214,7 @@
       </a>
       <div class="navbar-center" id="navLinks">
         <a href="#projects">Work</a>
+        <a href="#solutions">Solutions</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
@@ -338,6 +339,61 @@
       </div>
     </section>
 
+    <!-- ===== FOCUSED SOLUTIONS HUB ===== -->
+    <section class="solutions-strip" id="solutions" aria-label="Dedicated solution pages and featured deployment">
+      <div class="container">
+        <div class="solutions-header" data-reveal="up">
+          <span class="section-eyebrow" style="margin-bottom:0;">DEDICATED SOLUTIONS</span>
+          <span style="font-size:0.82rem;color:var(--text-muted);">Direct entry points by engagement type</span>
+        </div>
+        <div class="solutions-grid" data-stagger>
+          <a href="agency-partnerships/index.html" class="solution-tile" data-spotlight data-track="service_interest" data-track-label="solutions_hub_agency">
+            <div class="solution-tile-top">
+              <span class="solution-tile-tag">01 / AGENCIES</span>
+              <span class="solution-tile-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3>Agency Partnerships</h3>
+              <p>NDA-ready white-label FastAPI &amp; AI sprints.</p>
+            </div>
+          </a>
+
+          <a href="ai-automation/index.html" class="solution-tile" data-spotlight data-track="service_interest" data-track-label="solutions_hub_automation">
+            <div class="solution-tile-top">
+              <span class="solution-tile-tag">02 / AUTOMATION</span>
+              <span class="solution-tile-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3>AI Workflow Automation</h3>
+              <p>Citation RAG, OCR &amp; connected ops pipelines.</p>
+            </div>
+          </a>
+
+          <a href="computer-vision/index.html" class="solution-tile" data-spotlight data-track="service_interest" data-track-label="solutions_hub_vision">
+            <div class="solution-tile-top">
+              <span class="solution-tile-tag">03 / EDGE VISION</span>
+              <span class="solution-tile-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3>Computer Vision &amp; Edge AI</h3>
+              <p>Real-time YOLO, ANPR/OCR &amp; RTSP streams.</p>
+            </div>
+          </a>
+
+          <a href="work/kaaval-ai.html" class="solution-tile" data-spotlight data-track="case_study_open" data-track-label="solutions_hub_kaaval">
+            <div class="solution-tile-top">
+              <span class="solution-tile-tag">04 / CASE STUDY</span>
+              <span class="solution-tile-arrow" aria-hidden="true">→</span>
+            </div>
+            <div>
+              <h3>KAAVAL AI Case Study</h3>
+              <p>Police Edge-AI traffic launch · June 2026.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== WHO I WORK WITH ===== -->
     <section class="section" id="audiences">
       <div class="container">
@@ -431,8 +487,8 @@
               <li>Private offline local LLMs (llama.cpp)</li>
             </ul>
             <div class="service-scope">Fixed sprints · Custom pipelines</div>
-            <a href="#contact" class="service-cta" data-select-service="AI Integration & Automation" data-track="service_interest" data-track-label="service_ai_automation">
-              Discuss AI Automation <span class="btn-arrow" aria-hidden="true">→</span>
+            <a href="ai-automation/index.html" class="service-cta" data-track="service_interest" data-track-label="service_ai_automation">
+              Explore AI Automation <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
           </article>
 

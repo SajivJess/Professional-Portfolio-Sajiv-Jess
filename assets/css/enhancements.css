@@ -335,6 +335,7 @@ body::before {
 .audience-card,
 .service-card,
 .specialist-card,
+.solution-tile,
 .project-card,
 .archive-card,
 .exp-card,
@@ -367,6 +368,7 @@ body::before {
 .audience-card:hover,
 .service-card:hover,
 .specialist-card:hover,
+.solution-tile:hover,
 .project-card:hover,
 .archive-card:hover {
   transform: translateY(-5px);
@@ -609,6 +611,7 @@ body::before {
   .audience-card:hover,
   .service-card:hover,
   .specialist-card:hover,
+  .solution-tile:hover,
   .project-card:hover,
   .archive-card:hover {
     transform: none;
