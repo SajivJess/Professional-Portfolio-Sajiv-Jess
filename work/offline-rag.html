@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline RAG Knowledge Assistant Case Study | Sajiv Jess</title>
+  <meta name="description" content="Case study on Sajiv Jess's zero-cloud Offline RAG Knowledge Assistant built with Python, Qdrant, Sentence Transformers e5-small-v2, and llama.cpp quantized GGUF LLMs.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://sajivjess-freelancer.netlify.app/work/offline-rag.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Offline RAG Knowledge Assistant Case Study | Sajiv Jess">
+  <meta property="og:image" content="https://sajivjess-freelancer.netlify.app/assets/images/offline-rag.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/enhancements.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Offline RAG Knowledge Assistant",
+        "applicationCategory": "Private Document Retrieval & Local LLM System",
+        "operatingSystem": "Windows, Linux, macOS (Python)",
+        "codeRepository": "https://github.com/SajivJess/RAG-CHATBOT",
+        "creator": { "@type": "Person", "name": "Sajiv Jess", "url": "https://sajivjess-freelancer.netlify.app/" },
+        "description": "Zero-cloud local PDF and Word Q&A pipeline using Qdrant vector search, SentenceTransformers e5-small-v2, and llama.cpp quantized GGUF models."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sajivjess-freelancer.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://sajivjess-freelancer.netlify.app/#projects" },
+          { "@type": "ListItem", "position": 3, "name": "Offline RAG Assistant", "item": "https://sajivjess-freelancer.netlify.app/work/offline-rag.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects" aria-current="page">Work</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="../index.html#projects">Work</a><span>/</span>
+          <span>Offline RAG Assistant</span>
+        </nav>
+        <span class="status-pill" style="margin-bottom:16px;">Open-Source Prototype · Zero-Cloud Local AI</span>
+        <h1>Offline RAG Assistant — Private Document Intelligence</h1>
+        <p class="subpage-lead">
+          API-free local document Q&amp;A system indexing uploaded PDF and Word files into Qdrant vector storage with Sentence Transformers embeddings and quantized GGUF inference via llama.cpp.
+        </p>
+
+        <div class="case-hero-media">
+          <img src="../assets/images/offline-rag.webp" alt="Offline RAG local document ingestion, vector embedding cluster, and source citation UI" width="1200" height="675" decoding="async">
+        </div>
+
+        <div class="case-meta-bar">
+          <div><span>Category</span><strong>AI Engineering / RAG</strong></div>
+          <div><span>Status</span><strong>Open-Source Prototype</strong></div>
+          <div><span>Role</span><strong>Individual Developer</strong></div>
+          <div><span>Repository</span><strong><a href="https://github.com/SajivJess/RAG-CHATBOT" target="_blank" rel="noopener" class="link-gold">GitHub ↗</a></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="case-body-grid">
+          <div>
+            <div class="case-block">
+              <h2>The Problem</h2>
+              <p>
+                Legal, healthcare, finance, and internal engineering teams often cannot send proprietary PDFs or Word documents to third-party hosted LLM APIs due to privacy, compliance, or air-gapped network policies — yet still need fast, source-grounded question answering.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h2>Individual Contribution &amp; Solution</h2>
+              <p>
+                Built independently as an end-to-end local retrieval-augmented generation pipeline requiring zero external API keys:
+              </p>
+              <ul>
+                <li>Document ingestion pipeline parsing PDFs (`PyMuPDF`) and Word documents (`python-docx`) into overlapping text chunks with page-level metadata.</li>
+                <li>Dense vector indexing using local `Sentence Transformers (e5-small-v2)` embeddings stored inside `Qdrant`.</li>
+                <li>Local LLM answer synthesis via `llama.cpp` running quantized `GGUF` models with explicit source page citations back to uploaded documents.</li>
+                <li>Interactive local web UI built in `Streamlit` for uploading files, inspecting retrieved chunks, and verifying citations.</li>
+              </ul>
+            </div>
+
+            <div class="case-block">
+              <h2>Pipeline Architecture</h2>
+              <div class="arch-diagram">
+                <span class="section-eyebrow" style="margin-bottom:4px;">LOCAL RAG ARCHITECTURE</span>
+                <div class="arch-flow">
+                  <div class="arch-node"><span>01 / INGEST</span><strong>PyMuPDF / python-docx</strong><small>Extract text &amp; page metadata locally</small></div>
+                  <div class="arch-node"><span>02 / EMBED</span><strong>e5-small-v2</strong><small>Local semantic embeddings via SentenceTransformers</small></div>
+                  <div class="arch-node"><span>03 / RETRIEVE</span><strong>Qdrant Vector DB</strong><small>Top-K semantic search over document chunks</small></div>
+                  <div class="arch-node"><span>04 / SYNTHESIZE</span><strong>llama.cpp (GGUF)</strong><small>Grounded local generation with source citations</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="case-sidebar-card">
+              <h3>Technology Stack</h3>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Qdrant</span>
+                <span class="tag">SentenceTransformers</span>
+                <span class="tag">llama.cpp / GGUF</span>
+                <span class="tag">PyMuPDF</span>
+                <span class="tag">Streamlit</span>
+              </div>
+            </div>
+            <div class="case-sidebar-card">
+              <h3>Need Private or Cloud RAG?</h3>
+              <p style="font-size:0.88rem; margin-bottom:16px;">Whether deploying local/on-prem RAG or FastAPI + pgvector/FAISS cloud systems, let's scope your document workflow.</p>
+              <a href="../ai-automation/index.html" class="btn-secondary" style="width:100%; margin-bottom:10px;">AI Automation Services</a>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a RAG Project →</a>
+            </div>
+            <div class="case-sidebar-card">
+              <h3>Related Case Studies</h3>
+              <div style="display:flex; flex-direction:column; gap:10px;">
+                <a href="museflow.html" class="text-link">MuseFlow (AI Coding IDE) →</a>
+                <a href="kaaval-ai.html" class="text-link">KAAVAL AI Edge Platform →</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="../index.html" class="link-gold">Back to Portfolio</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>

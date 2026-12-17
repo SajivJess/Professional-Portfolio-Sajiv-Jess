@@ -1,0 +1,10 @@
+# Private career source files & resume builder (keep out of public web repository)
+*.docx
+*.pdf
+build-resumes.mjs
+html/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/

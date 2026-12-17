@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MuseFlow (Jess IDE) Case Study | Sajiv Jess</title>
+  <meta name="description" content="Case study on MuseFlow / Jess IDE — a mobile-first AI pair-programming IDE built by Sajiv Jess with Flutter, FastAPI, WebSockets, and isolated workspace sandboxing.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://sajivjess-freelancer.netlify.app/work/museflow.html">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="MuseFlow (Jess IDE) — Mobile AI Coding IDE Case Study | Sajiv Jess">
+  <meta property="og:image" content="https://sajivjess-freelancer.netlify.app/assets/images/museflow-ide.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css">
+  <link rel="stylesheet" href="../assets/css/enhancements.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "MuseFlow (Jess IDE)",
+        "applicationCategory": "Developer Tools / Mobile AI IDE",
+        "operatingSystem": "Android (Flutter), Python FastAPI Host",
+        "codeRepository": "https://github.com/SajivJess/MuseFlow",
+        "creator": { "@type": "Person", "name": "Sajiv Jess", "url": "https://sajivjess-freelancer.netlify.app/" },
+        "description": "Mobile-first AI coding IDE pairing a Flutter Android client over WebSockets with a sandboxed FastAPI host and Git-diff approval."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://sajivjess-freelancer.netlify.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://sajivjess-freelancer.netlify.app/#projects" },
+          { "@type": "ListItem", "position": 3, "name": "MuseFlow", "item": "https://sajivjess-freelancer.netlify.app/work/museflow.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects" aria-current="page">Work</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="subpage-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="../index.html#projects">Work</a><span>/</span>
+          <span>MuseFlow (Jess IDE)</span>
+        </nav>
+        <span class="status-pill" style="margin-bottom:16px;">Solo Build · Meta Global AI Developer Hackathon 2026</span>
+        <h1>MuseFlow (Jess IDE) — Sandboxed Mobile AI Coding Environment</h1>
+        <p class="subpage-lead">
+          Mobile-first AI development client built in Flutter connecting over WebSockets to a FastAPI execution host for safe workspace sandboxing, voice-prompted coding, UI mockup generation, and staged Git-diff approval.
+        </p>
+
+        <div class="case-hero-media">
+          <img src="../assets/images/museflow-ide.webp" alt="MuseFlow mobile code-diff review and FastAPI sandbox terminal preview" width="1200" height="675" decoding="async">
+        </div>
+
+        <div class="case-meta-bar">
+          <div><span>Category</span><strong>Mobile + FastAPI + AI Agents</strong></div>
+          <div><span>Status</span><strong>Hackathon Build / Open Source</strong></div>
+          <div><span>Role</span><strong>Solo Developer</strong></div>
+          <div><span>Repository</span><strong><a href="https://github.com/SajivJess/MuseFlow" target="_blank" rel="noopener" class="link-gold">GitHub ↗</a></strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="case-body-grid">
+          <div>
+            <div class="case-block">
+              <h2>The Problem</h2>
+              <p>
+                Reviewing agent-generated code from mobile devices usually relies on fragile remote-desktop screen streaming or blind chat approvals without clean visibility into diffs, sandbox boundaries, or execution logs.
+              </p>
+            </div>
+
+            <div class="case-block">
+              <h2>Solo Engineering Contribution</h2>
+              <ul>
+                <li>Built the cross-platform Flutter mobile client with voice input, live task streaming, visual UI preview cards, and line-level Git-diff review.</li>
+                <li>Architected the Python FastAPI host managing isolated project sandboxes, WebSocket event streams, and three coordinated Meta model endpoints (`Muse Spark 1.3`, `Muse Voice Transcribe`, `Muse Image`).</li>
+                <li>Added human-in-the-loop diff staging and approval checkpoints before applying agent modifications.</li>
+              </ul>
+            </div>
+
+            <div class="case-block">
+              <h2>System Architecture</h2>
+              <div class="arch-diagram">
+                <span class="section-eyebrow" style="margin-bottom:4px;">SANDBOXED AGENT LOOP</span>
+                <div class="arch-flow">
+                  <div class="arch-node"><span>01 / CLIENT</span><strong>Flutter Android App</strong><small>Voice prompts, task progress &amp; diff review UI</small></div>
+                  <div class="arch-node"><span>02 / TRANSPORT</span><strong>WebSockets</strong><small>Bi-directional real-time agent event streaming</small></div>
+                  <div class="arch-node"><span>03 / HOST</span><strong>FastAPI Sandbox</strong><small>Isolated workspace execution &amp; Git-diff staging</small></div>
+                  <div class="arch-node"><span>04 / MODELS</span><strong>Multi-Model Layer</strong><small>Code, voice transcription &amp; UI mockup APIs</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside>
+            <div class="case-sidebar-card">
+              <h3>Technology Stack</h3>
+              <div class="project-tags">
+                <span class="tag">Flutter &amp; Dart</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Python</span>
+                <span class="tag">WebSockets</span>
+                <span class="tag">Meta Model APIs</span>
+                <span class="tag">Git Diff Workflows</span>
+              </div>
+            </div>
+            <div class="case-sidebar-card">
+              <h3>Building Agentic Workflows or Mobile Backends?</h3>
+              <p style="font-size:0.88rem; margin-bottom:16px;">Need human-in-the-loop AI agents, WebSocket APIs, or a Flutter client paired with Python FastAPI?</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss Your Architecture →</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="../index.html" class="link-gold">Back to Portfolio</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js" defer></script>
+  <script src="../assets/js/main.js" defer></script>
+</body>
+</html>
