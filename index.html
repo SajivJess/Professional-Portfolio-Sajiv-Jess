@@ -30,8 +30,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=3">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=2">
+  <link rel="stylesheet" href="assets/css/base.css?v=4">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -219,6 +219,7 @@
         <a href="#process">Process</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
+        <a href="#contact" class="mobile-menu-cta" data-track="nav_project_click">Discuss a Project →</a>
       </div>
       <div class="navbar-right">
         <a href="#contact" class="btn-primary nav-cta" data-track="nav_project_click">Discuss a Project</a>
@@ -264,48 +265,122 @@
             </div>
           </div>
 
-          <div class="hero-visual" aria-label="Engineering capability layers overview">
+          <div class="hero-visual" aria-label="Interactive engineering capability architecture">
             <div class="hero-glow" data-float aria-hidden="true"></div>
-            <div class="hero-system-card">
-              <div class="system-header">
-                <span class="system-dot" aria-hidden="true"></span>
-                <span class="system-dot" aria-hidden="true"></span>
-                <span class="system-dot" aria-hidden="true"></span>
-                <span class="system-caption">CAPABILITY ARCHITECTURE</span>
+            <div class="hero-visual-tilt">
+              <div class="hero-system-card" data-hero-tabs>
+                <div class="system-header">
+                  <span class="system-dot" aria-hidden="true"></span>
+                  <span class="system-dot" aria-hidden="true"></span>
+                  <span class="system-dot" aria-hidden="true"></span>
+                  <span class="system-caption">INTERACTIVE ARCHITECTURE</span>
+                </div>
+                <div class="system-main">
+                  <div class="system-label-row">
+                    <span class="system-label">CORE DELIVERY STACK</span>
+                    <span class="system-hint">Select layer</span>
+                  </div>
+                  <div role="tablist" aria-label="Architecture layers">
+                    <button type="button" class="system-node system-node-btn" role="tab" id="heroTabBackend" aria-selected="true" aria-controls="heroPanelBackend" data-hero-node="backend">
+                      <span class="system-icon" aria-hidden="true">01</span>
+                      <span class="system-node-meta">
+                        <strong>Backend &amp; API Systems</strong>
+                        <small>Python · FastAPI · REST &amp; WebSockets · Auth</small>
+                      </span>
+                      <span class="system-node-state">ACTIVE</span>
+                    </button>
+                    <div class="system-connector" aria-hidden="true"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="heroTabAI" aria-selected="false" aria-controls="heroPanelAI" data-hero-node="ai">
+                      <span class="system-icon" aria-hidden="true">02</span>
+                      <span class="system-node-meta">
+                        <strong>AI Intelligence &amp; Automation</strong>
+                        <small>LLM Workflows · RAG Pipelines · OCR Extraction</small>
+                      </span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                    <div class="system-connector" aria-hidden="true"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="heroTabData" aria-selected="false" aria-controls="heroPanelData" data-hero-node="data">
+                      <span class="system-icon" aria-hidden="true">03</span>
+                      <span class="system-node-meta">
+                        <strong>Data &amp; Deployment Layer</strong>
+                        <small>PostgreSQL · Qdrant / FAISS · Redis · Docker</small>
+                      </span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                  </div>
+
+                  <div class="system-preview-box">
+                    <div class="hero-arch-panel" id="heroPanelBackend" role="tabpanel" aria-labelledby="heroTabBackend" data-hero-panel="backend">
+                      <div class="system-preview-head">
+                        <span>01 / API EXECUTION FLOW</span>
+                        <small>Illustrative blueprint</small>
+                      </div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Client App to FastAPI Router and Auth to Service Layer flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">WEB / MOBILE</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">JSON + Auth</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">FASTAPI CORE</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Pydantic + RBAC</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">POSTGRESQL</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">OpenAPI Docs</text>
+                      </svg>
+                    </div>
+
+                    <div class="hero-arch-panel" id="heroPanelAI" role="tabpanel" aria-labelledby="heroTabAI" data-hero-panel="ai" hidden>
+                      <div class="system-preview-head">
+                        <span>02 / RAG &amp; OCR PIPELINE</span>
+                        <small>Grounded retrieval</small>
+                      </div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Document Ingestion to Vector Retrieval to Citation-Backed Answer flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">PDF / OCR</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Chunk + Embed</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">QDRANT / FAISS</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Semantic Top-K</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">LLM + CHECK</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Page Citations</text>
+                      </svg>
+                    </div>
+
+                    <div class="hero-arch-panel" id="heroPanelData" role="tabpanel" aria-labelledby="heroTabData" data-hero-panel="data" hidden>
+                      <div class="system-preview-head">
+                        <span>03 / WORKERS &amp; CONTAINER DEPLOY</span>
+                        <small>Reproducible infra</small>
+                      </div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Task Queue to Docker Containers to Production Handover flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">REDIS / CELERY</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Async Workers</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">DOCKER COMPOSE</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Env Parity</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">CLOUD / EDGE</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Clean Handover</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="system-footer">
+                  <span>INDEPENDENT ENGINEERING</span>
+                  <span>SCOPE · BUILD · HANDOVER</span>
+                </div>
               </div>
-              <div class="system-main">
-                <div class="system-label">CORE DELIVERY STACK</div>
-                <div class="system-node">
-                  <span class="system-icon" aria-hidden="true">01</span>
-                  <div>
-                    <strong>Backend &amp; API Systems</strong>
-                    <small>Python · FastAPI · REST &amp; WebSockets · Auth</small>
-                  </div>
-                </div>
-                <div class="system-connector" aria-hidden="true"></div>
-                <div class="system-node">
-                  <span class="system-icon" aria-hidden="true">02</span>
-                  <div>
-                    <strong>AI Intelligence &amp; Automation</strong>
-                    <small>LLM Workflows · RAG Pipelines · OCR Extraction</small>
-                  </div>
-                </div>
-                <div class="system-connector" aria-hidden="true"></div>
-                <div class="system-node">
-                  <span class="system-icon" aria-hidden="true">03</span>
-                  <div>
-                    <strong>Data &amp; Deployment Layer</strong>
-                    <small>PostgreSQL · Qdrant / FAISS · Redis · Docker</small>
-                  </div>
-                </div>
-              </div>
-              <div class="system-footer">
-                <span>INDEPENDENT ENGINEERING</span>
-                <span>SCOPE · BUILD · HANDOVER</span>
+              <div class="hero-mobile-chips">
+                <div class="floating-tech-chip chip-one" data-float>Python / FastAPI</div>
+                <div class="floating-tech-chip chip-two" data-float>AI / RAG</div>
               </div>
             </div>
-            <div class="floating-tech-chip chip-one" data-float>Python / FastAPI</div>
-            <div class="floating-tech-chip chip-two" data-float>AI / RAG</div>
           </div>
         </div>
       </div>
@@ -315,26 +390,38 @@
     <section class="trust-section" id="trust" aria-label="Verified engineering highlights">
       <div class="container">
         <div class="trust-grid" data-stagger>
-          <div class="trust-stat">
-            <div class="trust-kicker">2024</div>
-            <div class="trust-title">SIH National Winner</div>
+          <a href="work/victim-locator.html" class="trust-stat" data-track="case_study_open" data-track-label="trust_sih_winner">
+            <div class="trust-head-row">
+              <div class="trust-kicker">2024</div>
+              <span class="icon icon-gold icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg></span>
+            </div>
+            <div class="trust-title">SIH National Winner →</div>
             <div class="trust-sub">Hardware Edition · Team Lead</div>
-          </div>
-          <div class="trust-stat">
-            <div class="trust-kicker">Jun 2026</div>
-            <div class="trust-title">KAAVAL AI Police Launch</div>
+          </a>
+          <a href="work/kaaval-ai.html" class="trust-stat" data-track="case_study_open" data-track-label="trust_kaaval_ai">
+            <div class="trust-head-row">
+              <div class="trust-kicker">Jun 2026</div>
+              <span class="icon icon-gold icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+            </div>
+            <div class="trust-title">KAAVAL AI Police Launch →</div>
             <div class="trust-sub">Live Edge-AI &amp; ANPR deployment</div>
-          </div>
-          <div class="trust-stat">
-            <div class="trust-kicker">15+ APIs</div>
-            <div class="trust-title">Enterprise FastAPI</div>
+          </a>
+          <a href="#experience" class="trust-stat">
+            <div class="trust-head-row">
+              <div class="trust-kicker">15+ APIs</div>
+              <span class="icon icon-gold icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/></svg></span>
+            </div>
+            <div class="trust-title">Enterprise FastAPI →</div>
             <div class="trust-sub">Firstsource &amp; Mahindra VES</div>
-          </div>
-          <div class="trust-stat">
-            <div class="trust-kicker">Remote</div>
-            <div class="trust-title">Global Delivery</div>
+          </a>
+          <a href="#contact" class="trust-stat">
+            <div class="trust-head-row">
+              <div class="trust-kicker">Remote</div>
+              <span class="icon icon-gold icon-sm" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+            </div>
+            <div class="trust-title">Global Delivery →</div>
             <div class="trust-sub">US, UK, UAE, India &amp; Global</div>
-          </div>
+          </a>
         </div>
       </div>
     </section>
@@ -347,9 +434,12 @@
           <span style="font-size:0.82rem;color:var(--text-muted);">Direct entry points by engagement type</span>
         </div>
         <div class="solutions-grid" data-stagger>
-          <a href="agency-partnerships/index.html" class="solution-tile" data-spotlight data-track="service_interest" data-track-label="solutions_hub_agency">
+          <a href="agency-partnerships/index.html" class="solution-tile featured" data-spotlight data-track="service_interest" data-track-label="solutions_hub_agency">
             <div class="solution-tile-top">
-              <span class="solution-tile-tag">01 / AGENCIES</span>
+              <div class="solution-tile-id">
+                <span class="solution-tile-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+                <span class="solution-tile-tag">01 / PRIMARY · AGENCIES</span>
+              </div>
               <span class="solution-tile-arrow" aria-hidden="true">→</span>
             </div>
             <div>
@@ -360,7 +450,10 @@
 
           <a href="ai-automation/index.html" class="solution-tile" data-spotlight data-track="service_interest" data-track-label="solutions_hub_automation">
             <div class="solution-tile-top">
-              <span class="solution-tile-tag">02 / AUTOMATION</span>
+              <div class="solution-tile-id">
+                <span class="solution-tile-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg></span>
+                <span class="solution-tile-tag">02 / AUTOMATION</span>
+              </div>
               <span class="solution-tile-arrow" aria-hidden="true">→</span>
             </div>
             <div>
@@ -371,7 +464,10 @@
 
           <a href="computer-vision/index.html" class="solution-tile" data-spotlight data-track="service_interest" data-track-label="solutions_hub_vision">
             <div class="solution-tile-top">
-              <span class="solution-tile-tag">03 / EDGE VISION</span>
+              <div class="solution-tile-id">
+                <span class="solution-tile-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></span>
+                <span class="solution-tile-tag">03 / EDGE VISION</span>
+              </div>
               <span class="solution-tile-arrow" aria-hidden="true">→</span>
             </div>
             <div>
@@ -382,7 +478,10 @@
 
           <a href="work/kaaval-ai.html" class="solution-tile" data-spotlight data-track="case_study_open" data-track-label="solutions_hub_kaaval">
             <div class="solution-tile-top">
-              <span class="solution-tile-tag">04 / CASE STUDY</span>
+              <div class="solution-tile-id">
+                <span class="solution-tile-icon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+                <span class="solution-tile-tag">04 / CASE STUDY</span>
+              </div>
               <span class="solution-tile-arrow" aria-hidden="true">→</span>
             </div>
             <div>
@@ -403,7 +502,7 @@
         </div>
         <div class="grid-3" data-stagger style="margin-top:32px;">
           <article class="audience-card featured" data-spotlight>
-            <span class="service-badge">Primary Focus · Agencies</span>
+            <span class="service-badge">01 / Primary · Agencies</span>
             <h3>Software Agencies</h3>
             <p class="audience-question">Need backend or AI capacity?</p>
             <ul class="audience-list">
@@ -411,13 +510,16 @@
               <li>AI &amp; RAG feature modules</li>
               <li>NDA-ready with clean Git PRs</li>
             </ul>
+            <div class="audience-flow" aria-label="Agency partnership delivery workflow">
+              <strong>Your Agency</strong><span class="audience-flow-arrow">→</span><span>Clean Git PRs + Docs</span>
+            </div>
             <a href="agency-partnerships/index.html" class="service-cta" data-track="service_interest" data-track-label="audience_agency_partnership">
               Explore Partnership <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
           </article>
 
           <article class="audience-card" data-spotlight>
-            <span class="service-badge">Product &amp; SaaS</span>
+            <span class="service-badge">02 / Product &amp; SaaS</span>
             <h3>Startups &amp; Product Teams</h3>
             <p class="audience-question">Shipping or scaling a platform?</p>
             <ul class="audience-list">
@@ -425,13 +527,16 @@
               <li>RBAC auth &amp; admin dashboards</li>
               <li>Citation-backed LLM integration</li>
             </ul>
+            <div class="audience-flow" aria-label="SaaS product architecture workflow">
+              <strong>Schema + API</strong><span class="audience-flow-arrow">→</span><span>Production MVP</span>
+            </div>
             <a href="#contact" class="service-cta" data-select-service="Backend & SaaS Development" data-track="service_interest" data-track-label="audience_saas_product">
               Discuss Product Build <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
           </article>
 
           <article class="audience-card" data-spotlight>
-            <span class="service-badge">Operations &amp; SMEs</span>
+            <span class="service-badge">03 / Operations &amp; SMEs</span>
             <h3>Growing Businesses</h3>
             <p class="audience-question">Too many manual workflows?</p>
             <ul class="audience-list">
@@ -439,6 +544,9 @@
               <li>Lead &amp; enquiry automation</li>
               <li>Private internal Q&amp;A systems</li>
             </ul>
+            <div class="audience-flow" aria-label="Operational automation workflow">
+              <strong>Docs + Leads</strong><span class="audience-flow-arrow">→</span><span>Verified Automation</span>
+            </div>
             <a href="ai-automation/index.html" class="service-cta" data-track="service_interest" data-track-label="audience_growing_business">
               Explore Automation <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
@@ -447,7 +555,7 @@
       </div>
     </section>
 
-    <!-- ===== SERVICES ===== -->
+    <!-- ===== SERVICES (ASYMMETRIC EDITORIAL + EXPANDABLE SPECS) ===== -->
     <section class="section section-alt" id="services">
       <div class="container">
         <div data-reveal="up">
@@ -455,61 +563,103 @@
           <h2 class="section-heading">What I Build</h2>
           <p class="section-subtext">Scoped individually — fixed-price sprints or ongoing monthly engineering capacity.</p>
         </div>
-        <div class="grid-3" data-stagger>
+        <div class="services-bento" data-stagger>
           <article class="service-card" data-spotlight>
+            <span class="service-badge">01 · Core Engineering</span>
             <div class="service-icon" aria-hidden="true">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="8" rx="2"/><rect x="2" y="13" width="20" height="8" rx="2"/><line x1="6" y1="7" x2="6.01" y2="7"/><line x1="6" y1="17" x2="6.01" y2="17"/></svg>
             </div>
             <h3>Backend &amp; SaaS Engineering</h3>
-            <p>Reliable APIs, schemas, and core application infrastructure.</p>
-            <ul class="service-list">
-              <li>Python, FastAPI &amp; WebSockets</li>
-              <li>PostgreSQL architecture &amp; tuning</li>
-              <li>RBAC auth &amp; operational dashboards</li>
-              <li>Dockerized cloud deployment</li>
-            </ul>
-            <div class="service-scope">Fixed-scope · Ongoing support</div>
-            <a href="#contact" class="service-cta" data-select-service="Backend & SaaS Development" data-track="service_interest" data-track-label="service_backend_saas">
-              Discuss Backend <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
+            <p>Reliable Python/FastAPI APIs, relational data modeling, and Dockerized infrastructure built for long-term handover.</p>
+            <div class="service-modules">
+              <div class="service-module-box">
+                <strong>FastAPI &amp; WebSockets</strong>
+                <small>REST endpoints, async jobs &amp; live streaming</small>
+              </div>
+              <div class="service-module-box">
+                <strong>Auth &amp; RBAC Security</strong>
+                <small>Role permissions, JWT sessions &amp; audit logs</small>
+              </div>
+              <div class="service-module-box">
+                <strong>PostgreSQL &amp; Redis</strong>
+                <small>Normalized schemas, indexing &amp; Celery queues</small>
+              </div>
+              <div class="service-module-box">
+                <strong>Docker Deployment</strong>
+                <small>Clean containers, OpenAPI docs &amp; tests</small>
+              </div>
+            </div>
+            <div class="service-scope">Fixed-scope sprints · Ongoing backend support</div>
+            <div class="service-actions-row">
+              <a href="#contact" class="service-cta" data-select-service="Backend & SaaS Development" data-track="service_interest" data-track-label="service_backend_saas">
+                Discuss Backend <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <button type="button" class="service-toggle-btn" data-service-toggle aria-expanded="false" aria-controls="serviceDetail-backend">
+                <span>Inspect specifications</span> +
+              </button>
+            </div>
+            <div class="service-detail-panel" id="serviceDetail-backend" hidden>
+              <div class="service-detail-grid">
+                <div><strong>Problem Solved</strong><span>Eliminates brittle prototypes and stalled API backlogs.</span></div>
+                <div><strong>Deliverables</strong><span>Tested FastAPI codebase, SQL migrations, OpenAPI schema &amp; Docker setup.</span></div>
+                <div><strong>Relevant Proof</strong><span>15+ FastAPI APIs at Firstsource &amp; NPSH Developers live build.</span></div>
+                <div><strong>Engagement</strong><span>Fixed milestone sprint or monthly engineering retainer.</span></div>
+              </div>
+            </div>
           </article>
 
-          <article class="service-card" data-spotlight>
-            <div class="service-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
-            </div>
-            <h3>AI &amp; Workflow Automation</h3>
-            <p>Intelligent document pipelines and connected business automation.</p>
-            <ul class="service-list">
-              <li>Citation-backed RAG (Qdrant / FAISS)</li>
-              <li>Multi-engine OCR &amp; PDF parsing</li>
-              <li>Human-in-the-loop LLM workflows</li>
-              <li>Private offline local LLMs (llama.cpp)</li>
-            </ul>
-            <div class="service-scope">Fixed sprints · Custom pipelines</div>
-            <a href="ai-automation/index.html" class="service-cta" data-track="service_interest" data-track-label="service_ai_automation">
-              Explore AI Automation <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
+          <div class="services-secondary-stack">
+            <article class="service-card" data-spotlight>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+              </div>
+              <h3>AI &amp; Workflow Automation</h3>
+              <p>Citation-backed RAG, multi-engine OCR &amp; private local LLMs (<code style="font-size:0.8em;">llama.cpp</code> / Qdrant).</p>
+              <div class="service-scope">Fixed sprints · Cloud or air-gapped local</div>
+              <div class="service-actions-row">
+                <a href="ai-automation/index.html" class="service-cta" data-track="service_interest" data-track-label="service_ai_automation">
+                  Explore AI Automation <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="service-toggle-btn" data-service-toggle aria-expanded="false" aria-controls="serviceDetail-ai">
+                  <span>Inspect specifications</span> +
+                </button>
+              </div>
+              <div class="service-detail-panel" id="serviceDetail-ai" hidden>
+                <div class="service-detail-grid">
+                  <div><strong>Problem Solved</strong><span>Replaces manual document review with verifiable grounded search.</span></div>
+                  <div><strong>Deliverables</strong><span>Chunking/indexing pipeline, OCR validation, Qdrant/FAISS index &amp; UI/API.</span></div>
+                  <div><strong>Relevant Proof</strong><span>Offline RAG Assistant &amp; Constructure AI local RAG.</span></div>
+                  <div><strong>Engagement</strong><span>Rapid PoC validation or full production workflow build.</span></div>
+                </div>
+              </div>
+            </article>
 
-          <article class="service-card featured" data-spotlight>
-            <span class="service-badge">For Software Agencies</span>
-            <div class="service-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <h3>White-Label Partnerships</h3>
-            <p>On-demand backend &amp; AI delivery inside your agency workflow.</p>
-            <ul class="service-list">
-              <li>Subcontracted FastAPI &amp; AI modules</li>
-              <li>Milestone sprints &amp; clean PRs</li>
-              <li>Documentation &amp; code handover</li>
-              <li>NDA &amp; confidentiality ready</li>
-            </ul>
-            <div class="service-scope">Monthly retainers · Scoped delivery</div>
-            <a href="agency-partnerships/index.html" class="service-cta" data-track="service_interest" data-track-label="service_whitelabel_agency">
-              Partnership Details <span class="btn-arrow" aria-hidden="true">→</span>
-            </a>
-          </article>
+            <article class="service-card featured" data-spotlight>
+              <span class="service-badge">For Software Agencies</span>
+              <div class="service-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <h3>White-Label Partnerships</h3>
+              <p>On-demand FastAPI &amp; AI module delivery directly inside your agency's Git workflow under NDA.</p>
+              <div class="service-scope">Monthly capacity · UK / US / UAE overlap</div>
+              <div class="service-actions-row">
+                <a href="agency-partnerships/index.html" class="service-cta" data-track="service_interest" data-track-label="service_whitelabel_agency">
+                  Partnership Details <span class="btn-arrow" aria-hidden="true">→</span>
+                </a>
+                <button type="button" class="service-toggle-btn" data-service-toggle aria-expanded="false" aria-controls="serviceDetail-agency">
+                  <span>Inspect specifications</span> +
+                </button>
+              </div>
+              <div class="service-detail-panel" id="serviceDetail-agency" hidden>
+                <div class="service-detail-grid">
+                  <div><strong>Problem Solved</strong><span>Adds senior FastAPI &amp; AI execution without full-time hiring wait.</span></div>
+                  <div><strong>Deliverables</strong><span>Clean branch PRs, unit checks, docs &amp; zero client-poaching NDA.</span></div>
+                  <div><strong>Communication</strong><span>Weekly milestone demos &amp; async Slack/Linear/Git updates.</span></div>
+                  <div><strong>Engagement</strong><span>Scoped project subcontracts or recurring monthly sprints.</span></div>
+                </div>
+              </div>
+            </article>
+          </div>
         </div>
 
         <!-- Specialist Capabilities -->
@@ -538,25 +688,108 @@
       </div>
     </section>
 
-    <!-- ===== CASE STUDIES & SELECTED WORK ===== -->
+    <!-- ===== CASE STUDIES & SELECTED WORK (3-TIER ARCHITECTURE) ===== -->
     <section class="section" id="projects">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">SELECTED WORK</span>
           <h2 class="section-heading">Case Studies</h2>
-          <p class="section-subtext">Client deliveries separated cleanly from engineering &amp; AI systems.</p>
+          <p class="section-subtext">Flagship police deployment, paid client platforms, and AI engineering systems.</p>
         </div>
 
-        <!-- Group A: Client & Institutional Work -->
+        <!-- Interactive Category & Tech Filter Bar -->
+        <div class="project-controls" data-reveal="up" aria-label="Filter case studies and builds">
+          <div class="filter-row">
+            <div class="filter-bar" id="projectFilters" role="group" aria-label="Category filter">
+              <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All Builds</button>
+              <button type="button" class="filter-btn" data-filter="client-work" aria-pressed="false">Client &amp; Live Work</button>
+              <button type="button" class="filter-btn" data-filter="backend" aria-pressed="false">Backend &amp; SaaS</button>
+              <button type="button" class="filter-btn" data-filter="ai-rag" aria-pressed="false">AI &amp; RAG</button>
+              <button type="button" class="filter-btn" data-filter="edge-ai" aria-pressed="false">Edge AI &amp; Vision</button>
+            </div>
+            <span class="filter-count" id="filterResultCount">Showing 13 of 13 builds</span>
+          </div>
+          <div class="stack-row">
+            <span class="stack-row-label">Stack Explorer:</span>
+            <div class="stack-pills" role="group" aria-label="Technology stack filter">
+              <button type="button" class="stack-btn" data-stack-filter="fastapi" aria-pressed="false">Python / FastAPI</button>
+              <button type="button" class="stack-btn" data-stack-filter="rag" aria-pressed="false">RAG / Qdrant</button>
+              <button type="button" class="stack-btn" data-stack-filter="vision" aria-pressed="false">YOLO / OpenCV</button>
+              <button type="button" class="stack-btn" data-stack-filter="flutter" aria-pressed="false">Flutter Mobile</button>
+            </div>
+            <span class="stack-summary-banner" id="stackSummaryBanner">Select a core stack filter to isolate matching case studies and technical builds.</span>
+          </div>
+        </div>
+
+        <!-- Tier 1: Dark Obsidian Flagship Deployment -->
+        <article class="flagship-case" data-reveal="up" data-category="edge-ai backend" data-stack="vision fastapi">
+          <div class="flagship-media">
+            <div class="project-visual">
+              <img id="flagshipMainImg" src="assets/images/kaaval-inauguration-1.webp" alt="KAAVAL AI traffic violation detection roadside LED display and Kanyakumari District Police launch inspection" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" id="flagshipZoomBtn" data-lightbox-src="assets/images/kaaval-inauguration-1.webp" data-lightbox-title="KAAVAL AI — Police Inauguration" data-lightbox-caption="Roadside LED enforcement display and Kanyakumari District Police launch inspection (June 2026)." data-lightbox-alt="KAAVAL AI roadside LED board and Kanyakumari District Police launch inspection">
+                Inspect ⤢
+              </button>
+            </div>
+            <div class="flagship-thumbs" role="group" aria-label="Switch KAAVAL AI showcase media">
+              <button type="button" class="flagship-thumb is-active" aria-pressed="true" data-flagship-thumb="assets/images/kaaval-inauguration-1.webp" data-flagship-title="KAAVAL AI — Police Inauguration" data-flagship-caption="Roadside LED enforcement display and Kanyakumari District Police launch inspection (June 2026)." data-flagship-alt="KAAVAL AI traffic violation detection roadside LED display and Kanyakumari District Police launch inspection">
+                <img src="assets/images/kaaval-inauguration-1.webp" alt="Inauguration photo thumbnail" width="120" height="68" loading="lazy">
+                <span>Launch Photo</span>
+              </button>
+              <button type="button" class="flagship-thumb" aria-pressed="false" data-flagship-thumb="assets/images/kaaval-inauguration-2.webp" data-flagship-title="KAAVAL AI — Junction Camera & LED" data-flagship-caption="Live NO HELMET detection alert on roadside LED display beneath overhead camera unit." data-flagship-alt="Police officials beneath live No Helmet violation LED display">
+                <img src="assets/images/kaaval-inauguration-2.webp" alt="Roadside display thumbnail" width="120" height="68" loading="lazy">
+                <span>Junction Display</span>
+              </button>
+              <button type="button" class="flagship-thumb" aria-pressed="false" data-flagship-thumb="assets/images/kaaval-dashboard.webp" data-flagship-title="KAAVAL AI — Edge Architecture" data-flagship-caption="RDK X5 edge inference connected to FastAPI event APIs, PostgreSQL storage, and AWS dashboard." data-flagship-alt="KAAVAL AI edge computer vision system architecture visualization">
+                <img src="assets/images/kaaval-dashboard.webp" alt="Architecture thumbnail" width="120" height="68" loading="lazy">
+                <span>Edge Pipeline</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flagship-body">
+            <div class="project-meta-row">
+              <span class="status-pill is-live">Flagship · Police Launch Jun 2026</span>
+              <span class="project-role">Project Lead · 4-Member Team</span>
+            </div>
+            <h3>KAAVAL AI — Edge Traffic &amp; ANPR Platform</h3>
+            <p>Real-time helmet violation and number-plate recognition running on junction edge compute, wired to FastAPI APIs, PostgreSQL evidence logs, AWS dashboards, and roadside LED displays.</p>
+            <div class="flagship-flow-mini" aria-label="KAAVAL AI architecture flow">
+              <div class="flagship-flow-node"><span>01 / STREAM</span><strong>Optical Cam</strong></div>
+              <div class="flagship-flow-node"><span>02 / EDGE</span><strong>RDK X5 YOLO</strong></div>
+              <div class="flagship-flow-node"><span>03 / API</span><strong>FastAPI + SQL</strong></div>
+              <div class="flagship-flow-node"><span>04 / ACTION</span><strong>AWS + LED</strong></div>
+            </div>
+            <div class="project-tags">
+              <span class="tag">YOLO &amp; OCR</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">RDK X5 Edge</span>
+              <span class="tag">AWS</span>
+            </div>
+            <div class="flagship-actions">
+              <a href="work/kaaval-ai.html" class="btn-primary" data-track="case_study_open" data-track-label="kaaval_ai_flagship">
+                Read Case Study &amp; Photos <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://kaaval-ai.com" target="_blank" rel="noopener" class="text-link muted">
+                kaaval-ai.com ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tier 2: Client & Institutional Work -->
         <div class="work-group-title" data-reveal="up">
           <h3>Client &amp; Institutional Work</h3>
-          <span>Live &amp; Demo Builds</span>
+          <span>Production &amp; Demo Deliveries</span>
         </div>
 
         <div class="case-grid cols-3" data-stagger>
-          <article class="project-card" data-spotlight>
+          <article class="project-card" data-spotlight data-category="client-work backend" data-stack="fastapi">
             <div class="project-visual">
               <img src="assets/images/npsh-homepage.webp" alt="NPSH Developers responsive real estate web application interface" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/npsh-homepage.webp" data-lightbox-title="NPSH Developers" data-lightbox-caption="Production React 19 + FastAPI + MongoDB platform deployed at npshdevelopers.in." data-lightbox-alt="NPSH Developers web platform">
+                Inspect ⤢
+              </button>
             </div>
             <div class="project-meta-row">
               <span class="status-pill is-live">Live Production</span>
@@ -579,9 +812,12 @@
             </div>
           </article>
 
-          <article class="project-card" data-spotlight>
+          <article class="project-card" data-spotlight data-category="client-work" data-stack="flutter">
             <div class="project-visual">
               <img src="assets/images/pathrose-marine.webp" alt="Pathrose Marine six-language marine spare parts platform interface" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/pathrose-marine.webp" data-lightbox-title="Pathrose Marine" data-lightbox-caption="Six-language Flutter commerce interface covering English, Tamil, Hindi, Malayalam, Kannada, and Telugu." data-lightbox-alt="Pathrose Marine multilingual app">
+                Inspect ⤢
+              </button>
             </div>
             <div class="project-meta-row">
               <span class="status-pill">Private Demo Available</span>
@@ -604,9 +840,12 @@
             </div>
           </article>
 
-          <article class="project-card" data-spotlight>
+          <article class="project-card" data-spotlight data-category="client-work" data-stack="fastapi">
             <div class="project-visual">
               <img src="assets/images/devs-society.webp" alt="DEVS Technical Society institutional web portal mockup" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/devs-society.webp" data-lightbox-title="DEVS Technical Society" data-lightbox-caption="Official engineering society and events portal built for REC Chennai." data-lightbox-alt="DEVS Technical Society portal">
+                Inspect ⤢
+              </button>
             </div>
             <div class="project-meta-row">
               <span class="status-pill is-neutral">Institutional</span>
@@ -629,54 +868,30 @@
           </article>
         </div>
 
-        <!-- Group B: Engineering & AI Systems -->
+        <!-- Tier 3: Engineering & AI Systems -->
         <div class="work-group-title" data-reveal="up">
-          <h3>Engineering &amp; AI Case Studies</h3>
-          <span>Flagship Systems</span>
+          <h3>Engineering &amp; AI Systems</h3>
+          <span>RAG · Edge Rescue · AI IDE</span>
         </div>
 
-        <div class="case-grid" data-stagger>
-          <article class="project-card" data-spotlight>
-            <div class="project-visual">
-              <img src="assets/images/kaaval-inauguration-1.webp" alt="KAAVAL AI traffic violation detection roadside LED display and Kanyakumari District Police launch inspection" width="1200" height="675" loading="lazy" decoding="async">
-            </div>
-            <div class="project-meta-row">
-              <span class="status-pill is-live">Launched Jun 2026 · Police</span>
-              <span class="project-role">Project Lead</span>
-            </div>
-            <h4>KAAVAL AI — Edge Traffic Intelligence</h4>
-            <p>Real-time helmet violation &amp; ANPR system launched with Kanyakumari District Police on RDK X5, FastAPI, PostgreSQL &amp; AWS.</p>
-            <div class="project-tags">
-              <span class="tag">YOLO &amp; OCR</span>
-              <span class="tag">FastAPI</span>
-              <span class="tag">PostgreSQL</span>
-              <span class="tag">RDK X5 Edge</span>
-            </div>
-            <div class="project-actions">
-              <a href="work/kaaval-ai.html" class="text-link" data-track="case_study_open" data-track-label="kaaval_ai">
-                Case Study &amp; Launch Photos <span class="btn-arrow" aria-hidden="true">→</span>
-              </a>
-              <a href="https://kaaval-ai.com" target="_blank" rel="noopener" class="text-link muted">
-                kaaval-ai.com ↗
-              </a>
-            </div>
-          </article>
-
-          <article class="project-card" data-spotlight>
+        <div class="case-grid cols-3" data-stagger>
+          <article class="project-card" data-spotlight data-category="ai-rag backend" data-stack="rag">
             <div class="project-visual">
               <img src="assets/images/offline-rag.webp" alt="Offline RAG local document retrieval and citation pipeline visualization" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/offline-rag.webp" data-lightbox-title="Offline RAG Knowledge Assistant" data-lightbox-caption="Air-gapped Qdrant + e5-small-v2 + llama.cpp GGUF retrieval with strict page citations." data-lightbox-alt="Offline RAG architecture">
+                Inspect ⤢
+              </button>
             </div>
             <div class="project-meta-row">
               <span class="status-pill">Open-Source</span>
               <span class="project-role">Individual Build</span>
             </div>
-            <h4>Offline RAG Knowledge Assistant</h4>
-            <p>Zero-cloud PDF/Word Q&amp;A with Qdrant vector retrieval, e5-small-v2 embeddings, llama.cpp GGUF models, and page citations.</p>
+            <h4>Offline RAG Assistant</h4>
+            <p>Zero-cloud PDF/Word Q&amp;A using Qdrant vector search, <code style="font-size:0.8em;">llama.cpp</code> GGUF models, and page citations.</p>
             <div class="project-tags">
               <span class="tag">Python</span>
               <span class="tag">Qdrant</span>
               <span class="tag">llama.cpp</span>
-              <span class="tag">SentenceTransformers</span>
             </div>
             <div class="project-actions">
               <a href="work/offline-rag.html" class="text-link" data-track="case_study_open" data-track-label="offline_rag">
@@ -688,19 +903,21 @@
             </div>
           </article>
 
-          <article class="project-card" data-spotlight>
+          <article class="project-card" data-spotlight data-category="edge-ai" data-stack="vision flutter">
             <div class="project-visual">
               <img src="assets/images/victim-locator.webp" alt="VictimLocator-360 autonomous rescue drone and rover telemetry visualization" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/victim-locator.webp" data-lightbox-title="VictimLocator-360 (SIH Winner)" data-lightbox-caption="Autonomous rescue drone & ESP32 rover platform combining YOLOv5, RTSP feeds, LoRa mesh, and Flutter control." data-lightbox-alt="VictimLocator-360 console">
+                Inspect ⤢
+              </button>
             </div>
             <div class="project-meta-row">
-              <span class="status-pill">SIH 2024 National Winner</span>
-              <span class="project-role">Team Lead · CODE-O-PHILES</span>
+              <span class="status-pill">SIH 2024 Winner</span>
+              <span class="project-role">Team Lead</span>
             </div>
-            <h4>VictimLocator-360 (VISAR360)</h4>
-            <p>Drone &amp; ESP32 rover rescue system uniting YOLOv5 human detection, RTSP streams, LoRa telemetry, and Flask/Socket.IO control.</p>
+            <h4>VictimLocator-360</h4>
+            <p>Drone &amp; ESP32 rover rescue platform uniting YOLOv5 detection, RTSP video, LoRa mesh, and Socket.IO telemetry.</p>
             <div class="project-tags">
               <span class="tag">YOLOv5</span>
-              <span class="tag">Flask / Socket.IO</span>
               <span class="tag">ESP32 &amp; LoRa</span>
               <span class="tag">Flutter</span>
             </div>
@@ -714,21 +931,23 @@
             </div>
           </article>
 
-          <article class="project-card" data-spotlight>
+          <article class="project-card" data-spotlight data-category="backend ai-rag" data-stack="fastapi flutter">
             <div class="project-visual">
               <img src="assets/images/museflow-ide.webp" alt="MuseFlow mobile AI pair-programming IDE diff and sandbox preview" width="1200" height="675" loading="lazy" decoding="async">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/museflow-ide.webp" data-lightbox-title="MuseFlow (Jess IDE)" data-lightbox-caption="Mobile-first Flutter AI coding IDE paired via WebSockets to a sandboxed FastAPI command host." data-lightbox-alt="MuseFlow IDE diff view">
+                Inspect ⤢
+              </button>
             </div>
             <div class="project-meta-row">
-              <span class="status-pill">Meta AI Hackathon 2026</span>
+              <span class="status-pill">Meta AI 2026</span>
               <span class="project-role">Solo Developer</span>
             </div>
-            <h4>MuseFlow (Jess IDE) — Mobile AI IDE</h4>
-            <p>Flutter client paired over WebSockets with a sandboxed FastAPI host for voice prompts, agent tasks, and staged Git-diff approval.</p>
+            <h4>MuseFlow (Jess IDE)</h4>
+            <p>Flutter mobile client wired via WebSockets to a sandboxed FastAPI host with staged Git-diff approval.</p>
             <div class="project-tags">
               <span class="tag">Flutter</span>
               <span class="tag">FastAPI</span>
               <span class="tag">WebSockets</span>
-              <span class="tag">Sandboxed Host</span>
             </div>
             <div class="project-actions">
               <a href="work/museflow.html" class="text-link" data-track="case_study_open" data-track-label="museflow">
@@ -748,7 +967,7 @@
         </div>
 
         <div class="archive-grid" data-stagger>
-          <article class="archive-card" data-spotlight>
+          <article class="archive-card" data-spotlight data-category="backend ai-rag" data-stack="fastapi rag">
             <div class="archive-head">
               <h4>VisionGuard — Async PII Redaction</h4>
               <span class="status-pill is-neutral">Prototype</span>
@@ -759,7 +978,7 @@
             </div>
           </article>
 
-          <article class="archive-card" data-spotlight>
+          <article class="archive-card" data-spotlight data-category="ai-rag backend" data-stack="fastapi rag">
             <div class="archive-head">
               <h4>Constructure AI — Project Brain</h4>
               <span class="status-pill is-neutral">Local Prototype</span>
@@ -771,7 +990,7 @@
             </div>
           </article>
 
-          <article class="archive-card" data-spotlight>
+          <article class="archive-card" data-spotlight data-category="backend" data-stack="fastapi">
             <div class="archive-head">
               <h4>HRMSPro — RBAC Suite</h4>
               <span class="status-pill is-neutral">Completed</span>
@@ -783,7 +1002,7 @@
             </div>
           </article>
 
-          <article class="archive-card" data-spotlight>
+          <article class="archive-card" data-spotlight data-category="ai-rag" data-stack="rag">
             <div class="archive-head">
               <h4>Reporzo — Media Pipeline</h4>
               <span class="status-pill is-neutral">Automation</span>
@@ -795,7 +1014,7 @@
             </div>
           </article>
 
-          <article class="archive-card" data-spotlight>
+          <article class="archive-card" data-spotlight data-category="ai-rag" data-stack="rag">
             <div class="archive-head">
               <h4>TalentScout — Screening Bot</h4>
               <span class="status-pill is-neutral">Demo</span>
@@ -807,7 +1026,7 @@
             </div>
           </article>
 
-          <article class="archive-card" data-spotlight>
+          <article class="archive-card" data-spotlight data-category="edge-ai" data-stack="vision">
             <div class="archive-head">
               <h4>IMAI — Tele-Ophthalmology</h4>
               <span class="status-pill is-neutral">Research</span>
@@ -836,30 +1055,50 @@
           </div>
           <article class="process-step" data-reveal="up">
             <span class="process-number">01</span>
-            <div>
+            <div class="process-step-body">
               <h3>Discovery</h3>
               <p>Review business requirements, existing APIs, and technical constraints.</p>
+              <div class="process-mini-flow">
+                <span class="process-flow-node">Requirements</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Stack Audit</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Technical Risk Check</span>
+              </div>
             </div>
           </article>
           <article class="process-step" data-reveal="up">
             <span class="process-number">02</span>
-            <div>
+            <div class="process-step-body">
               <h3>Scope &amp; Proposal</h3>
               <p>Deliver clear architecture, milestones, timeline, and quotation.</p>
+              <div class="process-mini-flow">
+                <span class="process-flow-node">API Blueprint</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Schema Design</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Fixed Milestones</span>
+              </div>
             </div>
           </article>
           <article class="process-step" data-reveal="up">
             <span class="process-number">03</span>
-            <div>
+            <div class="process-step-body">
               <h3>Engineering Sprints</h3>
               <p>Build with regular updates, staging previews, and clean PR reviews.</p>
+              <div class="process-mini-flow">
+                <span class="process-flow-node">Feature Branch</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Pull Request</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Review &amp; Merge</span>
+              </div>
             </div>
           </article>
           <article class="process-step" data-reveal="up">
             <span class="process-number">04</span>
-            <div>
+            <div class="process-step-body">
               <h3>Deployment &amp; Handover</h3>
               <p>Ship tested code, documentation, deployment setup, and support.</p>
+              <div class="process-mini-flow">
+                <span class="process-flow-node">Docker Deploy</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">OpenAPI Docs</span><span class="process-flow-sep">→</span>
+                <span class="process-flow-node">Team Handover</span>
+              </div>
             </div>
           </article>
         </div>
@@ -911,6 +1150,12 @@
               </div>
               <div class="exp-company">Mahindra &amp; Mahindra Ltd. · VES ADAS, Chennai (Onsite)</div>
               <p>Data-engineering and sequence-modeling research supporting driver-assistance software.</p>
+              <details class="exp-more">
+                <summary>View engineering focus +</summary>
+                <ul>
+                  <li>Working on data pipelines and deep-learning model exploration within Vehicle Engineering Solutions.</li>
+                </ul>
+              </details>
             </article>
 
             <article class="exp-card">
@@ -920,6 +1165,12 @@
               </div>
               <div class="exp-company">Firstsource Solutions Ltd.</div>
               <p>Built 15+ FastAPI &amp; PostgreSQL REST APIs for enterprise pricing workflows with SQL optimization.</p>
+              <details class="exp-more">
+                <summary>View engineering focus +</summary>
+                <ul>
+                  <li>Implemented multi-currency calculation endpoints, PostgreSQL schema queries, and automated API validation.</li>
+                </ul>
+              </details>
             </article>
 
             <article class="exp-card">
@@ -1027,7 +1278,7 @@
 
             <div class="skills-matrix">
               <div class="skill-group">
-                <h4>Backend</h4>
+                <h4><button type="button" data-jump-stack="fastapi" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">Backend (View Projects →)</button></h4>
                 <div class="skill-chips">
                   <span class="tag-neutral">Python</span>
                   <span class="tag-neutral">FastAPI</span>
@@ -1036,7 +1287,7 @@
                 </div>
               </div>
               <div class="skill-group">
-                <h4>AI Systems</h4>
+                <h4><button type="button" data-jump-stack="rag" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">AI Systems (View Projects →)</button></h4>
                 <div class="skill-chips">
                   <span class="tag-neutral">RAG</span>
                   <span class="tag-neutral">Qdrant &amp; FAISS</span>
@@ -1045,7 +1296,7 @@
                 </div>
               </div>
               <div class="skill-group">
-                <h4>Vision &amp; ML</h4>
+                <h4><button type="button" data-jump-stack="vision" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">Vision &amp; ML (View Projects →)</button></h4>
                 <div class="skill-chips">
                   <span class="tag-neutral">PyTorch</span>
                   <span class="tag-neutral">YOLO (v5 / v8)</span>
@@ -1054,7 +1305,7 @@
                 </div>
               </div>
               <div class="skill-group">
-                <h4>Frontend, Infra &amp; Mobile</h4>
+                <h4><button type="button" data-jump-stack="flutter" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">Frontend, Infra &amp; Mobile (View →)</button></h4>
                 <div class="skill-chips">
                   <span class="tag-neutral">React &amp; Next.js</span>
                   <span class="tag-neutral">Docker</span>
@@ -1117,8 +1368,8 @@
       </div>
     </section>
 
-    <!-- ===== CONTACT ===== -->
-    <section class="section section-alt" id="contact">
+    <!-- ===== CONTACT (DARK OBSIDIAN ANCHOR BAND) ===== -->
+    <section class="section section-ink" id="contact">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">CONTACT</span>
@@ -1192,28 +1443,32 @@
                 <input type="hidden" name="utm_campaign" value="">
                 <input type="hidden" name="landing_page" value="/">
 
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="contactName">Your Name <span class="required">*</span></label>
-                    <input type="text" id="contactName" name="name" required autocomplete="name" placeholder="John Smith">
+                <div class="form-step-group">
+                  <div class="form-step-badge">01 · About Your Team</div>
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="contactName">Your Name <span class="required">*</span></label>
+                      <input type="text" id="contactName" name="name" required autocomplete="name" placeholder="John Smith">
+                    </div>
+                    <div class="form-group">
+                      <label for="contactEmail">Work Email <span class="required">*</span></label>
+                      <input type="email" id="contactEmail" name="email" required autocomplete="email" placeholder="john@company.com">
+                    </div>
                   </div>
-                  <div class="form-group">
-                    <label for="contactEmail">Work Email <span class="required">*</span></label>
-                    <input type="email" id="contactEmail" name="email" required autocomplete="email" placeholder="john@company.com">
+
+                  <div class="form-row">
+                    <div class="form-group">
+                      <label for="contactCompany">Company / Agency <span class="optional">(Optional)</span></label>
+                      <input type="text" id="contactCompany" name="company" autocomplete="organization" placeholder="Acme Software Ltd">
+                    </div>
+                    <div class="form-group">
+                      <label for="contactWebsite">Website <span class="optional">(Optional)</span></label>
+                      <input type="url" id="contactWebsite" name="website" placeholder="https://company.com">
+                    </div>
                   </div>
                 </div>
 
-                <div class="form-row">
-                  <div class="form-group">
-                    <label for="contactCompany">Company / Agency <span class="optional">(Optional)</span></label>
-                    <input type="text" id="contactCompany" name="company" autocomplete="organization" placeholder="Acme Software Ltd">
-                  </div>
-                  <div class="form-group">
-                    <label for="contactWebsite">Website <span class="optional">(Optional)</span></label>
-                    <input type="url" id="contactWebsite" name="website" placeholder="https://company.com">
-                  </div>
-                </div>
-
+                <div class="form-step-badge">02 · Project Scope &amp; Timeline</div>
                 <div class="form-group">
                   <label for="contactService">What do you need? <span class="required">*</span></label>
                   <select id="contactService" name="service" required>
@@ -1361,12 +1616,26 @@
     </div>
   </footer>
 
+  <!-- Accessible Case Study & Screenshot Lightbox -->
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-title" id="lightboxTitle">Project Visual</div>
+        <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="assets/images/kaaval-inauguration-1.webp" alt="KAAVAL AI preview" width="1200" height="675">
+      </div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+
   <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
 
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
-  <script src="assets/js/motion.js" defer></script>
-  <script src="assets/js/main.js?v=3" defer></script>
+  <script src="assets/js/motion.js?v=4" defer></script>
+  <script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

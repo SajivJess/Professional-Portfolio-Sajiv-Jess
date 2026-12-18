@@ -114,7 +114,244 @@
   }
 
   // ------------------------------------------
-  // 4. DIRECT EMAIL ENQUIRY HANDLER (Gmail Function -> Netlify Forms / FormSubmit w/ Timeout + Mailto Fallback)
+  // 4. INTERACTIVE HERO ARCHITECTURE NODES
+  // ------------------------------------------
+  const heroTabContainers = document.querySelectorAll("[data-hero-tabs]");
+  const finePointerMedia = window.matchMedia("(hover: hover) and (pointer: fine)");
+
+  heroTabContainers.forEach((container) => {
+    const buttons = Array.from(container.querySelectorAll("[data-hero-node]"));
+    const panels = Array.from(container.querySelectorAll("[data-hero-panel]"));
+    if (!buttons.length || !panels.length) return;
+
+    const activateNode = (key) => {
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute("data-hero-node") === key;
+        btn.setAttribute("aria-selected", String(active));
+        const stateEl = btn.querySelector(".system-node-state");
+        if (stateEl) stateEl.textContent = active ? "ACTIVE" : "INSPECT";
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute("data-hero-panel") !== key;
+      });
+    };
+
+    buttons.forEach((btn, idx) => {
+      const key = btn.getAttribute("data-hero-node");
+      btn.addEventListener("click", () => {
+        if (key) activateNode(key);
+      });
+      if (finePointerMedia.matches) {
+        btn.addEventListener("pointerenter", () => {
+          if (key) activateNode(key);
+        });
+      }
+      btn.addEventListener("keydown", (event) => {
+        if (event.key === "ArrowDown" || event.key === "ArrowRight") {
+          event.preventDefault();
+          const next = buttons[(idx + 1) % buttons.length];
+          next.focus();
+          const nextKey = next.getAttribute("data-hero-node");
+          if (nextKey) activateNode(nextKey);
+        } else if (event.key === "ArrowUp" || event.key === "ArrowLeft") {
+          event.preventDefault();
+          const prev = buttons[(idx - 1 + buttons.length) % buttons.length];
+          prev.focus();
+          const prevKey = prev.getAttribute("data-hero-node");
+          if (prevKey) activateNode(prevKey);
+        }
+      });
+    });
+  });
+
+  // ------------------------------------------
+  // 5. EXPANDABLE SERVICE SPECIFICATION PANELS
+  // ------------------------------------------
+  document.querySelectorAll("[data-service-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("aria-controls");
+      const panel = targetId ? document.getElementById(targetId) : null;
+      if (!panel) return;
+      const nextExpanded = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(nextExpanded));
+      panel.hidden = !nextExpanded;
+      const labelEl = btn.querySelector("span");
+      if (labelEl) {
+        labelEl.textContent = nextExpanded ? "Hide specifications" : "Inspect specifications";
+      }
+    });
+  });
+
+  // ------------------------------------------
+  // 6. FLAGSHIP KAAVAL THUMBNAIL GALLERY SWITCHER
+  // ------------------------------------------
+  const flagshipImg = document.getElementById("flagshipMainImg");
+  const flagshipZoomBtn = document.getElementById("flagshipZoomBtn");
+  const flagshipThumbs = document.querySelectorAll("[data-flagship-thumb]");
+
+  if (flagshipImg && flagshipThumbs.length) {
+    flagshipThumbs.forEach((thumb) => {
+      thumb.addEventListener("click", () => {
+        const src = thumb.getAttribute("data-flagship-thumb");
+        const alt = thumb.getAttribute("data-flagship-alt") || flagshipImg.alt;
+        const title = thumb.getAttribute("data-flagship-title") || "KAAVAL AI Launch Photo";
+        const caption = thumb.getAttribute("data-flagship-caption") || alt;
+        if (!src) return;
+
+        flagshipImg.src = src;
+        flagshipImg.alt = alt;
+        if (flagshipZoomBtn) {
+          flagshipZoomBtn.setAttribute("data-lightbox-src", src);
+          flagshipZoomBtn.setAttribute("data-lightbox-title", title);
+          flagshipZoomBtn.setAttribute("data-lightbox-caption", caption);
+        }
+        flagshipThumbs.forEach((t) => {
+          const isCurrent = t === thumb;
+          t.classList.toggle("is-active", isCurrent);
+          t.setAttribute("aria-pressed", String(isCurrent));
+        });
+      });
+    });
+  }
+
+  // ------------------------------------------
+  // 7. CASE STUDY CATEGORY & TECH STACK FILTERING
+  // ------------------------------------------
+  const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
+  const stackBtns = Array.from(document.querySelectorAll("[data-stack-filter]"));
+  const filterCount = document.getElementById("filterResultCount");
+  const stackSummary = document.getElementById("stackSummaryBanner");
+  const filterableItems = Array.from(document.querySelectorAll("#projects [data-category]"));
+
+  const STACK_NOTES = {
+    all: "Select a core stack filter to isolate matching case studies and technical builds.",
+    fastapi: "Python & FastAPI: 15+ production APIs at Firstsource, KAAVAL AI ingestion backend, NPSH Developers & MuseFlow sandbox host.",
+    rag: "AI & RAG: Zero-cloud Qdrant + llama.cpp GGUF retrieval, Constructure AI FAISS search, and LayoutLMv3 PII redaction.",
+    vision: "Computer Vision & Edge AI: Real-time YOLO, OpenCV & ANPR pipelines running on edge devices (KAAVAL AI & VictimLocator-360).",
+    flutter: "Flutter Mobile: 6-language Pathrose Marine commerce app, MuseFlow WebSocket mobile IDE & VictimLocator-360 field app.",
+  };
+
+  if (filterableItems.length) {
+    const applyProjectFilter = ({ category = null, stack = null }) => {
+      let visibleTotal = 0;
+
+      filterableItems.forEach((item) => {
+        const categories = (item.getAttribute("data-category") || "").split(/\s+/);
+        const stacks = (item.getAttribute("data-stack") || "").split(/\s+/);
+        let match = true;
+
+        if (category && category !== "all") {
+          match = categories.includes(category);
+        } else if (stack && stack !== "all") {
+          match = stacks.includes(stack);
+        }
+
+        item.hidden = !match;
+        if (match) visibleTotal += 1;
+      });
+
+      filterBtns.forEach((btn) => {
+        const pressed = category ? btn.getAttribute("data-filter") === category : false;
+        btn.setAttribute("aria-pressed", String(pressed));
+      });
+      stackBtns.forEach((btn) => {
+        const pressed = stack ? btn.getAttribute("data-stack-filter") === stack : false;
+        btn.setAttribute("aria-pressed", String(pressed));
+      });
+
+      if (filterCount) {
+        filterCount.textContent = `Showing ${visibleTotal} of ${filterableItems.length} builds`;
+      }
+      if (stackSummary) {
+        stackSummary.textContent = stack ? STACK_NOTES[stack] || STACK_NOTES.all : STACK_NOTES.all;
+      }
+      if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
+        requestAnimationFrame(() => window.ScrollTrigger.refresh());
+      }
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cat = btn.getAttribute("data-filter") || "all";
+        applyProjectFilter({ category: cat, stack: null });
+      });
+    });
+
+    stackBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const stack = btn.getAttribute("data-stack-filter") || "all";
+        const alreadyActive = btn.getAttribute("aria-pressed") === "true";
+        if (alreadyActive || stack === "all") {
+          applyProjectFilter({ category: "all", stack: null });
+        } else {
+          applyProjectFilter({ category: null, stack });
+        }
+      });
+    });
+
+    document.querySelectorAll("[data-jump-stack]").forEach((skillBtn) => {
+      skillBtn.addEventListener("click", () => {
+        const targetStack = skillBtn.getAttribute("data-jump-stack");
+        if (targetStack) {
+          applyProjectFilter({ category: null, stack: targetStack });
+          const targetEl = document.getElementById("projects");
+          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+  }
+
+  // ------------------------------------------
+  // 8. ACCESSIBLE PROJECT IMAGE LIGHTBOX
+  // ------------------------------------------
+  const lightbox = document.getElementById("imageLightbox");
+  const lightboxImg = document.getElementById("lightboxImg");
+  const lightboxTitle = document.getElementById("lightboxTitle");
+  const lightboxCaption = document.getElementById("lightboxCaption");
+  const lightboxClose = document.getElementById("lightboxClose");
+  let lastTriggerEl = null;
+
+  if (lightbox && lightboxImg && lightboxTitle && lightboxCaption && lightboxClose) {
+    const openLightbox = (trigger) => {
+      const src = trigger.getAttribute("data-lightbox-src");
+      if (!src) return;
+      lastTriggerEl = trigger;
+      lightboxImg.src = src;
+      lightboxImg.alt = trigger.getAttribute("data-lightbox-alt") || trigger.getAttribute("data-lightbox-title") || "Project visual";
+      lightboxTitle.textContent = trigger.getAttribute("data-lightbox-title") || "Project Preview";
+      lightboxCaption.textContent = trigger.getAttribute("data-lightbox-caption") || "";
+      lightbox.hidden = false;
+      document.body.style.overflow = "hidden";
+      lightboxClose.focus();
+    };
+
+    const closeLightbox = () => {
+      if (lightbox.hidden) return;
+      lightbox.hidden = true;
+      document.body.style.overflow = "";
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+      }
+      lastTriggerEl = null;
+    };
+
+    document.querySelectorAll("[data-lightbox-src]").forEach((btn) => {
+      btn.addEventListener("click", () => openLightbox(btn));
+    });
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !lightbox.hidden) {
+        closeLightbox();
+      }
+    });
+  }
+
+  // ------------------------------------------
+  // 9. SEQUENTIAL DIRECT EMAIL ENQUIRY HANDLER (Single Delivery Guarantee)
   // ------------------------------------------
   const form = document.getElementById("contactForm");
   const formWrapper = document.getElementById("contactFormWrapper");
@@ -152,32 +389,6 @@
       lines.join("\n")
     )}`;
   };
-
-  const firstSuccess = (promises) =>
-    new Promise((resolve) => {
-      if (!promises.length) {
-        resolve(false);
-        return;
-      }
-      let remaining = promises.length;
-      let resolved = false;
-      promises.forEach((p) => {
-        Promise.resolve(p)
-          .then((ok) => {
-            if (ok && !resolved) {
-              resolved = true;
-              resolve(true);
-            }
-          })
-          .catch(() => {})
-          .finally(() => {
-            remaining -= 1;
-            if (remaining === 0 && !resolved) {
-              resolve(false);
-            }
-          });
-      });
-    });
 
   const tryDirectEmailFunction = async (payload) => {
     if (!window.location.protocol.startsWith("http")) return false;
@@ -337,13 +548,16 @@
         (form.action && form.action.includes("formsubmit.co/") ? form.action : "");
 
       try {
+        // Strict sequential fallback prevents duplicate email notifications per enquiry:
+        // 1) Direct Gmail Serverless Function -> 2) Netlify Forms -> 3) FormSubmit AJAX
         let delivered = await tryDirectEmailFunction(payload);
 
         if (!delivered) {
-          delivered = await firstSuccess([
-            tryNetlifyForms(form, formData),
-            tryFormSubmitAjax(formsubmitRaw, payload),
-          ]);
+          delivered = await tryNetlifyForms(form, formData);
+        }
+
+        if (!delivered) {
+          delivered = await tryFormSubmitAjax(formsubmitRaw, payload);
         }
 
         if (delivered) {

@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/base.css?v=2">
-  <link rel="stylesheet" href="../assets/css/enhancements.css">
+  <link rel="stylesheet" href="../assets/css/base.css?v=4">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,10 +40,12 @@
       <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
       <div class="navbar-center" id="navLinks">
         <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
         <a href="../index.html#services">Services</a>
         <a href="../index.html#process">Process</a>
         <a href="../index.html#about">About</a>
         <a href="#contact">Discuss Vision Project</a>
+        <a href="#contact" class="mobile-menu-cta">Discuss Vision AI →</a>
       </div>
       <div class="navbar-right">
         <a href="#contact" class="btn-primary nav-cta" data-track="hero_project_click">Discuss Vision AI</a>
@@ -79,17 +81,86 @@
 
           <div class="hero-visual" aria-label="Edge computer vision architecture">
             <div class="hero-glow" data-float aria-hidden="true"></div>
-            <div class="hero-system-card">
-              <div class="system-header"><span class="system-dot"></span><span class="system-dot"></span><span class="system-dot"></span><span class="system-caption">EDGE VISION PIPELINE</span></div>
-              <div class="system-main">
-                <div class="system-label">CAMERA TO OPERATOR SYSTEM</div>
-                <div class="system-node"><span class="system-icon">01</span><div><strong>Camera &amp; RTSP Feeds</strong><small>IP cameras, USB optical sensors &amp; hardware triggers</small></div></div>
-                <div class="system-connector"></div>
-                <div class="system-node"><span class="system-icon">02</span><div><strong>Edge Model Inference</strong><small>YOLO detection, OpenCV tracking, OCR &amp; ANPR</small></div></div>
-                <div class="system-connector"></div>
-                <div class="system-node"><span class="system-icon">03</span><div><strong>FastAPI &amp; Dashboards</strong><small>PostgreSQL event persistence, alerts &amp; review UI</small></div></div>
+            <div class="hero-visual-tilt">
+              <div class="hero-system-card" data-hero-tabs>
+                <div class="system-header"><span class="system-dot"></span><span class="system-dot"></span><span class="system-dot"></span><span class="system-caption">EDGE VISION PIPELINE</span></div>
+                <div class="system-main">
+                  <div class="system-label-row">
+                    <span class="system-label">CAMERA TO OPERATOR SYSTEM</span>
+                    <span class="system-hint">Select stage</span>
+                  </div>
+                  <div role="tablist" aria-label="Edge vision stages">
+                    <button type="button" class="system-node system-node-btn" role="tab" id="cvTabCam" aria-selected="true" aria-controls="cvPanelCam" data-hero-node="cam">
+                      <span class="system-icon">01</span>
+                      <span class="system-node-meta"><strong>Camera &amp; RTSP Feeds</strong><small>IP cameras, USB optical sensors &amp; hardware triggers</small></span>
+                      <span class="system-node-state">ACTIVE</span>
+                    </button>
+                    <div class="system-connector"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="cvTabInfer" aria-selected="false" aria-controls="cvPanelInfer" data-hero-node="infer">
+                      <span class="system-icon">02</span>
+                      <span class="system-node-meta"><strong>Edge Model Inference</strong><small>YOLO detection, OpenCV tracking, OCR &amp; ANPR</small></span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                    <div class="system-connector"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="cvTabDash" aria-selected="false" aria-controls="cvPanelDash" data-hero-node="dash">
+                      <span class="system-icon">03</span>
+                      <span class="system-node-meta"><strong>FastAPI &amp; Dashboards</strong><small>PostgreSQL event persistence, alerts &amp; review UI</small></span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                  </div>
+                  <div class="system-preview-box">
+                    <div class="hero-arch-panel" id="cvPanelCam" role="tabpanel" aria-labelledby="cvTabCam" data-hero-panel="cam">
+                      <div class="system-preview-head"><span>01 / OPTICAL CAPTURE</span><small>Zero raw-video bloat</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Optical Camera to OpenCV Frame Buffer to Edge Board flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">RTSP / USB</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Optical Stream</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">FRAME PREPROCESS</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">OpenCV Resize</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">ROI BUFFER</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Low Latency</text>
+                      </svg>
+                    </div>
+                    <div class="hero-arch-panel" id="cvPanelInfer" role="tabpanel" aria-labelledby="cvTabInfer" data-hero-panel="infer" hidden>
+                      <div class="system-preview-head"><span>02 / ON-DEVICE YOLO + ANPR</span><small>RDK X5 / Jetson</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="YOLO Detection to Plate OCR to Event Filter flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">YOLO DETECT</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Helmet / Class</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">PLATE OCR</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Crop + Match</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">EVENT PACKET</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Compact Payload</text>
+                      </svg>
+                    </div>
+                    <div class="hero-arch-panel" id="cvPanelDash" role="tabpanel" aria-labelledby="cvTabDash" data-hero-panel="dash" hidden>
+                      <div class="system-preview-head"><span>03 / TELEMETRY &amp; REVIEW UI</span><small>Bandwidth safe</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="FastAPI Ingest to PostgreSQL to Operator Review Dashboard flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">FASTAPI SYNC</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Edge Upstream</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">POSTGRES + S3</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Evidence Index</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">LIVE ALERTS</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Dashboard / LED</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="system-footer"><span>ON-DEVICE INFERENCE</span><span>LOW-BANDWIDTH SYNC</span></div>
               </div>
-              <div class="system-footer"><span>ON-DEVICE INFERENCE</span><span>LOW-BANDWIDTH SYNC</span></div>
             </div>
           </div>
         </div>
@@ -122,7 +193,7 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section section-ink" id="contact">
       <div class="container">
         <div class="contact-grid">
           <div class="contact-steps" data-reveal="left">
@@ -191,7 +262,7 @@
   <script src="../assets/js/vendor/gsap.min.js" defer></script>
   <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/analytics.js" defer></script>
-  <script src="../assets/js/motion.js" defer></script>
-  <script src="../assets/js/main.js?v=3" defer></script>
+  <script src="../assets/js/motion.js?v=4" defer></script>
+  <script src="../assets/js/main.js?v=4" defer></script>
 </body>
 </html>

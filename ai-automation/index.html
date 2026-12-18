@@ -17,8 +17,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/base.css?v=2">
-  <link rel="stylesheet" href="../assets/css/enhancements.css">
+  <link rel="stylesheet" href="../assets/css/base.css?v=4">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -40,10 +40,12 @@
       <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
       <div class="navbar-center" id="navLinks">
         <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
         <a href="../index.html#services">Services</a>
         <a href="../index.html#process">Process</a>
         <a href="../index.html#about">About</a>
         <a href="#contact">Discuss Automation</a>
+        <a href="#contact" class="mobile-menu-cta">Automate a Workflow →</a>
       </div>
       <div class="navbar-right">
         <a href="#contact" class="btn-primary nav-cta" data-track="hero_project_click">Automate a Workflow</a>
@@ -79,17 +81,86 @@
 
           <div class="hero-visual" aria-label="Automation pipeline visual">
             <div class="hero-glow" data-float aria-hidden="true"></div>
-            <div class="hero-system-card">
-              <div class="system-header"><span class="system-dot"></span><span class="system-dot"></span><span class="system-dot"></span><span class="system-caption">OPERATIONAL WORKFLOW</span></div>
-              <div class="system-main">
-                <div class="system-label">AUTOMATED PROCESSING</div>
-                <div class="system-node"><span class="system-icon">01</span><div><strong>Unstructured Inputs</strong><small>PDFs, scans, enquiry forms &amp; client messages</small></div></div>
-                <div class="system-connector"></div>
-                <div class="system-node"><span class="system-icon">02</span><div><strong>OCR + AI Extraction</strong><small>Schema validation, PII redaction &amp; RAG search</small></div></div>
-                <div class="system-connector"></div>
-                <div class="system-node"><span class="system-icon">03</span><div><strong>Human Review &amp; Sync</strong><small>Clean database updates &amp; approval alerts</small></div></div>
+            <div class="hero-visual-tilt">
+              <div class="hero-system-card" data-hero-tabs>
+                <div class="system-header"><span class="system-dot"></span><span class="system-dot"></span><span class="system-dot"></span><span class="system-caption">OPERATIONAL WORKFLOW</span></div>
+                <div class="system-main">
+                  <div class="system-label-row">
+                    <span class="system-label">AUTOMATED PROCESSING</span>
+                    <span class="system-hint">Select stage</span>
+                  </div>
+                  <div role="tablist" aria-label="Workflow automation stages">
+                    <button type="button" class="system-node system-node-btn" role="tab" id="aiTabInput" aria-selected="true" aria-controls="aiPanelInput" data-hero-node="input">
+                      <span class="system-icon">01</span>
+                      <span class="system-node-meta"><strong>Unstructured Inputs</strong><small>PDFs, scans, enquiry forms &amp; client messages</small></span>
+                      <span class="system-node-state">ACTIVE</span>
+                    </button>
+                    <div class="system-connector"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="aiTabExtract" aria-selected="false" aria-controls="aiPanelExtract" data-hero-node="extract">
+                      <span class="system-icon">02</span>
+                      <span class="system-node-meta"><strong>OCR + AI Extraction</strong><small>Schema validation, PII redaction &amp; RAG search</small></span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                    <div class="system-connector"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="aiTabSync" aria-selected="false" aria-controls="aiPanelSync" data-hero-node="sync">
+                      <span class="system-icon">03</span>
+                      <span class="system-node-meta"><strong>Human Review &amp; Sync</strong><small>Clean database updates &amp; approval alerts</small></span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                  </div>
+                  <div class="system-preview-box">
+                    <div class="hero-arch-panel" id="aiPanelInput" role="tabpanel" aria-labelledby="aiTabInput" data-hero-panel="input">
+                      <div class="system-preview-head"><span>01 / MULTI-FORMAT INGEST</span><small>Zero manual copy-paste</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="PDF and Form intake to Queue to Parse">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">PDF / EMAIL</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Webhooks</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">CELERY / REDIS</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Reliable Queue</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">CLEAN TEXT</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Ready for AI</text>
+                      </svg>
+                    </div>
+                    <div class="hero-arch-panel" id="aiPanelExtract" role="tabpanel" aria-labelledby="aiTabExtract" data-hero-panel="extract" hidden>
+                      <div class="system-preview-head"><span>02 / DOCUMENT INTELLIGENCE</span><small>Grounded checks</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="OCR Engine to Schema Match to PII Shield">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">MULTI-OCR</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">LayoutLMv3</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">QDRANT / LLM</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Schema + Cite</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">PII SAFE JSON</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Validated</text>
+                      </svg>
+                    </div>
+                    <div class="hero-arch-panel" id="aiPanelSync" role="tabpanel" aria-labelledby="aiTabSync" data-hero-panel="sync" hidden>
+                      <div class="system-preview-head"><span>03 / APPROVAL &amp; OPS SYNC</span><small>Human-in-the-loop</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Approval UI to Postgres CRM Sync to Audit Trail">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">STAFF CHECK</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">1-Click Approve</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">FASTAPI SYNC</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">CRM / Postgres</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">AUDIT LOGS</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Fallback Alerts</text>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+                <div class="system-footer"><span>CLOUD OR LOCAL / OFFLINE</span><span>FASTAPI BACKEND</span></div>
               </div>
-              <div class="system-footer"><span>CLOUD OR LOCAL / OFFLINE</span><span>FASTAPI BACKEND</span></div>
             </div>
           </div>
         </div>
@@ -135,7 +206,7 @@
       </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="section section-ink" id="contact">
       <div class="container">
         <div class="contact-grid">
           <div class="contact-steps" data-reveal="left">
@@ -205,7 +276,7 @@
   <script src="../assets/js/vendor/gsap.min.js" defer></script>
   <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/analytics.js" defer></script>
-  <script src="../assets/js/motion.js" defer></script>
-  <script src="../assets/js/main.js?v=3" defer></script>
+  <script src="../assets/js/motion.js?v=4" defer></script>
+  <script src="../assets/js/main.js?v=4" defer></script>
 </body>
 </html>

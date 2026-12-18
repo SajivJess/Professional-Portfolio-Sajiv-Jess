@@ -18,8 +18,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/base.css?v=2">
-  <link rel="stylesheet" href="../assets/css/enhancements.css">
+  <link rel="stylesheet" href="../assets/css/base.css?v=4">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=4">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,10 +41,12 @@
       <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
       <div class="navbar-center" id="navLinks">
         <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
         <a href="../index.html#services">Services</a>
         <a href="../index.html#process">Process</a>
         <a href="../index.html#about">About</a>
         <a href="#contact">Partner Enquiry</a>
+        <a href="#contact" class="mobile-menu-cta">Discuss Partnership →</a>
       </div>
       <div class="navbar-right">
         <a href="#contact" class="btn-primary nav-cta" data-track="hero_project_click">Discuss Partnership</a>
@@ -85,42 +87,103 @@
 
           <div class="hero-visual" aria-label="Agency white-label workflow">
             <div class="hero-glow" data-float aria-hidden="true"></div>
-            <div class="hero-system-card">
-              <div class="system-header">
-                <span class="system-dot" aria-hidden="true"></span>
-                <span class="system-dot" aria-hidden="true"></span>
-                <span class="system-dot" aria-hidden="true"></span>
-                <span class="system-caption">AGENCY DELIVERY MODEL</span>
-              </div>
-              <div class="system-main">
-                <div class="system-label">SEAMLESS TECHNICAL EXTENSION</div>
-                <div class="system-node">
-                  <span class="system-icon" aria-hidden="true">01</span>
-                  <div>
-                    <strong>Backend &amp; API Ownership</strong>
-                    <small>FastAPI services, PostgreSQL schemas, auth &amp; RBAC</small>
+            <div class="hero-visual-tilt">
+              <div class="hero-system-card" data-hero-tabs>
+                <div class="system-header">
+                  <span class="system-dot" aria-hidden="true"></span>
+                  <span class="system-dot" aria-hidden="true"></span>
+                  <span class="system-dot" aria-hidden="true"></span>
+                  <span class="system-caption">AGENCY DELIVERY MODEL</span>
+                </div>
+                <div class="system-main">
+                  <div class="system-label-row">
+                    <span class="system-label">SEAMLESS TECHNICAL EXTENSION</span>
+                    <span class="system-hint">Select layer</span>
+                  </div>
+                  <div role="tablist" aria-label="Agency engineering layers">
+                    <button type="button" class="system-node system-node-btn" role="tab" id="agTabBackend" aria-selected="true" aria-controls="agPanelBackend" data-hero-node="backend">
+                      <span class="system-icon" aria-hidden="true">01</span>
+                      <span class="system-node-meta">
+                        <strong>Backend &amp; API Ownership</strong>
+                        <small>FastAPI services, PostgreSQL schemas, auth &amp; RBAC</small>
+                      </span>
+                      <span class="system-node-state">ACTIVE</span>
+                    </button>
+                    <div class="system-connector" aria-hidden="true"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="agTabAI" aria-selected="false" aria-controls="agPanelAI" data-hero-node="ai">
+                      <span class="system-icon" aria-hidden="true">02</span>
+                      <span class="system-node-meta">
+                        <strong>AI &amp; RAG Integration</strong>
+                        <small>Qdrant / FAISS retrieval, OCR &amp; automation</small>
+                      </span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                    <div class="system-connector" aria-hidden="true"></div>
+                    <button type="button" class="system-node system-node-btn" role="tab" id="agTabHandover" aria-selected="false" aria-controls="agPanelHandover" data-hero-node="handover">
+                      <span class="system-icon" aria-hidden="true">03</span>
+                      <span class="system-node-meta">
+                        <strong>White-Label Handover</strong>
+                        <small>NDA-protected, clean PRs, tests &amp; documentation</small>
+                      </span>
+                      <span class="system-node-state">INSPECT</span>
+                    </button>
+                  </div>
+
+                  <div class="system-preview-box">
+                    <div class="hero-arch-panel" id="agPanelBackend" role="tabpanel" aria-labelledby="agTabBackend" data-hero-panel="backend">
+                      <div class="system-preview-head"><span>01 / REPO API DELIVERY</span><small>Subcontract flow</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Agency Frontend to FastAPI PRs to Client Staging flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">AGENCY SPEC</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">UI + Ticket</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">FASTAPI SPRINT</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">APIs + Postgres</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">CLEAN PR MERGE</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">OpenAPI Docs</text>
+                      </svg>
+                    </div>
+                    <div class="hero-arch-panel" id="agPanelAI" role="tabpanel" aria-labelledby="agTabAI" data-hero-panel="ai" hidden>
+                      <div class="system-preview-head"><span>02 / DROP-IN AI MODULES</span><small>Zero ML hire</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Client App to RAG Service to Grounded Output flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">DOCS / OCR</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Structured Parse</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">RAG MICROSERVICE</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">Qdrant / Local</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">AGENCY UI</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Typed JSON</text>
+                      </svg>
+                    </div>
+                    <div class="hero-arch-panel" id="agPanelHandover" role="tabpanel" aria-labelledby="agTabHandover" data-hero-panel="handover" hidden>
+                      <div class="system-preview-head"><span>03 / NDA &amp; HANDOVER</span><small>Agency safe</small></div>
+                      <svg class="hero-arch-svg" viewBox="0 0 380 54" fill="none" aria-label="Mutual NDA to Sprint PRs to Team Handover flow">
+                        <rect x="2" y="9" width="102" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="53" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">MUTUAL NDA</text>
+                        <text x="53" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Repo Access</text>
+                        <line x1="104" y1="27" x2="138" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="138" y="9" width="106" height="36" rx="8" fill="#232836" stroke="#E8C97A" stroke-opacity="0.85"/>
+                        <text x="191" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">ASYNC SYNC</text>
+                        <text x="191" y="37" text-anchor="middle" fill="#F7F5F0" font-family="Inter, sans-serif" font-size="9">UK / US Overlap</text>
+                        <line x1="244" y1="27" x2="278" y2="27" stroke="#E8C97A" stroke-width="1.5" class="arch-pulse-line"/>
+                        <rect x="278" y="9" width="100" height="36" rx="8" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.45"/>
+                        <text x="328" y="25" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="8.5">FULL OWNERSHIP</text>
+                        <text x="328" y="37" text-anchor="middle" fill="#D2D6E0" font-family="Inter, sans-serif" font-size="9">Tests + Setup</text>
+                      </svg>
+                    </div>
                   </div>
                 </div>
-                <div class="system-connector" aria-hidden="true"></div>
-                <div class="system-node">
-                  <span class="system-icon" aria-hidden="true">02</span>
-                  <div>
-                    <strong>AI &amp; RAG Integration</strong>
-                    <small>Qdrant / FAISS retrieval, OCR &amp; automation</small>
-                  </div>
+                <div class="system-footer">
+                  <span>NDA READY</span>
+                  <span>DIRECT TO YOUR REPO</span>
                 </div>
-                <div class="system-connector" aria-hidden="true"></div>
-                <div class="system-node">
-                  <span class="system-icon" aria-hidden="true">03</span>
-                  <div>
-                    <strong>White-Label Handover</strong>
-                    <small>NDA-protected, clean PRs, tests &amp; documentation</small>
-                  </div>
-                </div>
-              </div>
-              <div class="system-footer">
-                <span>NDA READY</span>
-                <span>DIRECT TO YOUR REPO</span>
               </div>
             </div>
           </div>
@@ -197,7 +260,7 @@
       </div>
     </section>
 
-    <section class="section section-alt" id="contact">
+    <section class="section section-ink" id="contact">
       <div class="container">
         <div class="contact-grid">
           <div class="contact-steps" data-reveal="left">
@@ -281,7 +344,7 @@
   <script src="../assets/js/vendor/gsap.min.js" defer></script>
   <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/analytics.js" defer></script>
-  <script src="../assets/js/motion.js" defer></script>
-  <script src="../assets/js/main.js?v=3" defer></script>
+  <script src="../assets/js/motion.js?v=4" defer></script>
+  <script src="../assets/js/main.js?v=4" defer></script>
 </body>
 </html>
