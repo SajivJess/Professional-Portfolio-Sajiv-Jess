@@ -215,55 +215,29 @@
   }
 
   // ------------------------------------------
-  // 7. CASE STUDY CATEGORY & TECH STACK FILTERING
+  // 7. CASE STUDY CATEGORY FILTERING
   // ------------------------------------------
   const filterBtns = Array.from(document.querySelectorAll("[data-filter]"));
-  const stackBtns = Array.from(document.querySelectorAll("[data-stack-filter]"));
   const filterCount = document.getElementById("filterResultCount");
-  const stackSummary = document.getElementById("stackSummaryBanner");
   const filterableItems = Array.from(document.querySelectorAll("#projects [data-category]"));
 
-  const STACK_NOTES = {
-    all: "Select a core stack filter to isolate matching case studies and technical builds.",
-    fastapi: "Python & FastAPI: 15+ production APIs at Firstsource, KAAVAL AI ingestion backend, NPSH Developers & MuseFlow sandbox host.",
-    rag: "AI & RAG: Zero-cloud Qdrant + llama.cpp GGUF retrieval, Constructure AI FAISS search, and LayoutLMv3 PII redaction.",
-    vision: "Computer Vision & Edge AI: Real-time YOLO, OpenCV & ANPR pipelines running on edge devices (KAAVAL AI & VictimLocator-360).",
-    flutter: "Flutter Mobile: 6-language Pathrose Marine commerce app, MuseFlow WebSocket mobile IDE & VictimLocator-360 field app.",
-  };
-
   if (filterableItems.length) {
-    const applyProjectFilter = ({ category = null, stack = null }) => {
+    const applyProjectFilter = (category = "all") => {
       let visibleTotal = 0;
 
       filterableItems.forEach((item) => {
         const categories = (item.getAttribute("data-category") || "").split(/\s+/);
-        const stacks = (item.getAttribute("data-stack") || "").split(/\s+/);
-        let match = true;
-
-        if (category && category !== "all") {
-          match = categories.includes(category);
-        } else if (stack && stack !== "all") {
-          match = stacks.includes(stack);
-        }
-
+        const match = category === "all" || categories.includes(category);
         item.hidden = !match;
         if (match) visibleTotal += 1;
       });
 
       filterBtns.forEach((btn) => {
-        const pressed = category ? btn.getAttribute("data-filter") === category : false;
-        btn.setAttribute("aria-pressed", String(pressed));
-      });
-      stackBtns.forEach((btn) => {
-        const pressed = stack ? btn.getAttribute("data-stack-filter") === stack : false;
-        btn.setAttribute("aria-pressed", String(pressed));
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-filter") === category));
       });
 
       if (filterCount) {
         filterCount.textContent = `Showing ${visibleTotal} of ${filterableItems.length} builds`;
-      }
-      if (stackSummary) {
-        stackSummary.textContent = stack ? STACK_NOTES[stack] || STACK_NOTES.all : STACK_NOTES.all;
       }
       if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
         requestAnimationFrame(() => window.ScrollTrigger.refresh());
@@ -272,30 +246,434 @@
 
     filterBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
-        const cat = btn.getAttribute("data-filter") || "all";
-        applyProjectFilter({ category: cat, stack: null });
+        applyProjectFilter(btn.getAttribute("data-filter") || "all");
+      });
+    });
+  }
+
+  // ------------------------------------------
+  // 7B. INTERACTIVE TECHNOLOGY STACK SHOWCASE
+  // ------------------------------------------
+  const techCatBtns = Array.from(document.querySelectorAll("[data-tech-cat]"));
+  const techGroupCards = Array.from(document.querySelectorAll("#techGroupsGrid [data-tech-group]"));
+  const techGroupsGrid = document.getElementById("techGroupsGrid");
+  const techItemBtns = Array.from(document.querySelectorAll("[data-tech-item]"));
+  const techSpotIconImg = document.getElementById("techSpotIconImg");
+  const techSpotTitle = document.getElementById("techSpotTitle");
+  const techSpotBadge = document.getElementById("techSpotBadge");
+  const techSpotDesc = document.getElementById("techSpotDesc");
+  const techSpotLinks = document.getElementById("techSpotLinks");
+
+  const TECH_SPOTLIGHT = {
+    python: {
+      name: "Python",
+      badge: "Core Language · Backend & AI",
+      icon: "assets/images/techstack/python.svg",
+      desc: "Primary language across FastAPI services, YOLO pipelines, OCR extraction, and LLM automation.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "Offline RAG", href: "work/offline-rag.html" },
+        { label: "MuseFlow", href: "work/museflow.html" },
+      ],
+    },
+    java: {
+      name: "Java",
+      badge: "Language · OOP & Systems",
+      icon: "assets/images/techstack/java.svg",
+      desc: "Object-oriented backend foundations, data structures, and Android/Spring exploration.",
+      links: [{ label: "Agency Partnerships", href: "agency-partnerships/index.html" }],
+    },
+    cplusplus: {
+      name: "C++",
+      badge: "Language · Embedded & Edge",
+      icon: "assets/images/techstack/cplusplus.svg",
+      desc: "Low-latency firmware and hardware-interfacing modules on edge nodes and sensors.",
+      links: [
+        { label: "VictimLocator-360", href: "work/victim-locator.html" },
+        { label: "Computer Vision", href: "computer-vision/index.html" },
+      ],
+    },
+    javascript: {
+      name: "JavaScript",
+      badge: "Language · Web Interfaces",
+      icon: "assets/images/techstack/javascript.svg",
+      desc: "Interactive dashboards, static delivery systems, and multi-route client portals.",
+      links: [{ label: "NPSH Developers", href: "work/npsh-developers.html" }],
+    },
+    dart: {
+      name: "Dart",
+      badge: "Language · Cross-Platform Mobile",
+      icon: "assets/images/techstack/dart.svg",
+      desc: "Powering Flutter mobile interfaces wired to FastAPI backends and WebSockets.",
+      links: [
+        { label: "Pathrose Marine", href: "work/pathrose-marine.html" },
+        { label: "MuseFlow", href: "work/museflow.html" },
+      ],
+    },
+    sql: {
+      name: "SQL",
+      badge: "Query Language · Relational Data",
+      icon: "assets/images/techstack/sql.svg",
+      desc: "Schema design, joins, indexing, and multi-tenant queries across Postgres and SQLite.",
+      links: [
+        { label: "NPSH Developers", href: "work/npsh-developers.html" },
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+      ],
+    },
+    fastapi: {
+      name: "FastAPI",
+      badge: "Primary Backend Stack",
+      icon: "assets/images/techstack/fastapi.svg",
+      desc: "Async REST APIs, webhook handlers, auth gateways, and sandboxed AI/execution servers.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "NPSH Developers", href: "work/npsh-developers.html" },
+        { label: "MuseFlow", href: "work/museflow.html" },
+      ],
+    },
+    flask: {
+      name: "Flask",
+      badge: "Backend Microservices",
+      icon: "assets/images/techstack/flask.svg",
+      desc: "Lightweight Python API services and rapid computer-vision prototype dashboards.",
+      links: [{ label: "VictimLocator-360", href: "work/victim-locator.html" }],
+    },
+    spring: {
+      name: "Spring Boot",
+      badge: "Explored · Java Microservices",
+      icon: "assets/images/techstack/spring.svg",
+      desc: "Explored framework for Java REST services alongside primary Python/FastAPI delivery.",
+      links: [{ label: "Discuss Backend", href: "#contact" }],
+    },
+    react: {
+      name: "React",
+      badge: "Web Frontend · Dashboards",
+      icon: "assets/images/techstack/react.svg",
+      desc: "Operator portals, HR suites, and AI document viewers connected to FastAPI APIs.",
+      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+    },
+    flutter: {
+      name: "Flutter",
+      badge: "Mobile Engineering · Android / iOS",
+      icon: "assets/images/techstack/flutter.svg",
+      desc: "Production multi-language commerce and WebSocket-driven mobile apps.",
+      links: [
+        { label: "Pathrose Marine", href: "work/pathrose-marine.html" },
+        { label: "MuseFlow", href: "work/museflow.html" },
+        { label: "VictimLocator-360", href: "work/victim-locator.html" },
+      ],
+    },
+    html5: {
+      name: "HTML5",
+      badge: "Web Structure · SEO & Semantics",
+      icon: "assets/images/techstack/html5.svg",
+      desc: "Accessible semantic markup, structured JSON-LD metadata, and fast static sites.",
+      links: [{ label: "NPSH Developers", href: "work/npsh-developers.html" }],
+    },
+    css3: {
+      name: "CSS3",
+      badge: "UI Systems · Responsive Design",
+      icon: "assets/images/techstack/css3.svg",
+      desc: "Editorial design tokens, fluid clamp() typography, and mobile-first grids.",
+      links: [{ label: "NPSH Developers", href: "work/npsh-developers.html" }],
+    },
+    pytorch: {
+      name: "PyTorch",
+      badge: "Deep Learning & Vision",
+      icon: "assets/images/techstack/pytorch.svg",
+      desc: "Custom detection, sequence modeling, and edge-quantized inference pipelines.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "Computer Vision", href: "computer-vision/index.html" },
+      ],
+    },
+    yolo: {
+      name: "YOLO",
+      badge: "Real-Time Object Detection",
+      icon: "assets/images/techstack/yolo.svg",
+      desc: "Vehicle, helmet, survivor, and real-time junction detection deployed on edge nodes.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "VictimLocator-360", href: "work/victim-locator.html" },
+      ],
+    },
+    opencv: {
+      name: "OpenCV",
+      badge: "Computer Vision Pipeline",
+      icon: "assets/images/techstack/opencv.svg",
+      desc: "Frame capture, geometric cropping, ANPR preprocessing, and visual redaction overlays.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "Computer Vision", href: "computer-vision/index.html" },
+      ],
+    },
+    huggingface: {
+      name: "Hugging Face",
+      badge: "Model Ecosystem",
+      icon: "assets/images/techstack/huggingface.svg",
+      desc: "Open-weights embeddings, LayoutLMv3 document models, and local model packaging.",
+      links: [
+        { label: "Offline RAG", href: "work/offline-rag.html" },
+        { label: "AI Automation", href: "ai-automation/index.html" },
+      ],
+    },
+    transformers: {
+      name: "Transformers",
+      badge: "NLP & Document Models",
+      icon: "assets/images/techstack/transformers.svg",
+      desc: "Fine-tuned document understanding, PII classification, and sequence pipelines.",
+      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+    },
+    "sentence-transformers": {
+      name: "Sentence Transformers",
+      badge: "Dense Semantic Embeddings",
+      icon: "assets/images/techstack/huggingface.svg",
+      desc: "CPU-friendly multi-document chunk embeddings for offline enterprise search.",
+      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+    },
+    faiss: {
+      name: "FAISS",
+      badge: "Local Vector Indexing",
+      icon: "assets/images/techstack/faiss.svg",
+      desc: "Fast in-memory similarity search for construction drawings and document RAG.",
+      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+    },
+    qdrant: {
+      name: "Qdrant",
+      badge: "Production Vector Store",
+      icon: "assets/images/techstack/qdrant.svg",
+      desc: "Filtered semantic retrieval with page-level metadata for air-gapped RAG.",
+      links: [
+        { label: "Offline RAG", href: "work/offline-rag.html" },
+        { label: "AI Automation", href: "ai-automation/index.html" },
+      ],
+    },
+    llamacpp: {
+      name: "llama.cpp",
+      badge: "Local GGUF Inference",
+      icon: "assets/images/techstack/llamacpp.svg",
+      desc: "Zero-cloud quantized LLM inference on CPU/workstation hardware for private documents.",
+      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+    },
+    postgresql: {
+      name: "PostgreSQL",
+      badge: "Primary Relational Store",
+      icon: "assets/images/techstack/postgresql.svg",
+      desc: "Transactional product schemas, violation logs, RLS rules, and audit trails.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "NPSH Developers", href: "work/npsh-developers.html" },
+      ],
+    },
+    mysql: {
+      name: "MySQL",
+      badge: "Relational Database",
+      icon: "assets/images/techstack/mysql.svg",
+      desc: "Structured business records and legacy application database integrations.",
+      links: [{ label: "Agency Partnerships", href: "agency-partnerships/index.html" }],
+    },
+    mongodb: {
+      name: "MongoDB",
+      badge: "Document Store",
+      icon: "assets/images/techstack/mongodb.svg",
+      desc: "Flexible JSON catalogs and semi-structured event logs where schemas evolve.",
+      links: [{ label: "Agency Partnerships", href: "agency-partnerships/index.html" }],
+    },
+    redis: {
+      name: "Redis",
+      badge: "Cache & Worker Queue",
+      icon: "assets/images/techstack/redis.svg",
+      desc: "Celery task queues, rate limiting, and background OCR/AI job coordination.",
+      links: [{ label: "AI Automation", href: "ai-automation/index.html" }],
+    },
+    sqlite: {
+      name: "SQLite",
+      badge: "Embedded Local Storage",
+      icon: "assets/images/techstack/sqlite.svg",
+      desc: "Lightweight local-first state and offline metadata persistence without external servers.",
+      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+    },
+    supabase: {
+      name: "Supabase",
+      badge: "Postgres & Auth Platform",
+      icon: "assets/images/techstack/supabase.svg",
+      desc: "Row-level role access control (RBAC) and managed Postgres for rapid SaaS delivery.",
+      links: [{ label: "Backend & SaaS", href: "#services" }],
+    },
+    docker: {
+      name: "Docker",
+      badge: "Containerized Deployment",
+      icon: "assets/images/techstack/docker.svg",
+      desc: "Reproducible FastAPI, Celery, vector DB, and isolated code-execution containers.",
+      links: [
+        { label: "MuseFlow", href: "work/museflow.html" },
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+      ],
+    },
+    aws: {
+      name: "AWS",
+      badge: "Cloud Infrastructure",
+      icon: "assets/images/techstack/aws.svg",
+      desc: "EC2 compute, S3 storage, and cloud deployment pipelines for backend APIs.",
+      links: [{ label: "Agency Partnerships", href: "agency-partnerships/index.html" }],
+    },
+    azure: {
+      name: "Microsoft Azure",
+      badge: "Cloud Services",
+      icon: "assets/images/techstack/azure.svg",
+      desc: "Managed hosting, enterprise identity integrations, and cloud storage setups.",
+      links: [{ label: "AI Automation", href: "ai-automation/index.html" }],
+    },
+    git: {
+      name: "Git",
+      badge: "Version Control",
+      icon: "assets/images/techstack/git.svg",
+      desc: "Clean feature-branch workflows, rebase hygiene, and white-label client handovers.",
+      links: [{ label: "Agency Partnerships", href: "agency-partnerships/index.html" }],
+    },
+    github: {
+      name: "GitHub",
+      badge: "CI & Collaboration",
+      icon: "assets/images/techstack/github.svg",
+      desc: "Pull requests, Actions automation, issue tracking, and agency repo reviews.",
+      links: [{ label: "MuseFlow", href: "work/museflow.html" }],
+    },
+    linux: {
+      name: "Linux",
+      badge: "Server & Edge OS",
+      icon: "assets/images/techstack/linux.svg",
+      desc: "Systemd services, edge board provisioning, SSH debugging, and production VPS hosts.",
+      links: [
+        { label: "KAAVAL AI", href: "work/kaaval-ai.html" },
+        { label: "Computer Vision", href: "computer-vision/index.html" },
+      ],
+    },
+    powerbi: {
+      name: "Power BI",
+      badge: "BI & Operational Reporting",
+      icon: "assets/images/techstack/powerbi.svg",
+      desc: "KPI dashboards and operational reporting pipelines for business analytics.",
+      links: [{ label: "Experience", href: "#experience" }],
+    },
+    excel: {
+      name: "Microsoft Excel",
+      badge: "Spreadsheets & Ops Audits",
+      icon: "assets/images/techstack/excel.svg",
+      desc: "Structured CSV/XLSX ingestion, data reconciliation, and reporting automation.",
+      links: [{ label: "AI Automation", href: "ai-automation/index.html" }],
+    },
+    postman: {
+      name: "Postman",
+      badge: "API Contract Testing",
+      icon: "assets/images/techstack/postman.svg",
+      desc: "Endpoint verification, auth header suites, and clean backend API collections.",
+      links: [{ label: "Pathrose Marine", href: "work/pathrose-marine.html" }],
+    },
+    vscode: {
+      name: "Visual Studio Code",
+      badge: "Primary IDE",
+      icon: "assets/images/techstack/vscode.svg",
+      desc: "Remote SSH edge debugging, Python profiling, and multi-service workspaces.",
+      links: [{ label: "MuseFlow", href: "work/museflow.html" }],
+    },
+    canva: {
+      name: "Canva",
+      badge: "Presentation & Docs",
+      icon: "assets/images/techstack/canva.svg",
+      desc: "Clean stakeholder pitch visuals and architecture handover summaries.",
+      links: [{ label: "Contact", href: "#contact" }],
+    },
+    figma: {
+      name: "Figma",
+      badge: "UI Architecture & Wireframes",
+      icon: "assets/images/techstack/figma.svg",
+      desc: "Translating design systems, responsive specs, and user flows into production code.",
+      links: [{ label: "NPSH Developers", href: "work/npsh-developers.html" }],
+    },
+  };
+
+  if (techItemBtns.length && techSpotTitle && techSpotBadge && techSpotDesc && techSpotLinks) {
+    const selectTechItem = (techId) => {
+      const info = TECH_SPOTLIGHT[techId];
+      if (!info) return;
+
+      techItemBtns.forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-tech-item") === techId));
+      });
+
+      if (techSpotIconImg) {
+        techSpotIconImg.src = info.icon;
+        techSpotIconImg.alt = `${info.name} logo`;
+      }
+      techSpotTitle.textContent = info.name;
+      techSpotBadge.textContent = info.badge;
+      techSpotDesc.textContent = info.desc;
+
+      techSpotLinks.textContent = "";
+      info.links.forEach((linkInfo) => {
+        const a = document.createElement("a");
+        a.className = "tech-spot-link";
+        a.href = linkInfo.href;
+        a.textContent = `${linkInfo.label} →`;
+        techSpotLinks.appendChild(a);
+      });
+    };
+
+    techItemBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectTechItem(btn.getAttribute("data-tech-item") || "fastapi");
       });
     });
 
-    stackBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const stack = btn.getAttribute("data-stack-filter") || "all";
-        const alreadyActive = btn.getAttribute("aria-pressed") === "true";
-        if (alreadyActive || stack === "all") {
-          applyProjectFilter({ category: "all", stack: null });
-        } else {
-          applyProjectFilter({ category: null, stack });
+    techCatBtns.forEach((tabBtn) => {
+      tabBtn.addEventListener("click", () => {
+        const cat = tabBtn.getAttribute("data-tech-cat") || "all";
+        techCatBtns.forEach((b) => b.setAttribute("aria-pressed", String(b === tabBtn)));
+
+        let firstVisibleItem = null;
+        let currentIsVisible = false;
+
+        techGroupCards.forEach((card) => {
+          const match = cat === "all" || card.getAttribute("data-tech-group") === cat;
+          card.hidden = !match;
+          if (match) {
+            const firstBtn = card.querySelector("[data-tech-item]");
+            if (!firstVisibleItem && firstBtn) firstVisibleItem = firstBtn;
+            if (card.querySelector('[data-tech-item][aria-pressed="true"]')) {
+              currentIsVisible = true;
+            }
+          }
+        });
+
+        if (techGroupsGrid) {
+          techGroupsGrid.classList.toggle("is-single", cat !== "all");
+        }
+
+        if (!currentIsVisible && firstVisibleItem) {
+          selectTechItem(firstVisibleItem.getAttribute("data-tech-item") || "fastapi");
+        }
+
+        if (window.ScrollTrigger && typeof window.ScrollTrigger.refresh === "function") {
+          requestAnimationFrame(() => window.ScrollTrigger.refresh());
         }
       });
     });
 
-    document.querySelectorAll("[data-jump-stack]").forEach((skillBtn) => {
-      skillBtn.addEventListener("click", () => {
-        const targetStack = skillBtn.getAttribute("data-jump-stack");
-        if (targetStack) {
-          applyProjectFilter({ category: null, stack: targetStack });
-          const targetEl = document.getElementById("projects");
-          if (targetEl) targetEl.scrollIntoView({ behavior: "smooth" });
+    document.querySelectorAll(".tech-item img").forEach((img) => {
+      img.addEventListener("error", () => {
+        const logoBox = img.closest(".tech-item-logo");
+        if (!logoBox) return;
+        const name = (img.alt || "T").replace(/\s+logo$/i, "").trim();
+        img.hidden = true;
+        if (!logoBox.querySelector(".tech-logo-fallback")) {
+          const fallback = document.createElement("span");
+          fallback.className = "tech-logo-fallback";
+          fallback.textContent = name.slice(0, 2).toUpperCase();
+          fallback.style.fontFamily = "var(--font-mono)";
+          fallback.style.fontSize = "0.75rem";
+          fallback.style.fontWeight = "600";
+          fallback.style.color = "var(--gold-primary)";
+          logoBox.appendChild(fallback);
         }
       });
     });

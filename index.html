@@ -29,9 +29,9 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=4">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/base.css?v=5">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=5">
 
   <script type="application/ld+json">
   {
@@ -688,8 +688,272 @@
       </div>
     </section>
 
+    <!-- ===== TECHNOLOGY STACK SHOWCASE ===== -->
+    <section class="section" id="tech-stack">
+      <div class="container">
+        <div data-reveal="up">
+          <span class="section-eyebrow">TECHNICAL ECOSYSTEM</span>
+          <h2 class="section-heading">Technology Stack</h2>
+          <p class="section-subtext">Select any category or click a technology to inspect delivered case studies.</p>
+        </div>
+
+        <div class="tech-filter-bar" role="group" aria-label="Filter technology categories" data-reveal="up">
+          <button type="button" class="filter-btn" data-tech-cat="all" aria-pressed="true">All Stack</button>
+          <button type="button" class="filter-btn" data-tech-cat="languages" aria-pressed="false">Languages</button>
+          <button type="button" class="filter-btn" data-tech-cat="backend-app" aria-pressed="false">Backend &amp; App</button>
+          <button type="button" class="filter-btn" data-tech-cat="ai-vision" aria-pressed="false">AI, ML &amp; Vision</button>
+          <button type="button" class="filter-btn" data-tech-cat="databases" aria-pressed="false">Databases</button>
+          <button type="button" class="filter-btn" data-tech-cat="cloud-devops" aria-pressed="false">Cloud &amp; DevOps</button>
+          <button type="button" class="filter-btn" data-tech-cat="tools" aria-pressed="false">Tools</button>
+        </div>
+
+        <div class="tech-spotlight-bar" id="techSpotlightPanel" aria-live="polite" data-reveal="up">
+          <div class="tech-spot-main">
+            <div class="tech-spot-icon">
+              <img id="techSpotIconImg" src="assets/images/techstack/fastapi.svg" alt="FastAPI logo" width="28" height="28">
+            </div>
+            <div>
+              <div class="tech-spot-title-row">
+                <strong id="techSpotTitle">FastAPI</strong>
+                <span class="tech-spot-badge" id="techSpotBadge">Primary Backend Stack</span>
+              </div>
+              <p class="tech-spot-desc" id="techSpotDesc">Async REST APIs, webhook handlers, auth gateways, and sandboxed AI/execution servers.</p>
+            </div>
+          </div>
+          <div class="tech-spot-links" id="techSpotLinks">
+            <a href="work/kaaval-ai.html" class="tech-spot-link">KAAVAL AI →</a>
+            <a href="work/npsh-developers.html" class="tech-spot-link">NPSH Developers →</a>
+            <a href="work/museflow.html" class="tech-spot-link">MuseFlow →</a>
+          </div>
+        </div>
+
+        <div class="tech-groups-grid" id="techGroupsGrid" data-stagger>
+          <!-- 01 · Programming Languages -->
+          <article class="tech-group-card" data-tech-group="languages" data-spotlight>
+            <div class="tech-group-head">
+              <h3>Programming Languages</h3>
+              <span class="tech-group-num">01</span>
+            </div>
+            <div class="tech-logo-grid">
+              <button type="button" class="tech-item is-featured" data-tech-item="python" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/python.svg" alt="Python logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Python</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="java" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/java.svg" alt="Java logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Java</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="cplusplus" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/cplusplus.svg" alt="C++ logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">C++</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="javascript" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/javascript.svg" alt="JavaScript logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">JavaScript</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="dart" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/dart.svg" alt="Dart logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Dart</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="sql" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/sql.svg" alt="SQL icon" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">SQL</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 · Backend & App Development -->
+          <article class="tech-group-card" data-tech-group="backend-app" data-spotlight>
+            <div class="tech-group-head">
+              <h3>Backend &amp; App Dev</h3>
+              <span class="tech-group-num">02</span>
+            </div>
+            <div class="tech-logo-grid">
+              <button type="button" class="tech-item is-featured" data-tech-item="fastapi" aria-pressed="true">
+                <span class="tech-item-logo"><img src="assets/images/techstack/fastapi.svg" alt="FastAPI logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">FastAPI</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="flask" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/flask.svg" alt="Flask logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Flask</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="spring" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/spring.svg" alt="Spring Boot logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Spring Boot</span>
+                <span class="tech-item-note">Explored</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="react" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/react.svg" alt="React logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">React</span>
+              </button>
+              <button type="button" class="tech-item is-featured" data-tech-item="flutter" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/flutter.svg" alt="Flutter logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Flutter</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="html5" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/html5.svg" alt="HTML5 logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">HTML5</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="css3" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/css3.svg" alt="CSS3 logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">CSS3</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 · AI, ML & Computer Vision -->
+          <article class="tech-group-card" data-tech-group="ai-vision" data-spotlight>
+            <div class="tech-group-head">
+              <h3>AI, ML &amp; Vision</h3>
+              <span class="tech-group-num">03</span>
+            </div>
+            <div class="tech-logo-grid">
+              <button type="button" class="tech-item is-featured" data-tech-item="pytorch" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/pytorch.svg" alt="PyTorch logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">PyTorch</span>
+              </button>
+              <button type="button" class="tech-item is-featured" data-tech-item="yolo" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/yolo.svg" alt="YOLO logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">YOLO</span>
+              </button>
+              <button type="button" class="tech-item is-featured" data-tech-item="opencv" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/opencv.svg" alt="OpenCV logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">OpenCV</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="huggingface" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/huggingface.svg" alt="Hugging Face logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Hugging Face</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="transformers" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/transformers.svg" alt="Transformers icon" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Transformers</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="sentence-transformers" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/huggingface.svg" alt="Sentence Transformers icon" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Sentence-BERT</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="faiss" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/faiss.svg" alt="FAISS icon" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">FAISS</span>
+              </button>
+              <button type="button" class="tech-item is-featured" data-tech-item="qdrant" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/qdrant.svg" alt="Qdrant logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Qdrant</span>
+              </button>
+              <button type="button" class="tech-item is-featured" data-tech-item="llamacpp" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/llamacpp.svg" alt="llama.cpp logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">llama.cpp</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 · Databases & Storage -->
+          <article class="tech-group-card" data-tech-group="databases" data-spotlight>
+            <div class="tech-group-head">
+              <h3>Databases &amp; Storage</h3>
+              <span class="tech-group-num">04</span>
+            </div>
+            <div class="tech-logo-grid">
+              <button type="button" class="tech-item is-featured" data-tech-item="postgresql" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/postgresql.svg" alt="PostgreSQL logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">PostgreSQL</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="mysql" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/mysql.svg" alt="MySQL logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">MySQL</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="mongodb" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/mongodb.svg" alt="MongoDB logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">MongoDB</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="redis" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/redis.svg" alt="Redis logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Redis</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="sqlite" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/sqlite.svg" alt="SQLite logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">SQLite</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="supabase" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/supabase.svg" alt="Supabase logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Supabase</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05 · Cloud & Deployment -->
+          <article class="tech-group-card" data-tech-group="cloud-devops" data-spotlight>
+            <div class="tech-group-head">
+              <h3>Cloud &amp; Deployment</h3>
+              <span class="tech-group-num">05</span>
+            </div>
+            <div class="tech-logo-grid">
+              <button type="button" class="tech-item is-featured" data-tech-item="docker" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/docker.svg" alt="Docker logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Docker</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="aws" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/aws.svg" alt="AWS logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">AWS</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="azure" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/azure.svg" alt="Microsoft Azure logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Azure</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="git" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/git.svg" alt="Git logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Git</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="github" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/github.svg" alt="GitHub logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">GitHub</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="linux" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/linux.svg" alt="Linux logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Linux</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 · Engineering & Productivity Tools -->
+          <article class="tech-group-card" data-tech-group="tools" data-spotlight>
+            <div class="tech-group-head">
+              <h3>Engineering Tools</h3>
+              <span class="tech-group-num">06</span>
+            </div>
+            <div class="tech-logo-grid">
+              <button type="button" class="tech-item" data-tech-item="powerbi" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/powerbi.svg" alt="Power BI logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Power BI</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="excel" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/excel.svg" alt="Microsoft Excel logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Excel</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="postman" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/postman.svg" alt="Postman logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Postman</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="vscode" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/vscode.svg" alt="VS Code logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">VS Code</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="canva" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/canva.svg" alt="Canva logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Canva</span>
+              </button>
+              <button type="button" class="tech-item" data-tech-item="figma" aria-pressed="false">
+                <span class="tech-item-logo"><img src="assets/images/techstack/figma.svg" alt="Figma logo" width="28" height="28" loading="lazy" decoding="async"></span>
+                <span class="tech-item-name">Figma</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== CASE STUDIES & SELECTED WORK (3-TIER ARCHITECTURE) ===== -->
-    <section class="section" id="projects">
+    <section class="section section-alt" id="projects">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">SELECTED WORK</span>
@@ -697,7 +961,7 @@
           <p class="section-subtext">Flagship police deployment, paid client platforms, and AI engineering systems.</p>
         </div>
 
-        <!-- Interactive Category & Tech Filter Bar -->
+        <!-- Interactive Category Filter Bar -->
         <div class="project-controls" data-reveal="up" aria-label="Filter case studies and builds">
           <div class="filter-row">
             <div class="filter-bar" id="projectFilters" role="group" aria-label="Category filter">
@@ -708,16 +972,6 @@
               <button type="button" class="filter-btn" data-filter="edge-ai" aria-pressed="false">Edge AI &amp; Vision</button>
             </div>
             <span class="filter-count" id="filterResultCount">Showing 13 of 13 builds</span>
-          </div>
-          <div class="stack-row">
-            <span class="stack-row-label">Stack Explorer:</span>
-            <div class="stack-pills" role="group" aria-label="Technology stack filter">
-              <button type="button" class="stack-btn" data-stack-filter="fastapi" aria-pressed="false">Python / FastAPI</button>
-              <button type="button" class="stack-btn" data-stack-filter="rag" aria-pressed="false">RAG / Qdrant</button>
-              <button type="button" class="stack-btn" data-stack-filter="vision" aria-pressed="false">YOLO / OpenCV</button>
-              <button type="button" class="stack-btn" data-stack-filter="flutter" aria-pressed="false">Flutter Mobile</button>
-            </div>
-            <span class="stack-summary-banner" id="stackSummaryBanner">Select a core stack filter to isolate matching case studies and technical builds.</span>
           </div>
         </div>
 
@@ -1042,7 +1296,7 @@
     </section>
 
     <!-- ===== HOW I WORK ===== -->
-    <section class="section section-alt" id="process">
+    <section class="section" id="process">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">PROCESS &amp; ENGAGEMENT</span>
@@ -1133,7 +1387,7 @@
     </section>
 
     <!-- ===== EXPERIENCE & RECOGNITION ===== -->
-    <section class="section" id="experience">
+    <section class="section section-alt" id="experience">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">CREDENTIALS</span>
@@ -1222,7 +1476,7 @@
     </section>
 
     <!-- ===== ABOUT ===== -->
-    <section class="section section-alt" id="about">
+    <section class="section" id="about">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">ABOUT</span>
@@ -1276,51 +1530,33 @@
               I partner directly with agencies and product teams to ship FastAPI backends, RAG pipelines, automation workflows, and Edge Computer Vision — cleanly documented and easy for internal teams to extend.
             </p>
 
-            <div class="skills-matrix">
-              <div class="skill-group">
-                <h4><button type="button" data-jump-stack="fastapi" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">Backend (View Projects →)</button></h4>
-                <div class="skill-chips">
-                  <span class="tag-neutral">Python</span>
-                  <span class="tag-neutral">FastAPI</span>
-                  <span class="tag-neutral">PostgreSQL</span>
-                  <span class="tag-neutral">REST &amp; WebSockets</span>
-                </div>
+            <div class="about-principles">
+              <div class="about-principle">
+                <span>01 / DELIVERY</span>
+                <strong>Architecture First</strong>
+                <small>Clear schemas, typed endpoints, and realistic milestones before writing code.</small>
               </div>
-              <div class="skill-group">
-                <h4><button type="button" data-jump-stack="rag" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">AI Systems (View Projects →)</button></h4>
-                <div class="skill-chips">
-                  <span class="tag-neutral">RAG</span>
-                  <span class="tag-neutral">Qdrant &amp; FAISS</span>
-                  <span class="tag-neutral">llama.cpp / GGUF</span>
-                  <span class="tag-neutral">LLM APIs</span>
-                </div>
+              <div class="about-principle">
+                <span>02 / WORKFLOW</span>
+                <strong>Clean Git Handover</strong>
+                <small>Scoped pull requests, Dockerized setups, and OpenAPI docs your team can extend.</small>
               </div>
-              <div class="skill-group">
-                <h4><button type="button" data-jump-stack="vision" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">Vision &amp; ML (View Projects →)</button></h4>
-                <div class="skill-chips">
-                  <span class="tag-neutral">PyTorch</span>
-                  <span class="tag-neutral">YOLO (v5 / v8)</span>
-                  <span class="tag-neutral">OpenCV</span>
-                  <span class="tag-neutral">LayoutLMv3 / OCR</span>
-                </div>
-              </div>
-              <div class="skill-group">
-                <h4><button type="button" data-jump-stack="flutter" style="background:none;border:none;color:inherit;font:inherit;cursor:pointer;padding:0;text-align:left;">Frontend, Infra &amp; Mobile (View →)</button></h4>
-                <div class="skill-chips">
-                  <span class="tag-neutral">React &amp; Next.js</span>
-                  <span class="tag-neutral">Docker</span>
-                  <span class="tag-neutral">Redis &amp; Celery</span>
-                  <span class="tag-neutral">Flutter / Dart</span>
-                </div>
+              <div class="about-principle">
+                <span>03 / OWNERSHIP</span>
+                <strong>Direct Senior Execution</strong>
+                <small>Zero agency handoff layers — direct engineering from discovery to launch.</small>
               </div>
             </div>
+            <p style="margin-top:18px;">
+              <a href="#tech-stack" class="text-link">Explore full Technology Stack <span aria-hidden="true">↑</span></a>
+            </p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ===== FAQ ===== -->
-    <section class="section" id="faq">
+    <section class="section section-alt" id="faq">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">FAQ</span>
@@ -1579,6 +1815,7 @@
           <h4>Navigation</h4>
           <a href="#projects">Work</a>
           <a href="#services">Services</a>
+          <a href="#tech-stack">Tech Stack</a>
           <a href="#process">Process</a>
           <a href="#experience">Experience</a>
           <a href="#about">About</a>
@@ -1635,7 +1872,7 @@
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
-  <script src="assets/js/motion.js?v=4" defer></script>
-  <script src="assets/js/main.js?v=4" defer></script>
+  <script src="assets/js/motion.js?v=5" defer></script>
+  <script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
