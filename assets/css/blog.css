@@ -4,8 +4,44 @@
 ========================================== */
 
 .blog-article-hero {
-  padding-top: 138px;
+  padding-top: 126px;
   padding-bottom: 44px;
+}
+
+.blog-back-row {
+  margin-bottom: 16px;
+}
+
+.blog-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(17, 19, 24, 0.04);
+  transition: border-color 200ms ease, color 200ms ease, background 200ms ease, transform 200ms var(--ease-premium);
+}
+
+.blog-back-btn:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+  background: rgba(154, 107, 25, 0.05);
+  transform: translateX(-2px);
+}
+
+.blog-back-arrow {
+  display: inline-block;
+  transition: transform 200ms var(--ease-premium);
+}
+
+.blog-back-btn:hover .blog-back-arrow {
+  transform: translateX(-3px);
 }
 
 .blog-article-header {
