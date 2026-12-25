@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Engineering Blog &amp; Architecture Notes | Sajiv Jess</title>
+  <meta name="description" content="Technical deep-dives, interactive architecture diagrams, and open-source engineering notes by Sajiv Jess covering OpenEnv RL simulations, offline RAG, FastAPI backends, Flutter/Expo mobile systems, and high-level Edge CV design.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="Engineering Blog &amp; Architecture Notes | Sajiv Jess">
+  <meta property="og:description" content="Interactive system breakdowns of open-source releases and high-level architectural notes across FastAPI, RAG, Edge AI, and mobile engineering.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/images/openenv-citygrid.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "name": "Engineering Blog & Architecture Notes — Sajiv Jess",
+        "url": "https://studio.sajivjess.dev/blog/",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "description": "Weekly engineering teardowns covering open-source AI, FastAPI, RAG, mobile, and high-level public system architecture notes."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <span>Engineering Blog</span>
+        </nav>
+
+        <div data-reveal="up">
+          <span class="section-eyebrow">ENGINEERING BLOG &amp; SYSTEM NOTES</span>
+          <h1>Architecture Teardowns Across My Projects</h1>
+          <p class="subpage-lead">
+            Open-source repositories include deep-dive code, endpoints, and interactive simulators. Private &amp; client deployments cover strictly public-safe system lessons without exposing proprietary internals.
+          </p>
+        </div>
+
+        <!-- Featured Lead Article: OpenEnv / CityGrid -->
+        <article class="blog-featured-banner" data-reveal="up">
+          <div class="project-visual">
+            <img src="../assets/images/openenv-citygrid.webp" alt="CityGrid 4x4 urban traffic simulation and multi-agent coordination interface concept" width="1200" height="675" decoding="async">
+            <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/openenv-citygrid.webp" data-lightbox-title="CityGrid Traffic Incident AI (OpenEnv)" data-lightbox-caption="4×4 urban traffic operations RL testbed with FastAPI RPC, safety guards, and 3-agent RLAIF orchestration." data-lightbox-alt="CityGrid 4x4 simulation concept">Inspect ⤢</button>
+          </div>
+          <div>
+            <div class="project-meta-row">
+              <span class="status-pill is-live">Featured Release · OpenEnv</span>
+              <span class="project-role" style="color:var(--gold-light);">Interactive Simulator Inside</span>
+            </div>
+            <h3>CityGrid Traffic Incident AI: Deterministic Physics &amp; Multi-Agent RLAIF</h3>
+            <p>
+              How I built an OpenEnv-compliant 4×4 urban traffic crisis simulation combining seeded determinism, 40% blind sensor outages (<code>-1</code>), hard collision guards, coalition negotiation, and GRPO preference feedback.
+            </p>
+            <div class="project-tags">
+              <span class="tag">OpenEnv</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">RLAIF / GRPO</span>
+              <span class="tag">CoalitionMgr</span>
+            </div>
+            <div class="flagship-actions">
+              <a href="openenv-citygrid-traffic-ai.html" class="btn-primary">
+                Read Deep Dive &amp; Run Sim <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://github.com/SajivJess/CityGridTrafficIncidentAI-RLsimulation" target="_blank" rel="noopener" class="text-link muted">
+                GitHub Repo ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="project-controls" data-reveal="up">
+          <div class="filter-row">
+            <div class="filter-bar" role="group" aria-label="Filter engineering blog articles">
+              <button type="button" class="filter-btn" data-blog-filter="all" aria-pressed="true">All (14)</button>
+              <button type="button" class="filter-btn" data-blog-filter="oss" aria-pressed="false">Open Source (10)</button>
+              <button type="button" class="filter-btn" data-blog-filter="private" aria-pressed="false">Private Case Notes (4)</button>
+              <button type="button" class="filter-btn" data-blog-filter="ai-rag" aria-pressed="false">AI &amp; RAG</button>
+              <button type="button" class="filter-btn" data-blog-filter="edge-vision" aria-pressed="false">Edge &amp; Vision</button>
+              <button type="button" class="filter-btn" data-blog-filter="backend-mobile" aria-pressed="false">Backend &amp; Mobile</button>
+            </div>
+            <span class="filter-count" id="blogResultCount">Showing 14 of 14 engineering notes</span>
+          </div>
+          <div class="stack-row">
+            <label for="blogSearchInput" class="stack-row-label">Search notes</label>
+            <div class="blog-search-wrap" style="flex:1;">
+              <input type="search" id="blogSearchInput" class="blog-search-input" placeholder="Filter by title, technology (FastAPI, Qdrant, YOLO, OpenEnv, Supabase)...">
+            </div>
+          </div>
+        </div>
+
+        <div class="blog-grid" id="blogCatalogGrid" data-stagger>
+          <article class="blog-card" data-spotlight data-blog-cat="oss ai-rag backend-mobile" data-blog-search="openenv citygrid traffic incident ai rl simulation fastapi pydantic coalition grpo rlaif">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">OpenEnv</span>
+            </div>
+            <h3><a href="openenv-citygrid-traffic-ai.html">CityGrid Traffic Incident AI: OpenEnv Simulation &amp; Multi-Agent RLAIF</a></h3>
+            <p>Deterministic 4×4 traffic physics, FastAPI HTTP/WebSocket environment, collision guards, CoalitionManager, and GRPO feedback loops.</p>
+            <div class="project-tags"><span class="tag">OpenEnv</span><span class="tag">FastAPI</span><span class="tag">GRPO</span></div>
+            <div class="blog-card-foot">
+              <a href="openenv-citygrid-traffic-ai.html" class="text-link">Read &amp; Try Sim <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/CityGridTrafficIncidentAI-RLsimulation" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss ai-rag backend-mobile" data-blog-search="offline rag chatbot qdrant e5-small-v2 llama.cpp gguf streamlit chunker page citations">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">RAG</span>
+            </div>
+            <h3><a href="offline-rag-assistant.html">Offline RAG Chatbot: Section Chunking &amp; Line-Numbered Citations Without Cloud APIs</a></h3>
+            <p>How section-aware chunking, ordered neighbor stitching, local Qdrant retrieval, and lazy-loaded GGUF inference deliver auditable local Q&amp;A.</p>
+            <div class="project-tags"><span class="tag">Qdrant</span><span class="tag">llama.cpp</span><span class="tag">e5-small-v2</span></div>
+            <div class="blog-card-foot">
+              <a href="offline-rag-assistant.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/RAG-CHATBOT" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss ai-rag backend-mobile" data-blog-search="museflow jess ide autonomous mobile coding agent flutter fastapi websockets gate approval git diff">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">AI IDE</span>
+            </div>
+            <h3><a href="museflow-mobile-ai-ide.html">MuseFlow (Jess IDE): Two-Gate Approvals &amp; Host Secret Boundaries for Mobile Coding Agents</a></h3>
+            <p>Keeping API keys off mobile clients while streaming live WebSocket agent runs, Gate 1 plan checks, and Gate 2 unified Git-diff approval.</p>
+            <div class="project-tags"><span class="tag">Flutter</span><span class="tag">FastAPI</span><span class="tag">WebSockets</span></div>
+            <div class="blog-card-foot">
+              <a href="museflow-mobile-ai-ide.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="private edge-vision client" data-blog-search="kaaval ai police kanyakumari edge ai computer vision traffic yolo rdk x5 private">
+            <div class="blog-card-top">
+              <span class="blog-card-kind priv">Private Repo · High-Level Note</span>
+              <span class="blog-card-date">Gov Launch</span>
+            </div>
+            <h3><a href="kaaval-ai.html">KAAVAL AI: Why Real-World Traffic Intelligence Belongs on Edge Hardware</a></h3>
+            <p>Public-safe architectural note on decoupling junction edge detection from cloud review dashboards launched with Kanyakumari Police.</p>
+            <div class="project-tags"><span class="tag-neutral">Edge AI</span><span class="tag-neutral">Vision</span><span class="tag-neutral">Private Repo</span></div>
+            <div class="blog-card-foot">
+              <a href="kaaval-ai.html" class="text-link">Read Note <span class="btn-arrow">→</span></a>
+              <a href="../work/kaaval-ai.html" class="text-link muted">Case Study →</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss edge-vision backend-mobile" data-blog-search="victim locator 360 visar360 sih 2024 flask socket.io yolov5 esp32 rtsp lora gpr">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">SIH '24 Win</span>
+            </div>
+            <h3><a href="victimlocator-360.html">VictimLocator-360: Single-Controller Handoffs &amp; Lazy Vision Pipelines in Rescue Robotics</a></h3>
+            <p>Designing conflict-free rover teleoperation queues, hardware-agnostic ESP32 polling, lazy YOLOv5 streams, and GPR telemetry in Flask + Socket.IO.</p>
+            <div class="project-tags"><span class="tag">Flask + Socket.IO</span><span class="tag">YOLOv5</span><span class="tag">ESP32</span></div>
+            <div class="blog-card-foot">
+              <a href="victimlocator-360.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/Victim-Locator-360" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss backend-mobile client" data-blog-search="pathrose marine expo react native typescript supabase 6 languages 130 harbours whatsapp commerce">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">Commerce</span>
+            </div>
+            <h3><a href="pathrose-marine.html">Pathrose Marine: 6-Language Harbour Commerce Across 130+ Indian Landing Centres</a></h3>
+            <p>Engineering coastal i18n across 6 Indian scripts and zero-friction WhatsApp checkout workflows in Expo React Native, TypeScript, and Supabase.</p>
+            <div class="project-tags"><span class="tag">Expo / RN</span><span class="tag">TypeScript</span><span class="tag">Supabase</span></div>
+            <div class="blog-card-foot">
+              <a href="pathrose-marine.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/Pathrose-Marine" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="private backend-mobile client" data-blog-search="npsh developers real estate react 19 fastapi mongodb zod client private">
+            <div class="blog-card-top">
+              <span class="blog-card-kind priv">Private Repo · High-Level Note</span>
+              <span class="blog-card-date">Live Client</span>
+            </div>
+            <h3><a href="npsh-developers.html">NPSH Developers: Pairing Responsive Showcase UX With Typed FastAPI Lead Workflows</a></h3>
+            <p>High-level case note on delivering a fast mobile property showcase backed by schema-validated lead routing for a Chennai builder.</p>
+            <div class="project-tags"><span class="tag-neutral">React 19</span><span class="tag-neutral">FastAPI</span><span class="tag-neutral">Private Repo</span></div>
+            <div class="blog-card-foot">
+              <a href="npsh-developers.html" class="text-link">Read Note <span class="btn-arrow">→</span></a>
+              <a href="https://npshdevelopers.in" target="_blank" rel="noopener" class="text-link muted">Live Site ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss backend-mobile" data-blog-search="hrmspro human resource management system react vite tailwind supabase rls rbac k6 payroll">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">SaaS / RBAC</span>
+            </div>
+            <h3><a href="hrmspro-rbac-suite.html">HRMSPro: Database-Level RBAC &amp; Multi-Portal Workflows With Supabase Postgres</a></h3>
+            <p>Structuring Admin, HR, Department Head, and Employee permissions via Postgres migrations, Row Level Security, and resilient env startup guards.</p>
+            <div class="project-tags"><span class="tag">React + Vite</span><span class="tag">Supabase RLS</span><span class="tag">k6</span></div>
+            <div class="blog-card-foot">
+              <a href="hrmspro-rbac-suite.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/HRMSPro-HumanResourceManagementSystem" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="private ai-rag backend-mobile" data-blog-search="visionguard async pii redaction layoutlmv3 ocr fastapi celery redis queue private">
+            <div class="blog-card-top">
+              <span class="blog-card-kind priv">Private Repo · Pattern Note</span>
+              <span class="blog-card-date">Backend Design</span>
+            </div>
+            <h3><a href="visionguard-async-pii.html">VisionGuard: Why OCR &amp; LayoutLM PII Redaction Belongs in Async Worker Queues</a></h3>
+            <p>Architectural pattern note on keeping HTTP API workers responsive when combining multi-engine OCR and document transformers with Celery + Redis.</p>
+            <div class="project-tags"><span class="tag-neutral">Celery + Redis</span><span class="tag-neutral">Async Pattern</span><span class="tag-neutral">Private Repo</span></div>
+            <div class="blog-card-foot">
+              <a href="visionguard-async-pii.html" class="text-link">Read Note <span class="btn-arrow">→</span></a>
+              <a href="../ai-automation/index.html" class="text-link muted">AI Automation →</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="private ai-rag backend-mobile" data-blog-search="constructure ai project brain construction pdf rag faiss fastapi next.js 14 citations private">
+            <div class="blog-card-top">
+              <span class="blog-card-kind priv">Private Repo · Pattern Note</span>
+              <span class="blog-card-date">Document AI</span>
+            </div>
+            <h3><a href="constructure-ai.html">Constructure AI: Structured Schedule Extraction &amp; Page Citations for Dense PDFs</a></h3>
+            <p>High-level system design note on combining semantic retrieval with schema-constrained JSON extraction for construction specifications.</p>
+            <div class="project-tags"><span class="tag-neutral">FAISS + FastAPI</span><span class="tag-neutral">Schema RAG</span><span class="tag-neutral">Private Repo</span></div>
+            <div class="blog-card-foot">
+              <a href="constructure-ai.html" class="text-link">Read Note <span class="btn-arrow">→</span></a>
+              <a href="talentscout-hiring-assistant.html" class="text-link muted">Shared RAG Note →</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss ai-rag backend-mobile" data-blog-search="talentscout hiring assistant gemini streamlit deterministic state machine word boundary stack">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">Screening AI</span>
+            </div>
+            <h3><a href="talentscout-hiring-assistant.html">TalentScout: Combining a Deterministic 10-Stage State Machine With Gemini Extraction</a></h3>
+            <p>Preventing conversational drift using strict state transitions, word-boundary stack matching, and offline fallbacks when LLM APIs are absent.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">Gemini 2.5</span><span class="tag">Streamlit</span></div>
+            <div class="blog-card-foot">
+              <a href="talentscout-hiring-assistant.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/TalentScout-HiringAssistant" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss ai-rag" data-blog-search="reporzo soul verse youtube pipeline f5-tts ffmpeg web ui automation story">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">Media Auto</span>
+            </div>
+            <h3><a href="reporzo-media-pipeline.html">Reporzo SoulVerse: Orchestrating Narrative Scripting, F5-TTS &amp; GPU FFmpeg Pipelines</a></h3>
+            <p>Structuring multi-stage automated storytelling from uniqueness tracking to voice synthesis, FFmpeg video assembly, and web-UI publishing.</p>
+            <div class="project-tags"><span class="tag">Python</span><span class="tag">F5-TTS</span><span class="tag">FFmpeg</span></div>
+            <div class="blog-card-foot">
+              <a href="reporzo-media-pipeline.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/Reporzo-Soul-Verse-V1" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss edge-vision backend-mobile" data-blog-search="imai tele ophthalmology flask snellen efficientnetb3 niranjana a retinal eye screening">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source Fork · Deep Dive</span>
+              <span class="blog-card-date">Health Tech</span>
+            </div>
+            <h3><a href="imai-tele-ophthalmology.html">ImAI: Guided Snellen Screening, Clinic Upload Security &amp; EfficientNetB3 Triage</a></h3>
+            <p>Maintained fork of Niranjana A's tele-ophthalmology portal adding filename sanitization, configurable clinic storage, and gated clinician routes.</p>
+            <div class="project-tags"><span class="tag">Flask</span><span class="tag">EfficientNetB3</span><span class="tag">Snellen UI</span></div>
+            <div class="blog-card-foot">
+              <a href="imai-tele-ophthalmology.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/ImAI-Tele-Ophthalmology-" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight data-blog-cat="oss backend-mobile client" data-blog-search="devs technical society rec chennai nextjs typescript tailwind shadcn ui web portal">
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Web Build</span>
+              <span class="blog-card-date">Institutional</span>
+            </div>
+            <h3><a href="devs-technical-society.html">DEVS Technical Society: Component-Driven Campus Portal With Next.js &amp; Tailwind</a></h3>
+            <p>Shipping an institutional student society web hub with reusable TypeScript primitives, shadcn/ui components, and clean static navigation.</p>
+            <div class="project-tags"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div>
+            <div class="blog-card-foot">
+              <a href="devs-technical-society.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/Devs-Technical-Society" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="blogEmptyState" hidden style="text-align:center;padding:42px 20px;border:1px solid var(--border);border-radius:16px;background:var(--bg-card);margin-top:18px;">
+          <p style="font-weight:600;color:var(--text-primary);margin-bottom:6px;">No matching articles found.</p>
+          <p style="font-size:0.88rem;color:var(--text-muted);">Try clearing your search input or switching back to "All (14)".</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="../index.html" class="link-gold">Back to Portfolio</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">Visual Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/images/openenv-citygrid.webp" alt="Engineering preview" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>

@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MuseFlow Autonomous Mobile Coding Agent Architecture | Sajiv Jess Blog</title>
+  <meta name="description" content="Architectural breakdown of SajivJess/MuseFlow-AutonomousMobileCodingAgent — Flutter mobile client, FastAPI host sandboxing, 3-model orchestration, and Gate 1 / Gate 2 approval safety.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/museflow-mobile-ai-ide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="MuseFlow: Enforcing Secret Boundaries &amp; Two-Gate Git Approvals From a Mobile AI IDE | Sajiv Jess">
+  <meta property="og:description" content="How to build a Flutter mobile pair-programming client wired over WebSockets to a sandboxed FastAPI host without exposing LLM keys or allowing unverified commits.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/museflow-mobile-ai-ide.html">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/images/museflow-ide.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "MuseFlow: Enforcing Secret Boundaries &amp; Two-Gate Git Approvals From a Mobile AI IDE",
+        "description": "Architectural breakdown of SajivJess/MuseFlow-AutonomousMobileCodingAgent — Flutter mobile client, FastAPI host sandboxing, 3-model orchestration, and Gate 1 / Gate 2 approval safety.",
+        "image": "https://studio.sajivjess.dev/assets/images/museflow-ide.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "publisher": { "@type": "Person", "name": "Sajiv Jess" },
+        "codeRepository": "https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent",
+        "keywords": ["Flutter", "FastAPI", "WebSockets", "Python", "Git Diffs", "pytest"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "MuseFlow (Jess IDE)", "item": "https://studio.sajivjess.dev/blog/museflow-mobile-ai-ide.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="index.html">Engineering Blog</a><span>/</span>
+          <span>MuseFlow (Jess IDE)</span>
+        </nav>
+
+        <div class="blog-article-header" data-reveal="up">
+          <div class="blog-badge-row">
+            <span class="blog-visibility-pill is-oss">Open Source · Apache-2.0 License</span>
+            <span class="tag">Mobile AI IDE · Flutter · FastAPI</span>
+          </div>
+          <h1>MuseFlow: Enforcing Secret Boundaries &amp; Two-Gate Git Approvals From a Mobile AI IDE</h1>
+          <p class="subpage-lead">How to build a Flutter mobile pair-programming client wired over WebSockets to a sandboxed FastAPI host without exposing LLM keys or allowing unverified commits.</p>
+
+          <div class="blog-meta-strip">
+            <span><strong>Author:</strong> Sajiv Jess</span>
+            <span><strong>Role:</strong> Solo Developer</span>
+            <span><strong>Repository:</strong> MuseFlow-AutonomousMobileCodingAgent</span>
+            <span><strong>Published:</strong> Dec 2026</span>
+          </div>
+
+          <div class="blog-hero-actions">
+            <span class="magnetic-wrap" data-magnetic><a href="https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent" target="_blank" rel="noopener" class="btn-primary">Inspect GitHub Repository <span class="btn-arrow" aria-hidden="true">↗</span></a></span>
+            <a href="../work/museflow.html" class="btn-secondary">View Case Study →</a>
+            <button type="button" class="btn-secondary" data-copy-url>Copy Blog Link</button>
+          </div>
+        </div>
+        
+        <div class="case-hero-media" data-reveal="up">
+          <img src="../assets/images/museflow-ide.webp" alt="MuseFlow mobile Git-diff approval and FastAPI sandbox terminal preview" width="1200" height="675" decoding="async">
+          <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/museflow-ide.webp" data-lightbox-title="MuseFlow (Jess IDE)" data-lightbox-caption="How to build a Flutter mobile pair-programming client wired over WebSockets to a sandboxed FastAPI host without exposing LLM keys or allowing unverified commits." data-lightbox-alt="MuseFlow mobile Git-diff approval and FastAPI sandbox terminal preview">Inspect ⤢</button>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="article-section" id="problem" data-reveal="up">
+              <span class="section-eyebrow">01 / PROBLEM &amp; CONTEXT</span>
+              <h2>Why Supervising Coding Agents From Mobile Requires Strict Boundaries</h2>
+              <p>Running AI coding tasks remotely from a phone breaks down immediately if you mirror fragile remote-desktop streams or ship API credentials inside mobile bundles:</p>
+              <ul>
+                <li><strong>Credential leakage risk:</strong> Embedding model or GitHub tokens in a mobile APK exposes keys directly; credentials must stay strictly on the development host.</li>
+                <li><strong>Silent broken edits:</strong> Autonomous code agents can pass a partial file edit while breaking existing tests unless commit execution is gated deterministically.</li>
+                <li><strong>Transport trust:</strong> WebSocket streams carrying tool telemetry must strip bearer tokens cleanly from debug logs and block unsafe cleartext traffic.</li>
+              </ul>
+            </div>
+
+            <div class="article-section" id="architecture" data-reveal="up">
+              <span class="section-eyebrow">02 / INTERACTIVE SYSTEM DIAGRAM</span>
+              <h2>Server-Side Secret Boundary &amp; Two-Gate Workflow</h2>
+              <p>Explore how the Flutter client (`jess_app/`) coordinates with the sandboxed FastAPI execution server (`backend/`):</p>
+
+              <div class="arch-studio" data-arch-inspector>
+                <div class="arch-studio-head">
+                  <span class="arch-studio-eyebrow">TWO-GATE MOBILE AGENT IDE · INTERACTIVE FLOW</span>
+                  <span class="arch-studio-hint">Click nodes or use ← / → keys</span>
+                </div>
+
+                <div class="arch-svg-wrap">
+                  <svg class="arch-diagram-svg" viewBox="0 0 760 128" fill="none" aria-label="Interactive MuseFlow (Jess IDE) architecture diagram">
+                    <defs>
+                      <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8C97A"/>
+                      </marker>
+                    </defs>
+                    <line x1="176" y1="63" x2="202" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="366" y1="63" x2="392" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="556" y1="63" x2="582" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    
+                    <g class="arch-svg-node is-active" data-arch-svg-node="flutter" aria-label="Flutter Mobile Client (jess_app/)">
+                      <rect class="node-box" x="14" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="95" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">01 · MOBILE UI</text>
+                      <text x="95" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Flutter Client</text>
+                      <text x="95" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Voice &amp; diff review</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="ws" aria-label="Authenticated FastAPI &amp; WebSocket Host">
+                      <rect class="node-box" x="204" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="285" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">02 · TRANSPORT</text>
+                      <text x="285" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">FastAPI + WS</text>
+                      <text x="285" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Token redaction</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="models" aria-label="Three-Model Agent Pipeline (meta_agent.py)">
+                      <rect class="node-box" x="394" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="475" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">03 · META MODELS</text>
+                      <text x="475" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">3-Model Orchestration</text>
+                      <text x="475" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Voice · Image · Spark</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="gates" aria-label="Contract-First Verification (conversations.py &amp; workspaces.py)">
+                      <rect class="node-box" x="584" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="665" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">04 · TWO GATES</text>
+                      <text x="665" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Gate 1 → Gate 2</text>
+                      <text x="665" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">PROVEN Diff Commit</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="arch-node-pills" role="tablist" aria-label="Inspect architecture components">
+                  
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="true" data-arch-node="flutter">
+                    <span>01 · MOBILE UI</span><strong>Flutter Client</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="ws">
+                    <span>02 · TRANSPORT</span><strong>FastAPI + WS</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="models">
+                    <span>03 · META MODELS</span><strong>3-Model Orchestration</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="gates">
+                    <span>04 · TWO GATES</span><strong>Gate 1 → Gate 2</strong>
+                  </button>
+                </div>
+
+                <div class="arch-detail-stage">
+                  
+                  <div class="arch-detail-panel" data-arch-panel="flutter">
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>01 · MOBILE UI — Flutter Mobile Client (jess_app/)</h4>
+                        <p>Captures push-to-talk voice instructions (<= 15 MB) and UI design prompts, renders live streamed agent steps, and presents Git diff approval cards via scoped short-lived JWTs.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Network Config</span><small>Blocks public cleartext HTTP while allowing localhost / emulator dev</small></div>
+                        <div><span>Mockup Flow</span><small>Interactive UI cards trigger &#x27;Code This Design&#x27; coding runs.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="ws" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>02 · TRANSPORT — Authenticated FastAPI &amp; WebSocket Host</h4>
+                        <p>Terminates client sessions over HTTPS/WebSockets, enforces startup validation on <code>SECRET_KEY</code> length in staging/production, and strips bearer auth tokens from streaming debug logs.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Secret Boundary</span><small>All LLM &amp; GitHub keys stay exclusively in host backend/.env</small></div>
+                        <div><span>Test Suite</span><small>Verified by 122 pytest integration &amp; unit checks.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="models" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>03 · META MODELS — Three-Model Agent Pipeline (meta_agent.py)</h4>
+                        <p>Coordinates <code>muse-voice-transcribe-1.0</code> (voice-to-prompt), <code>muse-image-1.0</code> (UI suggestions), and <code>muse-spark-1.3</code> (autonomous inspect/code/verify loops) with deterministic offline simulation fallbacks.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Offline Fallback</span><small>Simulated Voice Note &amp; Mockup paths work without MODEL_API_KEY</small></div>
+                        <div><span>Workspace Scope</span><small>Enforces sandbox boundary checks inside project workspaces.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="gates" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>04 · TWO GATES — Contract-First Verification (conversations.py &amp; workspaces.py)</h4>
+                        <p>Requires plan sign-off at Gate 1 before edits begin, then blocks commit completion behind Gate 2 (<code>APPROVAL_REQUIRED</code>) unless automated tests pass, verdict equals <code>PROVEN</code>, and the user approves the unified Git diff.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Gate 1</span><small>Scope &amp; execution contract approval prior to codebase mutations</small></div>
+                        <div><span>Gate 2</span><small>Automated check verification + manual Git-diff sign-off.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="implementation" data-reveal="up">
+              <span class="section-eyebrow">03 / ARCHITECTURE VIEWS</span>
+              <h2>Two-Gate Safety Contract vs Host Security</h2>
+              <div class="blog-tabs-box" data-blog-tabs>
+                <div class="blog-tabs-nav" role="tablist" aria-label="Technical breakdown views">
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="true" data-tab-target="gates">1. Gate 1 &amp; Gate 2 Enforcement</button> <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="security">2. Secret Hygiene &amp; Startup Checks</button>
+                </div>
+                
+                <div class="blog-tab-panel" data-tab-panel="gates">
+                  <p>Prompt politeness cannot replace hard backend state gates. MuseFlow transitions tasks into an explicit <code>APPROVAL_REQUIRED</code> state whenever automated checks have not passed or verification status is not <code>PROVEN</code>, preventing unreviewed commits from landing via mobile.</p>
+                  <div class="code-card">
+                    <div class="code-card-head">
+                      <span>Running Backend Verification Locally</span>
+                      <button type="button" class="copy-mini-btn" data-copy-target="code_museflow_mobile_ai_ide_gates">Copy</button>
+                    </div>
+                    <pre id="code_museflow_mobile_ai_ide_gates">git clone https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent.git
+cd MuseFlow-AutonomousMobileCodingAgent/backend
+pytest tests/ -q  # Runs offline-capable integration checks</pre>
+                  </div>
+                </div>
+                <div class="blog-tab-panel" data-tab-panel="security" hidden>
+                  <p>Instead of shipping API keys to Android, <code>backend/</code> rejects weak default <code>SECRET_KEY</code> values (&lt; 32 chars) in staging/production environments and scrubs auth tokens from WebSocket telemetry logs.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="takeaways" data-reveal="up">
+              <span class="section-eyebrow">04 / ENGINEERING LESSONS</span>
+              <h2>Key Decisions &amp; Takeaways</h2>
+              <div class="lessons-grid" data-stagger>
+                <div class="lesson-card">
+                  <span>01 / AUTH</span>
+                  <strong>Fail Closed on Weak Production Secrets</strong>
+                  <p>Checking secret length at startup catches accidental dev-default deployments before exposing staging or production APIs.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>02 / AGENTS</span>
+                  <strong>Gate File Writes &amp; Commits With Real Checks</strong>
+                  <p>Combining Gate 1 planning with Gate 2 verification verdicts makes AI agent autonomy predictable for production teams.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>03 / DEVEX</span>
+                  <strong>Design Deterministic No-Key Simulation Modes</strong>
+                  <p>Providing offline mock fallbacks enables fast CI test suites without external LLM API latency or billing.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-rail">
+            <div class="rail-card" data-toc>
+              <h3>In This Note</h3>
+              <nav class="toc-list" aria-label="Article table of contents">
+                <a href="#problem">01 / Problem &amp; Context</a>
+                <a href="#architecture">02 / Interactive Diagram</a>
+                <a href="#implementation">03 / Architecture Views</a>
+                <a href="#takeaways">04 / Key Takeaways</a>
+              </nav>
+            </div>
+
+            <div class="rail-card">
+              <h3>Technology Tags</h3>
+              <div class="project-tags">
+                <span class="tag">Flutter</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">WebSockets</span>
+                <span class="tag">Python</span>
+                <span class="tag">Git Diffs</span>
+                <span class="tag">pytest</span>
+              </div>
+              <a href="https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;margin-top:8px;">Open Public Repo ↗</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>Need Similar Engineering?</h3>
+              <p style="font-size:0.86rem;margin-bottom:14px;">Partner with me on Python/FastAPI backends, RAG pipelines, or Edge Computer Vision systems.</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a Project →</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>More From the Blog</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="openenv-citygrid-traffic-ai.html" class="text-link">OpenEnv CityGrid RL Simulation →</a>
+                <a href="offline-rag-assistant.html" class="text-link">Offline RAG Chatbot Architecture →</a>
+                <a href="../work/museflow.html" class="text-link">MuseFlow Case Study →</a>
+                <a href="index.html" class="text-link muted">← All 14 Articles</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="index.html" class="link-gold">Engineering Blog</a> · <a href="../index.html">Portfolio Home</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">MuseFlow (Jess IDE) Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/images/museflow-ide.webp" alt="MuseFlow (Jess IDE)" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>

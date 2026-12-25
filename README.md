@@ -23,10 +23,11 @@ Independent Python/FastAPI backend developer, AI integration engineer, and white
 
 - **[KAAVAL AI](https://studio.sajivjess.dev/work/kaaval-ai.html)** — Project Lead for Edge-AI traffic monitoring, helmet-violation detection, and ANPR platform launched in June 2026 with Kanyakumari District Police (`YOLO`, `OpenCV`, `FastAPI`, `PostgreSQL`, `AWS`, `RDK X5`).
 - **[NPSH Developers](https://studio.sajivjess.dev/work/npsh-developers.html)** — Production `React 19`, `FastAPI`, and `MongoDB` real-estate web platform ([npshdevelopers.in](https://npshdevelopers.in)).
-- **[Pathrose Marine](https://studio.sajivjess.dev/work/pathrose-marine.html)** — Six-language `Flutter` marine spare-parts commerce application (English, Tamil, Hindi, Malayalam, Kannada, Telugu).
+- **[Pathrose Marine](https://studio.sajivjess.dev/work/pathrose-marine.html)** — Six-language Expo React Native, TypeScript & Supabase marine spare-parts commerce app across 130+ coastal harbours (`SajivJess/Pathrose-Marine`).
 - **[Offline RAG Knowledge Assistant](https://studio.sajivjess.dev/work/offline-rag.html)** — Zero-cloud private document Q&A built with `Qdrant`, `SentenceTransformers e5-small-v2`, and quantized `llama.cpp` GGUF models.
 - **[VictimLocator-360](https://studio.sajivjess.dev/work/victim-locator.html)** — Smart India Hackathon 2024 Hardware Edition National Winner (1st Place, Team Lead) — disaster-response drone & ESP32 rover platform (`YOLOv5`, `LoRa`, `Flask/Socket.IO`, `Flutter`).
-- **[MuseFlow (Jess IDE)](https://studio.sajivjess.dev/work/museflow.html)** — Mobile-first AI coding IDE pairing a `Flutter` client over WebSockets with a sandboxed `FastAPI` execution server.
+- **[MuseFlow (Jess IDE)](https://studio.sajivjess.dev/work/museflow.html)** — Mobile-first AI coding IDE pairing a `Flutter` client over WebSockets with a sandboxed `FastAPI` execution server (`SajivJess/MuseFlow-AutonomousMobileCodingAgent`).
+- **[Engineering Blog (`/blog/`)](https://studio.sajivjess.dev/blog/)** — 14 interactive engineering teardowns including [CityGrid Traffic Incident AI (`OpenEnv`)](https://studio.sajivjess.dev/blog/openenv-citygrid-traffic-ai.html).
 
 ---
 

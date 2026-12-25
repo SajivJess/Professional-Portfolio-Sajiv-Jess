@@ -813,3 +813,205 @@ body::before {
     stroke-dashoffset: 0 !important;
   }
 }
+
+/* ==========================================
+   SHARED ENGINEERING BLOG CARDS & HUB GRID
+========================================== */
+
+.blog-featured-banner {
+  background:
+    radial-gradient(ellipse at 88% 12%, rgba(196, 147, 56, 0.18), transparent 46%),
+    var(--ink-surface);
+  color: #D2D6E0;
+  border: 1px solid rgba(196, 147, 56, 0.45);
+  border-radius: var(--radius-large);
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 24px;
+  box-shadow: 0 24px 60px rgba(17, 19, 24, 0.18);
+}
+
+.blog-featured-banner .project-visual {
+  margin-bottom: 0;
+  border-color: rgba(232, 201, 122, 0.32);
+}
+
+.blog-featured-banner h3 {
+  color: #F7F5F0;
+  font-size: clamp(1.38rem, 2.2vw, 1.82rem);
+  line-height: 1.16;
+  margin: 10px 0 12px;
+}
+
+.blog-featured-banner p {
+  color: #B9BFCD;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  margin-bottom: 16px;
+}
+
+.blog-featured-banner .tag {
+  background: rgba(232, 201, 122, 0.14);
+  border-color: rgba(232, 201, 122, 0.34);
+  color: var(--gold-light);
+}
+
+.blog-featured-banner .status-pill.is-live {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(74, 222, 128, 0.36);
+  color: #86EFAC;
+}
+
+.blog-featured-banner .btn-primary {
+  background: var(--gold-light);
+  color: var(--ink-surface);
+  border-color: var(--gold-light);
+}
+
+.blog-featured-banner .btn-primary:hover {
+  background: #F4DB96;
+}
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.blog-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  border-radius: var(--radius-card);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+  transition: transform 300ms var(--ease-premium), border-color 300ms ease, box-shadow 300ms ease;
+}
+
+.blog-card[hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .blog-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-active);
+    box-shadow: var(--shadow-hover);
+  }
+}
+
+.blog-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.blog-card-kind {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.blog-card-kind.oss {
+  background: rgba(21, 128, 61, 0.1);
+  color: #14532D;
+  border: 1px solid rgba(21, 128, 61, 0.28);
+}
+
+.blog-card-kind.priv {
+  background: rgba(17, 19, 24, 0.06);
+  color: var(--text-primary);
+  border: 1px solid rgba(17, 19, 24, 0.15);
+}
+
+.blog-card-date {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.blog-card h3,
+.blog-card h4 {
+  font-size: 1.06rem;
+  line-height: 1.28;
+  margin-bottom: 8px;
+}
+
+.blog-card p {
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--text-secondary);
+  margin-bottom: 14px;
+  flex-grow: 1;
+}
+
+.blog-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.blog-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.blog-search-input {
+  min-width: 240px;
+  flex: 1 1 240px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 19, 24, 0.16);
+  background: #FFFFFF;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+}
+
+.blog-search-input:focus {
+  border-color: var(--gold-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(196, 147, 56, 0.14);
+}
+
+@media (max-width: 1024px) {
+  .blog-featured-banner {
+    grid-template-columns: 1fr;
+  }
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+  .blog-featured-banner {
+    padding: 20px 18px;
+  }
+  .blog-card:hover {
+    transform: none;
+  }
+}
+

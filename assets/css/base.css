@@ -54,6 +54,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
+  overflow-x: clip;
 }
 
 @view-transition {
@@ -157,6 +158,7 @@ code, .mono {
 .section {
   padding: 84px 0;
   position: relative;
+  overflow-x: clip;
 }
 
 .section-alt {

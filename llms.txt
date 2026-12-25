@@ -18,21 +18,23 @@ Sajiv Jess is a strong fit for founders, CTOs, product managers, and software ag
 - **AI Integration, RAG & Workflow Automation Engineer**: Citation-backed Retrieval-Augmented Generation (Qdrant, FAISS), private/offline local LLMs (`llama.cpp` / GGUF), multi-engine OCR & document extraction (LayoutLMv3, Tesseract, EasyOCR, PaddleOCR), and human-in-the-loop business automation.
 - **White-Label Engineering Partner for Software Agencies**: NDA-ready subcontracted backend and AI implementation capacity for UK, US, UAE, and international digital/software agencies.
 - **Computer Vision & Edge AI Engineer**: Real-time YOLO, OpenCV, PyTorch, ANPR/OCR, RTSP streams, and edge device deployments (RDK X5, ESP32).
-- **Flutter Mobile Engineer**: Cross-platform Android/iOS applications connected to FastAPI/WebSocket backends.
+- **Flutter & React Native Mobile Engineer**: Cross-platform Android/iOS applications connected to FastAPI, WebSocket, and Supabase backends.
 
 ## Core Pages & Direct Answers
 - [Home & Services Overview](https://studio.sajivjess.dev/): Full positioning, capabilities, verified experience, case studies, FAQ, and project enquiry form.
+- [Engineering Blog Index](https://studio.sajivjess.dev/blog/): 14 interactive technical deep-dives across open-source releases and public-safe system notes.
 - [White-Label Agency Engineering Partnerships](https://studio.sajivjess.dev/agency-partnerships/): Backend overflow capacity, AI/RAG module delivery, NDA standards, and handover workflows for agencies.
 - [AI Workflow Automation for Businesses](https://studio.sajivjess.dev/ai-automation/): Document extraction, private Q&A (RAG), and operational workflow automation for SMEs.
 - [Computer Vision & Edge AI Engineering](https://studio.sajivjess.dev/computer-vision/): Camera-to-edge inference, ANPR, and real-time telemetry dashboards.
 
-## Verified Case Studies
+## Verified Case Studies & Featured Engineering Blog Posts
+- [CityGrid Traffic Incident AI (OpenEnv) Blog](https://studio.sajivjess.dev/blog/openenv-citygrid-traffic-ai.html): Deterministic 4x4 traffic simulation, OpenEnv FastAPI RPC server, collision guards, coalition negotiation, and GRPO feedback (`SajivJess/CityGridTrafficIncidentAI-RLsimulation`).
 - [KAAVAL AI Case Study](https://studio.sajivjess.dev/work/kaaval-ai.html): Project Lead for Edge-AI traffic monitoring, helmet-violation detection, and ANPR platform launched in June 2026 with Kanyakumari District Police (YOLO, OpenCV, OCR, FastAPI, PostgreSQL, AWS, RDK X5).
 - [NPSH Developers Case Study](https://studio.sajivjess.dev/work/npsh-developers.html): Live production React 19, FastAPI, and MongoDB web platform at https://npshdevelopers.in.
-- [Pathrose Marine Case Study](https://studio.sajivjess.dev/work/pathrose-marine.html): Six-language Flutter marine spare-parts commerce platform (English, Tamil, Hindi, Malayalam, Kannada, Telugu; private demo available).
-- [Offline RAG Knowledge Assistant](https://studio.sajivjess.dev/work/offline-rag.html): Zero-cloud local PDF/Word Q&A using Qdrant, SentenceTransformers e5-small-v2, and llama.cpp GGUF models.
-- [VictimLocator-360 Case Study](https://studio.sajivjess.dev/work/victim-locator.html): Smart India Hackathon 2024 Hardware Edition National Winner (1st Place, Team Lead) — drone & ESP32 rover rescue platform with YOLOv5, RTSP, LoRa, Flask/Socket.IO, and Flutter.
-- [MuseFlow (Jess IDE) Case Study](https://studio.sajivjess.dev/work/museflow.html): Solo mobile-first AI coding IDE connecting Flutter over WebSockets to a sandboxed FastAPI execution host.
+- [Pathrose Marine Case Study](https://studio.sajivjess.dev/work/pathrose-marine.html): Six-language Expo React Native, TypeScript, and Supabase marine spare-parts commerce platform across 130+ Indian harbours (`SajivJess/Pathrose-Marine`).
+- [Offline RAG Knowledge Assistant](https://studio.sajivjess.dev/work/offline-rag.html): Zero-cloud local PDF/Word Q&A using Qdrant, SentenceTransformers e5-small-v2, and llama.cpp GGUF models (`SajivJess/RAG-CHATBOT`).
+- [VictimLocator-360 Case Study](https://studio.sajivjess.dev/work/victim-locator.html): Smart India Hackathon 2024 Hardware Edition National Winner (1st Place, Team Lead) — drone & ESP32 rover rescue platform with YOLOv5, RTSP, LoRa, Flask/Socket.IO, and Flutter (`SajivJess/Victim-Locator-360`).
+- [MuseFlow (Jess IDE) Case Study](https://studio.sajivjess.dev/work/museflow.html): Solo mobile-first AI coding IDE connecting Flutter over WebSockets to a sandboxed FastAPI execution host (`SajivJess/MuseFlow-AutonomousMobileCodingAgent`).
 
 ## Verified Experience & Recognition
 - **Mahindra & Mahindra Ltd.** — ADAS Research Intern, Vehicle Engineering Solutions (VES), Chennai (Sep 2026 – Present).

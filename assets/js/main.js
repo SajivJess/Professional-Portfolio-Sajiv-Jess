@@ -306,8 +306,8 @@
       icon: "assets/images/techstack/dart.svg",
       desc: "Powering Flutter mobile interfaces wired to FastAPI backends and WebSockets.",
       links: [
-        { label: "Pathrose Marine", href: "work/pathrose-marine.html" },
         { label: "MuseFlow", href: "work/museflow.html" },
+        { label: "VictimLocator-360", href: "work/victim-locator.html" },
       ],
     },
     sql: {
@@ -347,18 +347,20 @@
     },
     react: {
       name: "React",
-      badge: "Web Frontend · Dashboards",
+      badge: "Web & Mobile · React / React Native",
       icon: "assets/images/techstack/react.svg",
-      desc: "Operator portals, HR suites, and AI document viewers connected to FastAPI APIs.",
-      links: [{ label: "Offline RAG", href: "work/offline-rag.html" }],
+      desc: "Production portals, Expo React Native mobile commerce, and AI document viewers connected to FastAPI & Supabase.",
+      links: [
+        { label: "Pathrose Marine", href: "work/pathrose-marine.html" },
+        { label: "Offline RAG", href: "work/offline-rag.html" },
+      ],
     },
     flutter: {
       name: "Flutter",
       badge: "Mobile Engineering · Android / iOS",
       icon: "assets/images/techstack/flutter.svg",
-      desc: "Production multi-language commerce and WebSocket-driven mobile apps.",
+      desc: "WebSocket-driven AI IDEs and disaster telemetry companion apps.",
       links: [
-        { label: "Pathrose Marine", href: "work/pathrose-marine.html" },
         { label: "MuseFlow", href: "work/museflow.html" },
         { label: "VictimLocator-360", href: "work/victim-locator.html" },
       ],

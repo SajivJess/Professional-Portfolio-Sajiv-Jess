@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline RAG Chatbot Architecture | Sajiv Jess Blog</title>
+  <meta name="description" content="Technical teardown of Sajiv Jess&#x27;s open-source Offline RAG Chatbot (SajivJess/RAG-CHATBOT) built with PyMuPDF, e5-small-v2, on-disk Qdrant, and llama.cpp GGUF inference.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/offline-rag-assistant.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="Offline RAG Without Cloud APIs: Section Chunking, Qdrant &amp; Line-Numbered Proof | Sajiv Jess">
+  <meta property="og:description" content="How to build auditable local Q&amp;A over PDF and DOCX files with zero third-party LLM API calls, lazy model loading, and exact page + line citations.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/offline-rag-assistant.html">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/images/offline-rag.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Offline RAG Without Cloud APIs: Section Chunking, Qdrant &amp; Line-Numbered Proof",
+        "description": "Technical teardown of Sajiv Jess&#x27;s open-source Offline RAG Chatbot (SajivJess/RAG-CHATBOT) built with PyMuPDF, e5-small-v2, on-disk Qdrant, and llama.cpp GGUF inference.",
+        "image": "https://studio.sajivjess.dev/assets/images/offline-rag.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "publisher": { "@type": "Person", "name": "Sajiv Jess" },
+        "codeRepository": "https://github.com/SajivJess/RAG-CHATBOT",
+        "keywords": ["Python", "Qdrant", "SentenceTransformers", "llama.cpp", "PyMuPDF", "Streamlit"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Offline RAG Chatbot", "item": "https://studio.sajivjess.dev/blog/offline-rag-assistant.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="index.html">Engineering Blog</a><span>/</span>
+          <span>Offline RAG Chatbot</span>
+        </nav>
+
+        <div class="blog-article-header" data-reveal="up">
+          <div class="blog-badge-row">
+            <span class="blog-visibility-pill is-oss">Open Source · MIT License</span>
+            <span class="tag">Local RAG · Qdrant · llama.cpp</span>
+          </div>
+          <h1>Offline RAG Without Cloud APIs: Section Chunking, Qdrant &amp; Line-Numbered Proof</h1>
+          <p class="subpage-lead">How to build auditable local Q&amp;A over PDF and DOCX files with zero third-party LLM API calls, lazy model loading, and exact page + line citations.</p>
+
+          <div class="blog-meta-strip">
+            <span><strong>Author:</strong> Sajiv Jess</span>
+            <span><strong>Role:</strong> Individual Developer</span>
+            <span><strong>Repository:</strong> RAG-CHATBOT</span>
+            <span><strong>Published:</strong> Dec 2026</span>
+          </div>
+
+          <div class="blog-hero-actions">
+            <span class="magnetic-wrap" data-magnetic><a href="https://github.com/SajivJess/RAG-CHATBOT" target="_blank" rel="noopener" class="btn-primary">Inspect GitHub Repository <span class="btn-arrow" aria-hidden="true">↗</span></a></span>
+            <a href="../work/offline-rag.html" class="btn-secondary">View Case Study →</a>
+            <button type="button" class="btn-secondary" data-copy-url>Copy Blog Link</button>
+          </div>
+        </div>
+        
+        <div class="case-hero-media" data-reveal="up">
+          <img src="../assets/images/offline-rag.webp" alt="Offline RAG local document ingestion, Qdrant vector clustering, and citation panel" width="1200" height="675" decoding="async">
+          <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/offline-rag.webp" data-lightbox-title="Offline RAG Chatbot" data-lightbox-caption="How to build auditable local Q&amp;A over PDF and DOCX files with zero third-party LLM API calls, lazy model loading, and exact page + line citations." data-lightbox-alt="Offline RAG local document ingestion, Qdrant vector clustering, and citation panel">Inspect ⤢</button>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="article-section" id="problem" data-reveal="up">
+              <span class="section-eyebrow">01 / PROBLEM &amp; CONTEXT</span>
+              <h2>Why Generic RAG Wrappers Break Under Privacy &amp; Audit Rules</h2>
+              <p>Teams handling contracts, engineering manuals, or internal SOPs frequently hit two blockers with off-the-shelf RAG tools:</p>
+              <ul>
+                <li><strong>Cloud upload restrictions:</strong> Sending sensitive PDF/DOCX documents to third-party hosted APIs violates internal compliance or air-gapped network policies.</li>
+                <li><strong>Split headings &amp; missing provenance:</strong> Naive fixed-character splitting shears section headings away from bullet lists and leaves operators guessing which page supported an answer.</li>
+                <li><strong>Startup crashes before weights load:</strong> Eagerly loading CUDA embedding models or gigabyte GGUF files at import time makes local tools painful to boot and inspect.</li>
+              </ul>
+            </div>
+
+            <div class="article-section" id="architecture" data-reveal="up">
+              <span class="section-eyebrow">02 / INTERACTIVE SYSTEM DIAGRAM</span>
+              <h2>Local Zero-Cloud RAG Pipeline</h2>
+              <p>Inspect each stage of the local pipeline inside <code>SajivJess/RAG-CHATBOT</code>:</p>
+
+              <div class="arch-studio" data-arch-inspector>
+                <div class="arch-studio-head">
+                  <span class="arch-studio-eyebrow">LOCAL RAG ENGINE · INTERACTIVE PIPELINE</span>
+                  <span class="arch-studio-hint">Click nodes or use ← / → keys</span>
+                </div>
+
+                <div class="arch-svg-wrap">
+                  <svg class="arch-diagram-svg" viewBox="0 0 760 128" fill="none" aria-label="Interactive Offline RAG Chatbot architecture diagram">
+                    <defs>
+                      <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8C97A"/>
+                      </marker>
+                    </defs>
+                    <line x1="176" y1="63" x2="202" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="366" y1="63" x2="392" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="556" y1="63" x2="582" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    
+                    <g class="arch-svg-node is-active" data-arch-svg-node="ingest" aria-label="Section-Aware Parsing (chunker.py)">
+                      <rect class="node-box" x="14" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="95" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">01 · CHUNKER</text>
+                      <text x="95" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">PyMuPDF + DOCX</text>
+                      <text x="95" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Section-aware split</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="embed" aria-label="Lazy Semantic Embeddings (embedder.py)">
+                      <rect class="node-box" x="204" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="285" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">02 · EMBEDDER</text>
+                      <text x="285" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">e5-small-v2</text>
+                      <text x="285" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Lazy CPU/GPU init</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="qdrant" aria-label="Filtered Vector Search &amp; Neighbor Stitching (qdrant_helper.py)">
+                      <rect class="node-box" x="394" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="475" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">03 · QDRANT</text>
+                      <text x="475" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">On-Disk Store</text>
+                      <text x="475" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Ordered stitching</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="llama" aria-label="Quantized GGUF Synthesis &amp; Proof Extraction (llama_cpp_interface.py)">
+                      <rect class="node-box" x="584" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="665" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">04 · LLAMA.CPP</text>
+                      <text x="665" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">GGUF + Proof</text>
+                      <text x="665" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Line citations</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="arch-node-pills" role="tablist" aria-label="Inspect architecture components">
+                  
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="true" data-arch-node="ingest">
+                    <span>01 · CHUNKER</span><strong>PyMuPDF + DOCX</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="embed">
+                    <span>02 · EMBEDDER</span><strong>e5-small-v2</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="qdrant">
+                    <span>03 · QDRANT</span><strong>On-Disk Store</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="llama">
+                    <span>04 · LLAMA.CPP</span><strong>GGUF + Proof</strong>
+                  </button>
+                </div>
+
+                <div class="arch-detail-stage">
+                  
+                  <div class="arch-detail-panel" data-arch-panel="ingest">
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>01 · CHUNKER — Section-Aware Parsing (chunker.py)</h4>
+                        <p>Extracts text cleanly across <code>.pdf</code> and <code>.docx</code> files while matching headers via <code>SECTION_HEADER_PAT</code> so related multi-line bullets remain grouped with exact filename and page metadata.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Source Metadata</span><small>filename · page · chunk_id · line numbers</small></div>
+                        <div><span>Duplicate Control</span><small>Skips redundant re-indexing on unchanged files in Streamlit.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="embed" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>02 · EMBEDDER — Lazy Semantic Embeddings (embedder.py)</h4>
+                        <p>Computes 384-dimensional dense vectors using <code>intfloat/e5-small-v2</code>. Loading is deferred until inference/indexing time and detects device capability safely without forcing hard CUDA init failures.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Embedding Dim</span><small>384-d SentenceTransformers vectors</small></div>
+                        <div><span>UI Resilience</span><small>Streamlit boots cleanly before models finish loading.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="qdrant" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>03 · QDRANT — Filtered Vector Search &amp; Neighbor Stitching (qdrant_helper.py)</h4>
+                        <p>Persists cosine vectors locally in <code>./qdrant_data</code> using UUID point IDs and <code>query_points()</code> (with compatibility fallback). <code>answer_question.py</code> merges consecutive neighbor chunks from the same file and page.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Retrieval Modes</span><small>top_k=5 (standard) · top_k=20 (list/summary queries)</small></div>
+                        <div><span>File Filtering</span><small>Supports scoped retrieval via selected uploaded filenames.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="llama" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>04 · LLAMA.CPP — Quantized GGUF Synthesis &amp; Proof Extraction (llama_cpp_interface.py)</h4>
+                        <p>Runs local quantized GGUF models via <code>llama-cpp-python</code> with friendly missing-model guards, <code>clean_repetitions()</code> cleanup for compact models, and <code>extract_relevant_lines_with_numbers()</code> line proof.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Citation Display</span><small>Expandable Source Context panel with page &amp; line references</small></div>
+                        <div><span>CLI + UI Parity</span><small>Supports Streamlit web app (app.py) and terminal CLI (main.py).</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="implementation" data-reveal="up">
+              <span class="section-eyebrow">03 / ARCHITECTURE VIEWS</span>
+              <h2>Pipeline Internals &amp; Usage Contracts</h2>
+              <div class="blog-tabs-box" data-blog-tabs>
+                <div class="blog-tabs-nav" role="tablist" aria-label="Technical breakdown views">
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="true" data-tab-target="citations">1. Neighbor Stitching &amp; Line Proof</button> <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="hygiene">2. Quantized Model Reliability</button>
+                </div>
+                
+                <div class="blog-tab-panel" data-tab-panel="citations">
+                  <p>When retrieving chunks for summary or list prompts, expanding <code>top_k</code> and stitching consecutive <code>chunk_id</code> neighbors prevents cut-off bullet answers. <code>extract_relevant_lines_with_numbers()</code> highlights the highest-overlap lines with page numbers directly in the UI.</p>
+                  <div class="code-card">
+                    <div class="code-card-head">
+                      <span>Local Qdrant + Streamlit Quick Start</span>
+                      <button type="button" class="copy-mini-btn" data-copy-target="code_offline_rag_assistant_citations">Copy</button>
+                    </div>
+                    <pre id="code_offline_rag_assistant_citations">git clone https://github.com/SajivJess/RAG-CHATBOT.git
+cd RAG-CHATBOT &amp;&amp; pip install -r requirements.txt
+# Place GGUF model under models/llama/ (configured via .env)
+streamlit run app.py</pre>
+                  </div>
+                </div>
+                <div class="blog-tab-panel" data-tab-panel="hygiene" hidden>
+                  <p>Compact local 1.1B GGUF models occasionally loop trailing phrases. Pairing explicit prompt grounding (instructing the model to state when evidence is missing) with deterministic <code>clean_repetitions()</code> post-processing keeps answers readable offline.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="takeaways" data-reveal="up">
+              <span class="section-eyebrow">04 / ENGINEERING LESSONS</span>
+              <h2>Key Decisions &amp; Takeaways</h2>
+              <div class="lessons-grid" data-stagger>
+                <div class="lesson-card">
+                  <span>01 / RETRIEVAL</span>
+                  <strong>Merge Sequential Neighbors Before Prompting</strong>
+                  <p>Single-chunk retrieval breaks multi-paragraph policies. Stitching adjacent chunk IDs improves answer completeness without inflating base chunk sizes.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>02 / STARTUP</span>
+                  <strong>Defer Heavy Model Weights via Lazy Loaders</strong>
+                  <p>Lazy initialization in <code>embedder.py</code> and <code>llama_cpp_interface.py</code> prevents crashed app starts when weights aren't downloaded yet.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>03 / TRUST</span>
+                  <strong>Show Exact Line Proof Alongside Answers</strong>
+                  <p>Operators verify citations faster when line numbers and raw snippets appear right beside generated prose.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>04 / SDK PARITY</span>
+                  <strong>Guard Breaking Vector DB Client Upgrades</strong>
+                  <p>Supporting both <code>query_points()</code> and legacy <code>search()</code> signatures prevents silent breakage across Qdrant client versions.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-rail">
+            <div class="rail-card" data-toc>
+              <h3>In This Note</h3>
+              <nav class="toc-list" aria-label="Article table of contents">
+                <a href="#problem">01 / Problem &amp; Context</a>
+                <a href="#architecture">02 / Interactive Diagram</a>
+                <a href="#implementation">03 / Architecture Views</a>
+                <a href="#takeaways">04 / Key Takeaways</a>
+              </nav>
+            </div>
+
+            <div class="rail-card">
+              <h3>Technology Tags</h3>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">Qdrant</span>
+                <span class="tag">SentenceTransformers</span>
+                <span class="tag">llama.cpp</span>
+                <span class="tag">PyMuPDF</span>
+                <span class="tag">Streamlit</span>
+              </div>
+              <a href="https://github.com/SajivJess/RAG-CHATBOT" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;margin-top:8px;">Open Public Repo ↗</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>Need Similar Engineering?</h3>
+              <p style="font-size:0.86rem;margin-bottom:14px;">Partner with me on Python/FastAPI backends, RAG pipelines, or Edge Computer Vision systems.</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a Project →</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>More From the Blog</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="openenv-citygrid-traffic-ai.html" class="text-link">OpenEnv CityGrid RL Simulation →</a>
+                <a href="constructure-ai.html" class="text-link">Constructure AI Pattern Note →</a>
+                <a href="../work/offline-rag.html" class="text-link">Offline RAG Case Study →</a>
+                <a href="index.html" class="text-link muted">← All 14 Articles</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="index.html" class="link-gold">Engineering Blog</a> · <a href="../index.html">Portfolio Home</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">Offline RAG Chatbot Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/images/offline-rag.webp" alt="Offline RAG Chatbot" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>

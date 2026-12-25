@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CityGrid Traffic Incident AI (OpenEnv): Deterministic Physics &amp; Multi-Agent RLAIF | Sajiv Jess Blog</title>
+  <meta name="description" content="Engineering deep-dive into CityGridTrafficIncidentAI-RLsimulation — an OpenEnv-compliant 4x4 urban traffic simulation with deterministic physics, FastAPI WebSocket/HTTP server, safety guards, and 3-agent Groq/GRPO orchestration.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/openenv-citygrid-traffic-ai.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="CityGrid Traffic Incident AI (OpenEnv): Deterministic 4x4 Simulation &amp; Multi-Agent RLAIF">
+  <meta property="og:description" content="How I engineered an OpenEnv-compliant 4x4 urban traffic operations RL simulation with partial sensor outages, safety guards, coalition negotiation, and GRPO training.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/openenv-citygrid-traffic-ai.html">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/images/openenv-citygrid.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CityGrid Traffic Incident AI (OpenEnv) Architecture Teardown | Sajiv Jess">
+  <meta name="twitter:image" content="https://studio.sajivjess.dev/assets/images/openenv-citygrid.webp">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "CityGrid Traffic Incident AI (OpenEnv): Deterministic Physics & Multi-Agent RLAIF",
+        "description": "Engineering breakdown of CityGridTrafficIncidentAI-RLsimulation covering the deterministic 4x4 grid engine, OpenEnv FastAPI RPC contract, partial sensor observability, collision guards, and 3-agent Groq/GRPO orchestration.",
+        "image": "https://studio.sajivjess.dev/assets/images/openenv-citygrid.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "publisher": { "@type": "Person", "name": "Sajiv Jess" },
+        "codeRepository": "https://github.com/SajivJess/CityGridTrafficIncidentAI-RLsimulation",
+        "keywords": ["OpenEnv", "Reinforcement Learning", "FastAPI", "Multi-Agent Systems", "GRPO", "RLAIF", "Python", "Pydantic"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "CityGrid Traffic Incident AI", "item": "https://studio.sajivjess.dev/blog/openenv-citygrid-traffic-ai.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="index.html">Engineering Blog</a><span>/</span>
+          <span>CityGrid Traffic Incident AI (OpenEnv)</span>
+        </nav>
+
+        <div class="blog-article-header" data-reveal="up">
+          <div class="blog-badge-row">
+            <span class="blog-visibility-pill is-oss">Open Source · BSD-3-Clause</span>
+            <span class="tag">OpenEnv · FastAPI · RLAIF / GRPO</span>
+            <span class="status-pill is-live">Featured Deep Dive</span>
+          </div>
+          <h1>Building CityGrid: Deterministic Traffic Crisis Simulation &amp; Multi-Agent RLAIF on OpenEnv</h1>
+          <p class="subpage-lead">
+            Why naive traffic toy grids fail to evaluate real AI agents — and how I engineered an OpenEnv-compliant 4×4 simulation with seeded determinism, 40% blind sensor outages, collision safety guards, and a three-agent coalition + GRPO feedback loop.
+          </p>
+
+          <div class="blog-meta-strip">
+            <span><strong>Author:</strong> Sajiv Jess</span>
+            <span><strong>Repo:</strong> CityGridTrafficIncidentAI-RLsimulation</span>
+            <span><strong>Branches:</strong> main + multi-agent-dashboard</span>
+            <span><strong>Updated:</strong> Dec 2026</span>
+          </div>
+
+          <div class="blog-hero-actions">
+            <span class="magnetic-wrap" data-magnetic>
+              <a href="https://github.com/SajivJess/CityGridTrafficIncidentAI-RLsimulation" target="_blank" rel="noopener" class="btn-primary">
+                Inspect GitHub Repository <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+            </span>
+            <a href="#interactive-sim" class="btn-secondary">Try Interactive 4×4 Sim ↓</a>
+            <button type="button" class="btn-secondary" data-copy-url>Copy Blog Link</button>
+          </div>
+        </div>
+
+        <div class="case-hero-media" data-reveal="up">
+          <img src="../assets/images/openenv-citygrid.webp" alt="CityGrid 4x4 urban traffic operations simulation and multi-agent telemetry concept" width="1200" height="675" decoding="async">
+          <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/openenv-citygrid.webp" data-lightbox-title="CityGrid Traffic Incident AI (OpenEnv)" data-lightbox-caption="Conceptual studio visualization of the 4×4 urban grid, multi-agent coordination topology, and reward tracking." data-lightbox-alt="CityGrid 4x4 traffic simulation studio concept">Inspect ⤢</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="article-section" id="problem" data-reveal="up">
+              <span class="section-eyebrow">01 / PROBLEM STATEMENT</span>
+              <h2>Why Most Agent Benchmarks Break Down on Traffic Control</h2>
+              <p>
+                Evaluating autonomous agents on urban traffic management is notoriously hard: real municipal traffic platforms are closed, non-reproducible, and unsafe to test live policies against. Meanwhile, minimal academic grid simulations strip out the messy operational hazards that actually cause autonomous planners to fail in production:
+              </p>
+              <ul>
+                <li><strong>Hardware cooldowns &amp; queue inertia:</strong> Real signal controllers cannot flip every tick (<code>SIGNAL_COOLDOWN_TICKS = 3</code>, <code>QUEUE_INERTIA_TICKS = 2</code>).</li>
+                <li><strong>Degraded observability:</strong> Roadside loop detectors drop offline — reporting <code>-1</code> queue lengths and forcing policies to infer upstream congestion from adjacent nodes.</li>
+                <li><strong>Unsafe LLM outputs:</strong> Unconstrained models will cheerfully hallucinate <code>ALL_GREEN</code> phases or out-of-range timings unless deterministic validators clamp or penalize unsafe commands.</li>
+                <li><strong>Escalating coupled crises:</strong> Unhandled breakdowns worsen every <code>5</code> ticks (<code>MAX_ESCALATION = 3</code>) while concurrent traffic violations expire if not flagged in time.</li>
+              </ul>
+            </div>
+
+            <div class="article-section" id="architecture" data-reveal="up">
+              <span class="section-eyebrow">02 / INTERACTIVE SYSTEM DIAGRAM</span>
+              <h2>OpenEnv + Multi-Agent Coordination Architecture</h2>
+              <p>
+                Click or hover any architectural stage below to inspect the exact boundary between the deterministic simulation runtime (<code>main</code>) and the three-agent adversarial/oversight loop (<code>multi-agent-dashboard</code>).
+              </p>
+
+              <div class="arch-studio" data-arch-inspector>
+                <div class="arch-studio-head">
+                  <span class="arch-studio-eyebrow">SYSTEM TOPOLOGY · INTERACTIVE INSPECTOR</span>
+                  <span class="arch-studio-hint">Click nodes or use ← / → keys</span>
+                </div>
+
+                <div class="arch-svg-wrap">
+                  <svg class="arch-diagram-svg" viewBox="0 0 760 156" fill="none" aria-label="Interactive OpenEnv CityGrid architecture flow">
+                    <defs>
+                      <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8C97A"/>
+                      </marker>
+                    </defs>
+
+                    <line x1="176" y1="68" x2="212" y2="68" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="378" y1="68" x2="414" y2="68" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="580" y1="68" x2="614" y2="68" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <path d="M 686 108 L 686 136 L 94 136 L 94 108" stroke="#C49338" stroke-opacity="0.7" stroke-width="1.4" class="arch-pulse-line" fill="none" marker-end="url(#arrowGold)"/>
+
+                    <g class="arch-svg-node is-active" data-arch-svg-node="sim" aria-label="CityGrid Deterministic Simulation Engine">
+                      <rect class="node-box" x="14" y="28" width="160" height="80" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="94" y="52" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="10">01 / PHYSICS KERNEL</text>
+                      <text x="94" y="72" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="13" font-weight="600">4×4 CityGrid Env</text>
+                      <text x="94" y="90" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="10">Seeded PRNG · -1 Outages</text>
+                    </g>
+
+                    <g class="arch-svg-node" data-arch-svg-node="api" aria-label="OpenEnv FastAPI HTTP and WebSocket Server">
+                      <rect class="node-box" x="216" y="28" width="160" height="80" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="296" y="52" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="10">02 / OPENENV API</text>
+                      <text x="296" y="72" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="13" font-weight="600">FastAPI + Pydantic</text>
+                      <text x="296" y="90" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="10">/reset · /step · /state · WS</text>
+                    </g>
+
+                    <g class="arch-svg-node" data-arch-svg-node="agents" aria-label="Scenario Architect and Response Coordinator Agents">
+                      <rect class="node-box" x="418" y="28" width="160" height="80" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="498" y="52" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="10">03 / AGENTS + COALITION</text>
+                      <text x="498" y="72" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="13" font-weight="600">Safety + Coordinator</text>
+                      <text x="498" y="90" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="10">safety_filter · CoalitionMgr</text>
+                    </g>
+
+                    <g class="arch-svg-node" data-arch-svg-node="judge" aria-label="Oversight Judge and GRPO Fine-Tuning Loop">
+                      <rect class="node-box" x="618" y="28" width="128" height="80" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="682" y="52" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="10">04 / RLAIF LOOP</text>
+                      <text x="682" y="72" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="13" font-weight="600">Judge &amp; GRPO</text>
+                      <text x="682" y="90" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="10">NegativeBuffer · TRL</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="arch-node-pills" role="tablist" aria-label="Inspect CityGrid architecture stages">
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="true" data-arch-node="sim">
+                    <span>01 · simulation.py</span><strong>4×4 Physics Engine</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="api">
+                    <span>02 · server/app.py</span><strong>OpenEnv FastAPI RPC</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="agents">
+                    <span>03 · coalition &amp; guard</span><strong>Safety + Coalition</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="judge">
+                    <span>04 · train_grpo.py</span><strong>Oversight &amp; GRPO</strong>
+                  </button>
+                </div>
+
+                <div class="arch-detail-stage">
+                  <div class="arch-detail-panel" data-arch-panel="sim">
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>01 / Seeded Deterministic 4×4 Simulation</h4>
+                        <p>Every arrival, spillback wave, violation expiry, and escalation step runs exclusively through a single seeded <code>random.Random(seed)</code> instance inside <code>server/simulation.py</code>, verified by <code>test_determinism.py</code> across repeated runs.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Key Parameters</span><small>QUEUE_CAPACITY=20 · VEHICLES_PER_GREEN_TICK=3 · COOLDOWN=3 ticks · ESCALATION=5 ticks (max 3)</small></div>
+                        <div><span>Partial Observability</span><small>When sensor_online=false, loop detectors emit -1 instead of queue lengths.</small></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="arch-detail-panel" data-arch-panel="api" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>02 / Standard OpenEnv Server &amp; Client</h4>
+                        <p><code>server/traffic_environment.py</code> subclasses OpenEnv's <code>Environment</code> with typed Pydantic models (<code>TrafficAction</code>, <code>TrafficObservation</code>, <code>TrafficState</code>), exposed over FastAPI HTTP + WebSocket routes and a sync/async <code>TrafficEnv(EnvClient)</code> wrapper.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Endpoints</span><small>GET /health · POST /reset · POST /step · GET /state (port 8000 / 7860 in Docker)</small></div>
+                        <div><span>Grader Bounds</span><small>Server tasks apply clamp_open_unit_interval to keep final task scores cleanly in (0, 1).</small></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="arch-detail-panel" data-arch-panel="agents" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>03 / Safety Filter &amp; Data-Driven Coalition Formation</h4>
+                        <p><code>inference.py</code> enforces a deterministic <code>safety_filter()</code> that blocks <code>ALL_GREEN</code> commands and clamps green durations to <code>[15, 60]</code>. On the <code>multi-agent-dashboard</code> branch, <code>CoalitionManager</code> negotiates shared emergency allocation whenever <code>congestion_ratio &gt; 0.5</code> or <code>active_incidents &gt;= 2</code>.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Action Space (7 Actions)</span><small>change_signal · adjust_timing · dispatch_emergency · reroute_traffic · flag_violation · clear_incident · noop</small></div>
+                        <div><span>Resilient LLM Calls</span><small>GroqKeyRotator handles automatic key cooldown &amp; fallback heuristics when keys are absent.</small></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="arch-detail-panel" data-arch-panel="judge" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>04 / Oversight Judge &amp; GRPO Preference Capture</h4>
+                        <p>In <code>multi-agent-dashboard</code>, <code>ScenarioArchitect</code> scales crisis difficulty via <code>DifficultyController</code>, <code>ResponseCoordinator</code> acts on Manhattan-radius partial observations, and <code>OversightJudge</code> logs poor trajectories into <code>NegativeBuffer</code> for Unsloth + TRL GRPO fine-tuning (<code>train_grpo.py</code>).</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>4-Signal Composite Reward</span><small>0.35×incident_resolution + 0.25×traffic_flow + 0.25×coalition_success + 0.15×oversight_accuracy</small></div>
+                        <div><span>Safety Penalty</span><small>Immediate -1.0 override on unsafe ALL_GREEN signal phase transitions.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="interactive-sim" data-reveal="up">
+              <span class="section-eyebrow">03 / INTERACTIVE SANDBOX</span>
+              <h2>Step Through the 4×4 CityGrid &amp; Safety Guard Live</h2>
+              <p>
+                Choose a benchmark preset below, select any <code>[row, col]</code> intersection, and execute real <code>TrafficAction</code> commands — or intentionally send an illegal <code>ALL_GREEN</code> phase to test the safety penalty guard in browser memory.
+              </p>
+
+              <div class="citygrid-sim" id="citygridSim">
+                <div class="sim-top-bar">
+                  <span class="arch-studio-eyebrow">INTERACTIVE 4×4 CITYGRID SIMULATOR (MIRRORS simulation.py RULES)</span>
+                  <div class="sim-scenarios" role="group" aria-label="Simulation scenario presets">
+                    <button type="button" class="sim-scenario-btn" data-sim-preset="violation" aria-pressed="false">1. Violation Detection</button>
+                    <button type="button" class="sim-scenario-btn" data-sim-preset="surge" aria-pressed="true">2. Rush-Hour Surge</button>
+                    <button type="button" class="sim-scenario-btn" data-sim-preset="outage" aria-pressed="false">3. Multi-Incident + 40% Outage (-1)</button>
+                  </div>
+                </div>
+
+                <div class="sim-workspace">
+                  <div>
+                    <div class="sim-grid-4x4" id="simGrid" aria-label="4 by 4 Urban Intersection Grid"></div>
+                  </div>
+
+                  <div class="sim-controls-card">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span class="arch-studio-eyebrow">TARGET INTERSECTION</span>
+                      <code id="simSelectedLabel" style="background:rgba(255,255,255,0.08);border-color:rgba(232,201,122,0.3);color:#E8C97A;">[1, 2]</code>
+                    </div>
+
+                    <div class="sim-action-grid">
+                      <button type="button" class="sim-action-btn" data-sim-action="ns_green">change_signal → NS_GREEN</button>
+                      <button type="button" class="sim-action-btn" data-sim-action="ew_green">change_signal → EW_GREEN</button>
+                      <button type="button" class="sim-action-btn" data-sim-action="dispatch">dispatch_emergency (ETA -1)</button>
+                      <button type="button" class="sim-action-btn" data-sim-action="flag">flag_violation</button>
+                      <button type="button" class="sim-action-btn is-danger" style="grid-column:1 / -1;" data-sim-action="unsafe_all_green">Test Unsafe Action → ALL_GREEN (Trigger Guard)</button>
+                    </div>
+
+                    <div class="sim-metrics-grid">
+                      <div class="sim-metric"><span>Step Tick</span><strong id="simTickVal">0</strong></div>
+                      <div class="sim-metric"><span>Step Reward</span><strong id="simRewardVal">0.420</strong></div>
+                      <div class="sim-metric"><span>CoalitionManager</span><strong id="simCoalitionVal">STANDBY</strong></div>
+                      <div class="sim-metric"><span>Safety Guard</span><strong id="simSafetyVal">PASS</strong></div>
+                    </div>
+
+                    <div class="sim-log" id="simLogBox" aria-live="polite">
+                      Seeded 4×4 grid loaded. Select any intersection and step the environment.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="branches" data-reveal="up">
+              <span class="section-eyebrow">04 / DUAL-BRANCH ARCHITECTURE</span>
+              <h2>Comparing <code>main</code> vs <code>multi-agent-dashboard</code></h2>
+
+              <div class="blog-tabs-box" data-blog-tabs>
+                <div class="blog-tabs-nav" role="tablist" aria-label="Branch architecture views">
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="true" data-tab-target="main-branch">1. Core OpenEnv Runtime (main)</button>
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="multi-branch">2. Multi-Agent + GRPO (multi-agent-dashboard)</button>
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="eval-results">3. Verified 2-Seed Baseline Metrics</button>
+                </div>
+
+                <div class="blog-tab-panel" data-tab-panel="main-branch">
+                  <p>The clean <code>main</code> branch (<code>df17446</code>) packages the zero-key deterministic FastAPI server (<code>server/app.py</code>), Docker image (<code>python:3.11-slim</code> with <code>/health</code>), typed <code>TrafficEnv(EnvClient)</code>, reproducible seeded evaluation (<code>test_determinism.py</code>), and <code>inference.py</code> multi-seed CLI.</p>
+                  <div class="code-card">
+                    <div class="code-card-head">
+                      <span>Quick Local Verification &amp; Python Client Usage</span>
+                      <button type="button" class="copy-mini-btn" data-copy-target="codeOpenEnvMain">Copy</button>
+                    </div>
+                    <pre id="codeOpenEnvMain">python test_env.py &amp;&amp; python test_determinism.py &amp;&amp; pytest -q
+python -m server.app  # Starts OpenEnv FastAPI server on :8000
+
+from citygrid_traffic_env import TrafficAction, TrafficEnv
+with TrafficEnv(base_url="http://localhost:8000").sync() as env:
+    obs = env.reset(task_name="traffic_management", seed=42)
+    res = env.step(TrafficAction(
+        action_type="change_signal",
+        target_intersection=[1, 2],
+        parameters={"phase": "EW_GREEN"}
+    ))</pre>
+                  </div>
+                </div>
+
+                <div class="blog-tab-panel" data-tab-panel="multi-branch" hidden>
+                  <p>Switching to <code>multi-agent-dashboard</code> (<code>5c53e00</code>) layers three LLM roles onto the core simulation: <code>ScenarioArchitect</code> (<code>llama-3.3-70b-versatile</code>), <code>ResponseCoordinator</code> (<code>llama-3.1-8b-instant</code>), and <code>OversightJudge</code>, orchestrated alongside <code>CoalitionManager</code>, <code>DifficultyController</code>, <code>dashboard.py</code> (Streamlit HUD with no-key heuristic fallback), and <code>train_grpo.py</code> (Unsloth + TRL).</p>
+                  <div class="code-card">
+                    <div class="code-card-head">
+                      <span>Coalition Trigger Logic (coalition.py)</span>
+                      <button type="button" class="copy-mini-btn" data-copy-target="codeOpenEnvCoalition">Copy</button>
+                    </div>
+                    <pre id="codeOpenEnvCoalition"># Agents negotiate shared resource allocation under load spikes
+accepted = congestion_ratio &gt; 0.5 or active_incidents_count &gt;= 2
+if accepted:
+    priority_intersections = self._compute_priority_intersections(partial)
+    # Shares partial grid state + coordinates emergency unit routing</pre>
+                  </div>
+                </div>
+
+                <div class="blog-tab-panel" data-tab-panel="eval-results" hidden>
+                  <p>Recorded from the 2-seed evaluation run (<code>seeds: 42, 7</code>) using <code>openai/gpt-4o-mini</code> documented in <code>README.md</code> (Baseline Evaluation):</p>
+                  <div class="lessons-grid">
+                    <div class="lesson-card"><span>EASY · 20 STEPS</span><strong>violation_detection → 1.00</strong><p>Detecting and flagging 5 expiring traffic violations (<code>red_light</code>, <code>speeding</code>, <code>wrong_way</code>, <code>illegal_turn</code>) cleanly.</p></div>
+                    <div class="lesson-card"><span>MEDIUM · 40 STEPS</span><strong>traffic_management → 0.8625</strong><p>Sustaining throughput across a 2× rush-hour surge at step 5 and 2 active roadway incidents.</p></div>
+                    <div class="lesson-card"><span>HARD · 60 STEPS</span><strong>multi_incident_response → 0.7706</strong><p>Cascading accidents combined with 40% sensor outages (<code>-1</code> queues) and concurrent violations.</p></div>
+                    <div class="lesson-card"><span>COMPOSITE AVERAGE</span><strong>2-Seed Aggregate → 0.8777</strong><p>All scores verified deterministically via seeded PRNG and <code>(0, 1)</code> open-interval clamping.</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="takeaways" data-reveal="up">
+              <span class="section-eyebrow">05 / ENGINEERING TAKEAWAYS</span>
+              <h2>Four Patterns Worth Reusing on Real AI Backends</h2>
+              <div class="lessons-grid" data-stagger>
+                <div class="lesson-card">
+                  <span>01 / DETERMINISM</span>
+                  <strong>Isolate Randomness Inside One Seeded PRNG</strong>
+                  <p>Never sprinkle global <code>random.*</code> calls across controllers. Passing one seeded <code>random.Random(seed)</code> makes regression debugging and CI test verification trivial (<code>test_determinism.py</code>).</p>
+                </div>
+                <div class="lesson-card">
+                  <span>02 / SAFETY BOUNDARY</span>
+                  <strong>Validate &amp; Clamp LLM Tool Calls Deterministically</strong>
+                  <p>Prompt instructions alone won't stop an LLM from emitting invalid enums. Put a strict <code>safety_filter()</code> + Pydantic validation layer between model output and state mutations.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>03 / DEGRADATION</span>
+                  <strong>Model Offline Fallbacks Explicitly</strong>
+                  <p>Making <code>dashboard.py</code> fall back to deterministic heuristics when <code>GROQ_API_KEYS</code> is unset ensures reviewers and developers can boot and test UI workflows without paid credentials.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>04 / PACKAGING</span>
+                  <strong>Separate Training Deps from Server Runtimes</strong>
+                  <p>Keeping <code>server/requirements.txt</code> slim (<code>fastapi</code>, <code>uvicorn</code>, <code>openenv-core</code>) while isolating heavy RL/Unsloth libs keeps Docker builds fast and reliable.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-rail">
+            <div class="rail-card" data-toc>
+              <h3>In This Article</h3>
+              <nav class="toc-list" aria-label="Article table of contents">
+                <a href="#problem">01 / Problem Statement</a>
+                <a href="#architecture">02 / System Diagram</a>
+                <a href="#interactive-sim">03 / Interactive 4×4 Sim</a>
+                <a href="#branches">04 / Dual-Branch Design</a>
+                <a href="#takeaways">05 / Engineering Takeaways</a>
+              </nav>
+            </div>
+
+            <div class="rail-card">
+              <h3>Repository &amp; Stack</h3>
+              <div class="project-tags">
+                <span class="tag">Python 3.10+</span>
+                <span class="tag">OpenEnv</span>
+                <span class="tag">FastAPI</span>
+                <span class="tag">Pydantic v2</span>
+                <span class="tag">Docker</span>
+                <span class="tag">Groq / GRPO</span>
+                <span class="tag">pytest</span>
+              </div>
+              <a href="https://github.com/SajivJess/CityGridTrafficIncidentAI-RLsimulation" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;margin-top:8px;">Open Public Repo ↗</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>Need Custom Simulation, FastAPI or Agent Infrastructure?</h3>
+              <p style="font-size:0.86rem;margin-bottom:14px;">I partner with AI teams and software agencies to engineer reliable Python/FastAPI environments, safety guards, and LLM orchestration pipelines.</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a Project →</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>Continue Reading</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="offline-rag-assistant.html" class="text-link">Offline RAG Chatbot Architecture →</a>
+                <a href="museflow-mobile-ai-ide.html" class="text-link">MuseFlow Two-Gate Sandbox IDE →</a>
+                <a href="kaaval-ai.html" class="text-link">KAAVAL AI Edge Case Note →</a>
+                <a href="index.html" class="text-link muted">← Back to All 14 Articles</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="index.html" class="link-gold">Engineering Blog</a> · <a href="../index.html">Portfolio Home</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">CityGrid Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/images/openenv-citygrid.webp" alt="CityGrid preview" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>

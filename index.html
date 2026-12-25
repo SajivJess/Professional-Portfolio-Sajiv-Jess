@@ -36,8 +36,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/base.css?v=5">
-  <link rel="stylesheet" href="assets/css/enhancements.css?v=5">
+  <link rel="stylesheet" href="assets/css/base.css?v=6">
+  <link rel="stylesheet" href="assets/css/enhancements.css?v=6">
 
   <script type="application/ld+json">
   {
@@ -222,6 +222,7 @@
       <div class="navbar-center" id="navLinks">
         <a href="#projects">Work</a>
         <a href="#solutions">Solutions</a>
+        <a href="blog/index.html">Blog</a>
         <a href="#services">Services</a>
         <a href="#process">Process</a>
         <a href="#about">About</a>
@@ -1073,38 +1074,38 @@
             </div>
           </article>
 
-          <article class="project-card" data-spotlight data-category="client-work" data-stack="flutter">
+          <article class="project-card" data-spotlight data-category="client-work backend" data-stack="react">
             <div class="project-visual">
               <img src="assets/images/pathrose-marine.webp" alt="Pathrose Marine six-language marine spare parts platform interface" width="1200" height="675" loading="lazy" decoding="async">
-              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/pathrose-marine.webp" data-lightbox-title="Pathrose Marine" data-lightbox-caption="Six-language Flutter commerce interface covering English, Tamil, Hindi, Malayalam, Kannada, and Telugu." data-lightbox-alt="Pathrose Marine multilingual app">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/pathrose-marine.webp" data-lightbox-title="Pathrose Marine" data-lightbox-caption="Six-language Expo React Native & Supabase commerce platform across 130+ coastal harbours." data-lightbox-alt="Pathrose Marine multilingual app">
                 Inspect ⤢
               </button>
             </div>
             <div class="project-meta-row">
-              <span class="status-pill">Private Demo Available</span>
+              <span class="status-pill">Open Source · Demo Available</span>
               <span class="project-role">Freelance</span>
             </div>
             <h4>Pathrose Marine</h4>
-            <p>Six-language marine spare-parts commerce platform (EN, TA, HI, ML, KN, TE).</p>
+            <p>Six-language marine spare-parts platform across 130+ coastal harbours (EN, ML, TA, TE, KN, HI).</p>
             <div class="project-tags">
-              <span class="tag-neutral">Flutter</span>
-              <span class="tag-neutral">i18n (6 Languages)</span>
-              <span class="tag-neutral">E-Commerce</span>
+              <span class="tag-neutral">Expo React Native</span>
+              <span class="tag-neutral">TypeScript</span>
+              <span class="tag-neutral">Supabase</span>
             </div>
             <div class="project-actions">
               <a href="work/pathrose-marine.html" class="text-link" data-track="case_study_open" data-track-label="pathrose_marine">
                 Case Study <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
-              <a href="#contact" class="text-link muted" data-select-service="Flutter Mobile Development">
-                Request Demo →
+              <a href="https://github.com/SajivJess/Pathrose-Marine" target="_blank" rel="noopener" class="text-link muted">
+                GitHub ↗
               </a>
             </div>
           </article>
 
-          <article class="project-card" data-spotlight data-category="client-work" data-stack="fastapi">
+          <article class="project-card" data-spotlight data-category="client-work" data-stack="react">
             <div class="project-visual">
               <img src="assets/images/devs-society.webp" alt="DEVS Technical Society institutional web portal mockup" width="1200" height="675" loading="lazy" decoding="async">
-              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/devs-society.webp" data-lightbox-title="DEVS Technical Society" data-lightbox-caption="Official engineering society and events portal built for REC Chennai." data-lightbox-alt="DEVS Technical Society portal">
+              <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/devs-society.webp" data-lightbox-title="DEVS Technical Society" data-lightbox-caption="Official Next.js & Tailwind portal built for DEVS Society at REC Chennai." data-lightbox-alt="DEVS Technical Society portal">
                 Inspect ⤢
               </button>
             </div>
@@ -1113,10 +1114,11 @@
               <span class="project-role">Individual Dev</span>
             </div>
             <h4>DEVS Technical Society</h4>
-            <p>Official society &amp; events portal for REC Chennai.</p>
+            <p>Official society &amp; events portal for REC Chennai in Next.js, TypeScript &amp; Tailwind.</p>
             <div class="project-tags">
-              <span class="tag-neutral">React</span>
-              <span class="tag-neutral">Web Portal</span>
+              <span class="tag-neutral">Next.js</span>
+              <span class="tag-neutral">TypeScript</span>
+              <span class="tag-neutral">Tailwind</span>
             </div>
             <div class="project-actions">
               <a href="https://devs-society.com" target="_blank" rel="noopener" class="text-link">
@@ -1214,7 +1216,7 @@
               <a href="work/museflow.html" class="text-link" data-track="case_study_open" data-track-label="museflow">
                 Case Study <span class="btn-arrow" aria-hidden="true">→</span>
               </a>
-              <a href="https://github.com/SajivJess/MuseFlow" target="_blank" rel="noopener" class="text-link muted">
+              <a href="https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent" target="_blank" rel="noopener" class="text-link muted">
                 GitHub ↗
               </a>
             </div>
@@ -1231,71 +1233,159 @@
           <article class="archive-card" data-spotlight data-category="backend ai-rag" data-stack="fastapi rag">
             <div class="archive-head">
               <h4>VisionGuard — Async PII Redaction</h4>
-              <span class="status-pill is-neutral">Prototype</span>
+              <span class="status-pill is-neutral">Private Prototype</span>
             </div>
             <p>Document &amp; image PII redaction via LayoutLMv3, 3-engine OCR, FastAPI, Celery &amp; Redis.</p>
             <div class="archive-foot">
               <div class="project-tags" style="margin:0;"><span class="tag-neutral">FastAPI</span><span class="tag-neutral">LayoutLMv3</span><span class="tag-neutral">Docker</span></div>
+              <a href="blog/visionguard-async-pii.html" class="text-link">Pattern Note →</a>
             </div>
           </article>
 
           <article class="archive-card" data-spotlight data-category="ai-rag backend" data-stack="fastapi rag">
             <div class="archive-head">
               <h4>Constructure AI — Project Brain</h4>
-              <span class="status-pill is-neutral">Local Prototype</span>
+              <span class="status-pill is-neutral">Private Prototype</span>
             </div>
             <p>Citation-backed construction PDF RAG &amp; schedule extraction with Next.js 14, FastAPI &amp; FAISS.</p>
             <div class="archive-foot">
               <div class="project-tags" style="margin:0;"><span class="tag-neutral">Next.js 14</span><span class="tag-neutral">FastAPI</span><span class="tag-neutral">FAISS</span></div>
-              <a href="https://github.com/SajivJess/Constructure-AI---Project-Brain" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
+              <a href="blog/constructure-ai.html" class="text-link">Pattern Note →</a>
             </div>
           </article>
 
           <article class="archive-card" data-spotlight data-category="backend" data-stack="fastapi">
             <div class="archive-head">
               <h4>HRMSPro — RBAC Suite</h4>
-              <span class="status-pill is-neutral">Completed</span>
+              <span class="status-pill is-neutral">Open Source</span>
             </div>
             <p>Multi-portal HRMS with Supabase/PostgreSQL row-level RBAC and k6 load verification.</p>
             <div class="archive-foot">
               <div class="project-tags" style="margin:0;"><span class="tag-neutral">React</span><span class="tag-neutral">Supabase</span><span class="tag-neutral">k6</span></div>
-              <a href="https://github.com/SajivJess/HRMS---Sajiv-Jess" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
+              <a href="https://github.com/SajivJess/HRMSPro-HumanResourceManagementSystem" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
             </div>
           </article>
 
           <article class="archive-card" data-spotlight data-category="ai-rag" data-stack="rag">
             <div class="archive-head">
-              <h4>Reporzo — Media Pipeline</h4>
-              <span class="status-pill is-neutral">Automation</span>
+              <h4>Reporzo SoulVerse — Media Pipeline</h4>
+              <span class="status-pill is-neutral">Open Source</span>
             </div>
-            <p>Automated news/facts-to-video pipeline using GPT-4/Gemini, Whisper &amp; FFmpeg.</p>
+            <p>Automated storytelling &amp; YouTube publishing pipeline using Python, F5-TTS, GPU FFmpeg &amp; Web UI.</p>
             <div class="archive-foot">
-              <div class="project-tags" style="margin:0;"><span class="tag-neutral">Python</span><span class="tag-neutral">Whisper</span><span class="tag-neutral">FFmpeg</span></div>
-              <a href="https://www.youtube.com/channel/UCn8j-CkGhtyrCtYg-dcsu-Q/" target="_blank" rel="noopener" class="text-link">YouTube ↗</a>
+              <div class="project-tags" style="margin:0;"><span class="tag-neutral">Python</span><span class="tag-neutral">F5-TTS</span><span class="tag-neutral">FFmpeg</span></div>
+              <a href="https://github.com/SajivJess/Reporzo-Soul-Verse-V1" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
             </div>
           </article>
 
           <article class="archive-card" data-spotlight data-category="ai-rag" data-stack="rag">
             <div class="archive-head">
               <h4>TalentScout — Screening Bot</h4>
-              <span class="status-pill is-neutral">Demo</span>
+              <span class="status-pill is-neutral">Open Source</span>
             </div>
-            <p>Role-specific technical candidate screening assistant in Python, Streamlit &amp; Gemini.</p>
+            <p>10-stage deterministic technical screening assistant in Python, Streamlit &amp; Gemini.</p>
             <div class="archive-foot">
               <div class="project-tags" style="margin:0;"><span class="tag-neutral">Python</span><span class="tag-neutral">Streamlit</span><span class="tag-neutral">Gemini</span></div>
-              <a href="https://sajiv-pgagi.streamlit.app" target="_blank" rel="noopener" class="text-link">Demo ↗</a>
+              <a href="https://github.com/SajivJess/TalentScout-HiringAssistant" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
             </div>
           </article>
 
           <article class="archive-card" data-spotlight data-category="edge-ai" data-stack="vision">
             <div class="archive-head">
               <h4>IMAI — Tele-Ophthalmology</h4>
-              <span class="status-pill is-neutral">Research</span>
+              <span class="status-pill is-neutral">Open Source Fork</span>
             </div>
-            <p>Low-cost ML eye-screening &amp; teleconsultation prototype for rural clinics.</p>
+            <p>Low-cost ML eye-screening &amp; teleconsultation prototype for underserved clinics.</p>
             <div class="archive-foot">
-              <div class="project-tags" style="margin:0;"><span class="tag-neutral">Python</span><span class="tag-neutral">Vision</span></div>
-              <a href="https://github.com/SajivJess/ImAI" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
+              <div class="project-tags" style="margin:0;"><span class="tag-neutral">Flask</span><span class="tag-neutral">EfficientNetB3</span></div>
+              <a href="https://github.com/SajivJess/ImAI-Tele-Ophthalmology-" target="_blank" rel="noopener" class="text-link">GitHub ↗</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ENGINEERING BLOG & ARCHITECTURE TEARDOWNS ===== -->
+    <section class="section" id="blog">
+      <div class="container">
+        <div class="solutions-header" data-reveal="up" style="margin-bottom:24px;">
+          <div>
+            <span class="section-eyebrow">ENGINEERING BLOG</span>
+            <h2 class="section-heading">Architecture Notes &amp; Deep Dives</h2>
+          </div>
+          <a href="blog/index.html" class="btn-secondary">
+            Browse All 14 Articles <span class="btn-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <article class="blog-featured-banner" data-reveal="up">
+          <div class="project-visual">
+            <img src="assets/images/openenv-citygrid.webp" alt="CityGrid 4x4 urban traffic simulation and multi-agent coordination interface concept" width="1200" height="675" loading="lazy" decoding="async">
+            <button type="button" class="visual-zoom-btn" data-lightbox-src="assets/images/openenv-citygrid.webp" data-lightbox-title="CityGrid Traffic Incident AI (OpenEnv)" data-lightbox-caption="Interactive OpenEnv 4×4 traffic simulation with safety guards, 40% sensor outages, and 3-agent GRPO loop." data-lightbox-alt="CityGrid 4x4 OpenEnv concept">Inspect ⤢</button>
+          </div>
+          <div>
+            <div class="project-meta-row">
+              <span class="status-pill is-live">Featured Release · OpenEnv</span>
+              <span class="project-role" style="color:var(--gold-light);">Interactive Simulator Inside</span>
+            </div>
+            <h3>CityGrid Traffic Incident AI: Deterministic Physics &amp; Multi-Agent RLAIF</h3>
+            <p>
+              Deep dive into an OpenEnv-compliant 4×4 urban traffic simulation uniting seeded physics, blind sensor outages (<code>-1</code>), collision safety guards, coalition negotiation, and GRPO feedback.
+            </p>
+            <div class="project-tags">
+              <span class="tag">OpenEnv</span>
+              <span class="tag">FastAPI</span>
+              <span class="tag">RLAIF / GRPO</span>
+              <span class="tag">BSD-3-Clause</span>
+            </div>
+            <div class="flagship-actions">
+              <a href="blog/openenv-citygrid-traffic-ai.html" class="btn-primary">
+                Read Breakdown &amp; Try Sim <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="https://github.com/SajivJess/CityGridTrafficIncidentAI-RLsimulation" target="_blank" rel="noopener" class="text-link muted">
+                GitHub ↗
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="blog-grid" data-stagger>
+          <article class="blog-card" data-spotlight>
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">RAG</span>
+            </div>
+            <h4><a href="blog/offline-rag-assistant.html">Offline RAG Without Cloud APIs: Section Chunking &amp; Line Citations</a></h4>
+            <p>How on-disk Qdrant, lazy-loaded <code>e5-small-v2</code>, and <code>llama.cpp</code> GGUF models deliver verifiable local document Q&amp;A.</p>
+            <div class="blog-card-foot">
+              <a href="blog/offline-rag-assistant.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/RAG-CHATBOT" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight>
+            <div class="blog-card-top">
+              <span class="blog-card-kind oss">Open Source · Deep Dive</span>
+              <span class="blog-card-date">AI IDE</span>
+            </div>
+            <h4><a href="blog/museflow-mobile-ai-ide.html">MuseFlow: Two-Gate Approvals &amp; Secret Boundaries on Mobile</a></h4>
+            <p>Keeping LLM keys strictly on the FastAPI host while streaming WebSocket execution and Git diffs to Flutter.</p>
+            <div class="blog-card-foot">
+              <a href="blog/museflow-mobile-ai-ide.html" class="text-link">Read Article <span class="btn-arrow">→</span></a>
+              <a href="https://github.com/SajivJess/MuseFlow-AutonomousMobileCodingAgent" target="_blank" rel="noopener" class="text-link muted">GitHub ↗</a>
+            </div>
+          </article>
+
+          <article class="blog-card" data-spotlight>
+            <div class="blog-card-top">
+              <span class="blog-card-kind priv">Private Repo · Public Note</span>
+              <span class="blog-card-date">Edge AI</span>
+            </div>
+            <h4><a href="blog/kaaval-ai.html">KAAVAL AI: Why Real-World Traffic Intelligence Belongs at the Edge</a></h4>
+            <p>High-level public architectural note on avoiding raw 24/7 cloud video uploads across distributed roadside units.</p>
+            <div class="blog-card-foot">
+              <a href="blog/kaaval-ai.html" class="text-link">Read Note <span class="btn-arrow">→</span></a>
+              <a href="blog/index.html" class="text-link muted">All 14 Posts →</a>
             </div>
           </article>
         </div>
@@ -1303,7 +1393,7 @@
     </section>
 
     <!-- ===== HOW I WORK ===== -->
-    <section class="section" id="process">
+    <section class="section section-alt" id="process">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">PROCESS &amp; ENGAGEMENT</span>
@@ -1394,7 +1484,7 @@
     </section>
 
     <!-- ===== EXPERIENCE & RECOGNITION ===== -->
-    <section class="section section-alt" id="experience">
+    <section class="section" id="experience">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">CREDENTIALS</span>
@@ -1483,7 +1573,7 @@
     </section>
 
     <!-- ===== ABOUT ===== -->
-    <section class="section" id="about">
+    <section class="section section-alt" id="about">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">ABOUT</span>
@@ -1563,7 +1653,7 @@
     </section>
 
     <!-- ===== FAQ ===== -->
-    <section class="section section-alt" id="faq">
+    <section class="section" id="faq">
       <div class="container">
         <div data-reveal="up">
           <span class="section-eyebrow">FAQ</span>
@@ -1821,6 +1911,7 @@
         <div class="footer-col">
           <h4>Navigation</h4>
           <a href="#projects">Work</a>
+          <a href="blog/index.html">Engineering Blog</a>
           <a href="#services">Services</a>
           <a href="#tech-stack">Tech Stack</a>
           <a href="#process">Process</a>
@@ -1879,7 +1970,7 @@
   <script src="assets/js/vendor/gsap.min.js" defer></script>
   <script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/js/analytics.js" defer></script>
-  <script src="assets/js/motion.js?v=5" defer></script>
-  <script src="assets/js/main.js?v=5" defer></script>
+  <script src="assets/js/motion.js?v=6" defer></script>
+  <script src="assets/js/main.js?v=6" defer></script>
 </body>
 </html>

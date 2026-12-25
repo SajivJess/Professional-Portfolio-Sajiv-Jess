@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Pathrose Marine Case Study | Sajiv Jess</title>
-  <meta name="description" content="Case study on Pathrose Marine — a six-language e-commerce platform for marine spare parts built with Flutter and localization support across English, Tamil, Hindi, Malayalam, Kannada, and Telugu.">
+  <meta name="description" content="Case study on Pathrose Marine — a six-language marine spare-parts commerce platform across 130+ Indian harbours built with Expo React Native, TypeScript, and Supabase.">
   <meta name="author" content="Sajiv Jess">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#F7F5F0">
@@ -23,8 +23,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/base.css?v=5">
-  <link rel="stylesheet" href="../assets/css/enhancements.css?v=5">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -33,9 +33,10 @@
         "@type": "SoftwareApplication",
         "name": "Pathrose Marine",
         "applicationCategory": "Multilingual E-Commerce Application",
-        "operatingSystem": "Android, iOS, Web (Flutter)",
+        "operatingSystem": "Android, iOS, Web (Expo React Native)",
+        "codeRepository": "https://github.com/SajivJess/Pathrose-Marine",
         "creator": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
-        "description": "Six-language marine spare-parts commerce platform supporting English, Tamil, Hindi, Malayalam, Kannada, and Telugu."
+        "description": "Six-language marine spare-parts commerce platform supporting English, Malayalam, Tamil, Telugu, Kannada, and Hindi across 130+ Indian harbours."
       },
       {
         "@type": "BreadcrumbList",
@@ -59,6 +60,7 @@
       <div class="navbar-center" id="navLinks">
         <a href="../index.html#projects" aria-current="page">Work</a>
         <a href="../index.html#solutions">Solutions</a>
+        <a href="../blog/index.html">Blog</a>
         <a href="../index.html#services">Services</a>
         <a href="../index.html#process">Process</a>
         <a href="../index.html#about">About</a>
@@ -80,22 +82,22 @@
           <a href="../index.html#projects">Work</a><span>/</span>
           <span>Pathrose Marine</span>
         </nav>
-        <span class="status-pill" style="margin-bottom:16px;">Freelance Build · Private Demo Available</span>
+        <span class="status-pill" style="margin-bottom:16px;">Open Source · Demo Available</span>
         <h1>Pathrose Marine — Multilingual Marine Spare-Parts Platform</h1>
         <p class="subpage-lead">
-          Cross-platform Flutter commerce application designed for coastal maritime technicians and vessel buyers across six regional languages: English, Tamil, Hindi, Malayalam, Kannada, and Telugu.
+          Mobile-first marine spare-parts storefront and inventory administration platform built with Expo React Native, TypeScript, and Supabase across six Indian languages and 130+ coastal harbours.
         </p>
 
         <div class="case-hero-media">
           <img src="../assets/images/pathrose-marine.webp" alt="Pathrose Marine multilingual smartphone and web product catalog UI" width="1200" height="675" decoding="async">
-          <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/pathrose-marine.webp" data-lightbox-title="Pathrose Marine" data-lightbox-caption="Six-language Flutter commerce application serving EN, TA, HI, ML, KN, and TE." data-lightbox-alt="Pathrose Marine multilingual product catalog">Inspect ⤢</button>
+          <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/pathrose-marine.webp" data-lightbox-title="Pathrose Marine" data-lightbox-caption="Six-language Expo React Native & Supabase commerce platform serving EN, ML, TA, TE, KN, and HI." data-lightbox-alt="Pathrose Marine multilingual product catalog">Inspect ⤢</button>
         </div>
 
         <div class="case-meta-bar">
           <div><span>Category</span><strong>Mobile &amp; Multilingual Commerce</strong></div>
-          <div><span>Status</span><strong>Private Demo Available</strong></div>
-          <div><span>Role</span><strong>Freelance Developer</strong></div>
-          <div><span>Languages</span><strong>EN · TA · HI · ML · KN · TE</strong></div>
+          <div><span>Coverage</span><strong>130+ Harbours · 6 Languages</strong></div>
+          <div><span>Role</span><strong>Developer</strong></div>
+          <div><span>Repository</span><strong><a href="https://github.com/SajivJess/Pathrose-Marine" target="_blank" rel="noopener" class="link-gold">GitHub ↗</a></strong></div>
         </div>
       </div>
     </section>
@@ -114,9 +116,9 @@
             <div class="case-block">
               <h2>Individual Contribution</h2>
               <ul>
-                <li>Engineered the cross-platform Flutter storefront UI and internationalization (i18n) workflow supporting instant switching across all 6 languages.</li>
-                <li>Structured category browsing, spare-part catalogue search, and customer order/enquiry journeys tailored for mobile usability.</li>
-                <li>Documented deployment configuration cleanly for private walkthroughs (marked Private Demo Available as no public storefront URL is exposed).</li>
+                <li>Engineered the cross-platform Expo React Native &amp; TypeScript storefront and localization engine (<code>src/i18n.ts</code>) supporting instant switching across 6 coastal languages (English, Malayalam, Tamil, Telugu, Kannada, Hindi).</li>
+                <li>Mapped 130+ coastal harbours across 13 Indian states and UTs (<code>src/constants/harbours.ts</code>) integrated with Supabase PostgreSQL &amp; Edge Functions.</li>
+                <li>Built streamlined WhatsApp &amp; Phone Call checkout flows with automated Supabase inventory and order tracking alongside a mobile Admin Portal.</li>
               </ul>
             </div>
 
@@ -138,16 +140,17 @@
             <div class="case-sidebar-card">
               <h3>Technology Stack</h3>
               <div class="project-tags">
-                <span class="tag">Flutter</span>
-                <span class="tag">Dart</span>
-                <span class="tag">i18n Localization</span>
-                <span class="tag">E-Commerce UX</span>
-                <span class="tag">Mobile &amp; Web</span>
+                <span class="tag">Expo SDK 54</span>
+                <span class="tag">React Native</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Supabase</span>
+                <span class="tag">i18n (6 Languages)</span>
               </div>
             </div>
             <div class="case-sidebar-card">
-              <h3>Request a Private Walkthrough</h3>
-              <p style="font-size:0.88rem; margin-bottom:16px;">Building a multilingual mobile or commerce product? Ask for a private demo walkthrough.</p>
+              <h3>Read Architecture Note</h3>
+              <p style="font-size:0.88rem; margin-bottom:16px;">Explore our deep-dive engineering note on harbour mapping and coastal localization.</p>
+              <a href="../blog/pathrose-marine.html" class="btn-secondary" style="width:100%; margin-bottom:10px;">Read Engineering Blog →</a>
               <a href="../index.html#contact" class="btn-primary" style="width:100%;">Request Private Demo →</a>
             </div>
             <div class="case-sidebar-card">
@@ -182,7 +185,7 @@
   <script src="../assets/js/vendor/gsap.min.js" defer></script>
   <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="../assets/js/analytics.js" defer></script>
-  <script src="../assets/js/motion.js?v=5" defer></script>
-  <script src="../assets/js/main.js?v=5" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
 </body>
 </html>

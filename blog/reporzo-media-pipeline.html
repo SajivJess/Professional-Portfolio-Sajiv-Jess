@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporzo SoulVerse Media Automation Pipeline | Sajiv Jess Blog</title>
+  <meta name="description" content="Technical architecture of SajivJess/Reporzo-Soul-Verse-V1 — 0_main_pipeline.py, content_tracker.py uniqueness control, F5-TTS voice synthesis, GPU FFmpeg video assembly, and web_ui.py.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/reporzo-media-pipeline.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="Reporzo SoulVerse: Modular Multi-Stage Story Ideation, F5-TTS &amp; FFmpeg Pipelines | Sajiv Jess">
+  <meta property="og:description" content="How to structure multi-step generative audio/video automation with uniqueness tracking, modular stages, GPU FFmpeg assembly, and web controls.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/reporzo-media-pipeline.html">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/social/portfolio-og.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Reporzo SoulVerse: Modular Multi-Stage Story Ideation, F5-TTS &amp; FFmpeg Pipelines",
+        "description": "Technical architecture of SajivJess/Reporzo-Soul-Verse-V1 — 0_main_pipeline.py, content_tracker.py uniqueness control, F5-TTS voice synthesis, GPU FFmpeg video assembly, and web_ui.py.",
+        "image": "https://studio.sajivjess.dev/assets/social/portfolio-og.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "publisher": { "@type": "Person", "name": "Sajiv Jess" },
+        "codeRepository": "https://github.com/SajivJess/Reporzo-Soul-Verse-V1",
+        "keywords": ["Python", "F5-TTS", "FFmpeg (GPU)", "YouTube Data API", "Web UI"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Reporzo SoulVerse", "item": "https://studio.sajivjess.dev/blog/reporzo-media-pipeline.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="index.html">Engineering Blog</a><span>/</span>
+          <span>Reporzo SoulVerse</span>
+        </nav>
+
+        <div class="blog-article-header" data-reveal="up">
+          <div class="blog-badge-row">
+            <span class="blog-visibility-pill is-oss">Open Source · Open-Source Repository</span>
+            <span class="tag">Python · F5-TTS · GPU FFmpeg · Web UI</span>
+          </div>
+          <h1>Reporzo SoulVerse: Modular Multi-Stage Story Ideation, F5-TTS &amp; FFmpeg Pipelines</h1>
+          <p class="subpage-lead">How to structure multi-step generative audio/video automation with uniqueness tracking, modular stages, GPU FFmpeg assembly, and web controls.</p>
+
+          <div class="blog-meta-strip">
+            <span><strong>Author:</strong> Sajiv Jess</span>
+            <span><strong>Role:</strong> Developer</span>
+            <span><strong>Repository:</strong> Reporzo-Soul-Verse-V1</span>
+            <span><strong>Published:</strong> Dec 2026</span>
+          </div>
+
+          <div class="blog-hero-actions">
+            <span class="magnetic-wrap" data-magnetic><a href="https://github.com/SajivJess/Reporzo-Soul-Verse-V1" target="_blank" rel="noopener" class="btn-primary">Inspect GitHub Repository <span class="btn-arrow" aria-hidden="true">↗</span></a></span>
+            <a href="https://www.youtube.com/channel/UCn8j-CkGhtyrCtYg-dcsu-Q/" target="_blank" rel="noopener" class="btn-secondary">View YouTube Channel ↗</a>
+            <button type="button" class="btn-secondary" data-copy-url>Copy Blog Link</button>
+          </div>
+        </div>
+        
+        
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="article-section" id="problem" data-reveal="up">
+              <span class="section-eyebrow">01 / PROBLEM &amp; CONTEXT</span>
+              <h2>Why Single-Script Media Automation Turns Into Spaghetti</h2>
+              <p>Generating repeatable multi-minute video assets spans text ideation, TTS alignment, subtitle timing, thumbnail rendering, and social publishing:</p>
+              <ul>
+                <li><strong>Topic repetition across runs:</strong> Automated ideation pipelines quickly loop over identical themes unless history tracking explicitly penalizes duplicates.</li>
+                <li><strong>Resumable expensive stages:</strong> Voice synthesis and GPU video compositing should run cleanly as inspectable pipeline steps rather than opaque monolithic scripts.</li>
+                <li><strong>Non-CLI operation:</strong> Operators need a browser dashboard (<code>web_ui.py</code>) to trigger jobs, preview assets, and approve metadata cleanly.</li>
+              </ul>
+            </div>
+
+            <div class="article-section" id="architecture" data-reveal="up">
+              <span class="section-eyebrow">02 / INTERACTIVE SYSTEM DIAGRAM</span>
+              <h2>Modular Narrative-to-YouTube Factory</h2>
+              <p>Explore the stage-by-stage orchestration inside <code>SajivJess/Reporzo-Soul-Verse-V1</code>:</p>
+
+              <div class="arch-studio" data-arch-inspector>
+                <div class="arch-studio-head">
+                  <span class="arch-studio-eyebrow">AUTOMATED MEDIA PIPELINE · INTERACTIVE VIEW</span>
+                  <span class="arch-studio-hint">Click nodes or use ← / → keys</span>
+                </div>
+
+                <div class="arch-svg-wrap">
+                  <svg class="arch-diagram-svg" viewBox="0 0 760 128" fill="none" aria-label="Interactive Reporzo SoulVerse architecture diagram">
+                    <defs>
+                      <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8C97A"/>
+                      </marker>
+                    </defs>
+                    <line x1="176" y1="63" x2="202" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="366" y1="63" x2="392" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="556" y1="63" x2="582" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    
+                    <g class="arch-svg-node is-active" data-arch-svg-node="track" aria-label="Ideation &amp; Uniqueness Guard">
+                      <rect class="node-box" x="14" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="95" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">01 · UNIQUENESS</text>
+                      <text x="95" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Story Ideation</text>
+                      <text x="95" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">content_tracker.py</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="tts" aria-label="Localized Voice Cloning &amp; Pacing">
+                      <rect class="node-box" x="204" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="285" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">02 · VOICE SYNTH</text>
+                      <text x="285" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">F5-TTS Engine</text>
+                      <text x="285" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Expressive audio</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="ffmpeg" aria-label="Visual Compositing &amp; Thumbnail Generator">
+                      <rect class="node-box" x="394" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="475" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">03 · RENDERER</text>
+                      <text x="475" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">GPU FFmpeg</text>
+                      <text x="475" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Subtitles + visuals</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="publish" aria-label="Operator Portal &amp; Automated Upload (web_ui.py)">
+                      <rect class="node-box" x="584" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="665" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">04 · WEB UI + API</text>
+                      <text x="665" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Web UI &amp; Upload</text>
+                      <text x="665" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">YouTube Data API</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="arch-node-pills" role="tablist" aria-label="Inspect architecture components">
+                  
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="true" data-arch-node="track">
+                    <span>01 · UNIQUENESS</span><strong>Story Ideation</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="tts">
+                    <span>02 · VOICE SYNTH</span><strong>F5-TTS Engine</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="ffmpeg">
+                    <span>03 · RENDERER</span><strong>GPU FFmpeg</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="publish">
+                    <span>04 · WEB UI + API</span><strong>Web UI &amp; Upload</strong>
+                  </button>
+                </div>
+
+                <div class="arch-detail-stage">
+                  
+                  <div class="arch-detail-panel" data-arch-panel="track">
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>01 · UNIQUENESS — Ideation &amp; Uniqueness Guard</h4>
+                        <p>Checks candidate story premises against stored history (<code>content_tracker.py</code>, <code>content_uniqueness.py</code>) and rephrases scripts specifically for natural spoken cadence.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Focus</span><small>Indian Gen Z micro-story &amp; episodic series themes</small></div>
+                        <div><span>Entry Point</span><small>Orchestrated cleanly from 0_main_pipeline.py.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="tts" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>02 · VOICE SYNTH — Localized Voice Cloning &amp; Pacing</h4>
+                        <p>Synthesizes voice tracks via F5-TTS with localized emotion and pacing profiles while saving intermediate WAV narration files cleanly per run.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Config Layer</span><small>Voice &amp; audio presets separated inside config/</small></div>
+                        <div><span>Benefit</span><small>Allows audio inspection before running full video render.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="ffmpeg" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>03 · RENDERER — Visual Compositing &amp; Thumbnail Generator</h4>
+                        <p>Combines background visuals, synchronized captions, and audio mixes through GPU-accelerated FFmpeg passes alongside automated thumbnail packaging.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Artifacts</span><small>Renders final video + custom thumbnails inside dedicated dirs</small></div>
+                        <div><span>Cleanup</span><small>cleanup_project.py clears staging bloat safely.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="publish" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>04 · WEB UI + API — Operator Portal &amp; Automated Upload (web_ui.py)</h4>
+                        <p>Exposes pipeline controls, SEO title/description templates, and YouTube Data API publishing behind a local web UI backed by modular dependency files.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Deps Split</span><small>requirements_web.txt vs requirements_ai.txt for clean installs</small></div>
+                        <div><span>Docs</span><small>Includes setup, web UI, thumbnail, and DigitalOcean deploy guides.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="implementation" data-reveal="up">
+              <span class="section-eyebrow">03 / ARCHITECTURE VIEWS</span>
+              <h2>Pipeline Modularity &amp; Dependency Separation</h2>
+              <div class="blog-tabs-box" data-blog-tabs>
+                <div class="blog-tabs-nav" role="tablist" aria-label="Technical breakdown views">
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="true" data-tab-target="split">1. Web vs AI Dependency Splitting</button> <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="history">2. Content Uniqueness Tracking</button>
+                </div>
+                
+                <div class="blog-tab-panel" data-tab-panel="split">
+                  <p>Separating lightweight web portal dependencies (<code>requirements_web.txt</code>) from heavy torch/TTS dependencies (<code>requirements_ai.txt</code>) prevents frontend environments from dragging unnecessary GPU packages.</p>
+                  <div class="code-card">
+                    <div class="code-card-head">
+                      <span>Repository Reference</span>
+                      <button type="button" class="copy-mini-btn" data-copy-target="code_reporzo_media_pipeline_split">Copy</button>
+                    </div>
+                    <pre id="code_reporzo_media_pipeline_split">git clone https://github.com/SajivJess/Reporzo-Soul-Verse-V1.git
+cd Reporzo-Soul-Verse-V1
+# Follow SETUP_GUIDE.md &amp; WEB_UI_GUIDE.md for staged startup</pre>
+                  </div>
+                </div>
+                <div class="blog-tab-panel" data-tab-panel="history" hidden>
+                  <p>Adding explicit persistence (<code>content_tracker.py</code>) guarantees automated generators build coherent non-repeating episode catalogs over time.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="takeaways" data-reveal="up">
+              <span class="section-eyebrow">04 / ENGINEERING LESSONS</span>
+              <h2>Key Decisions &amp; Takeaways</h2>
+              <div class="lessons-grid" data-stagger>
+                <div class="lesson-card">
+                  <span>01 / MODULARITY</span>
+                  <strong>Split Web Control Planes From Heavy AI Workers</strong>
+                  <p>Dedicated requirements files keep lightweight operator portals independent from CUDA inference installations.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>02 / PIPELINES</span>
+                  <strong>Persist Intermediate Outputs Between Heavy Steps</strong>
+                  <p>Keeping audio, captions, and video renders cleanly addressable saves expensive re-runs.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-rail">
+            <div class="rail-card" data-toc>
+              <h3>In This Note</h3>
+              <nav class="toc-list" aria-label="Article table of contents">
+                <a href="#problem">01 / Problem &amp; Context</a>
+                <a href="#architecture">02 / Interactive Diagram</a>
+                <a href="#implementation">03 / Architecture Views</a>
+                <a href="#takeaways">04 / Key Takeaways</a>
+              </nav>
+            </div>
+
+            <div class="rail-card">
+              <h3>Technology Tags</h3>
+              <div class="project-tags">
+                <span class="tag">Python</span>
+                <span class="tag">F5-TTS</span>
+                <span class="tag">FFmpeg (GPU)</span>
+                <span class="tag">YouTube Data API</span>
+                <span class="tag">Web UI</span>
+              </div>
+              <a href="https://github.com/SajivJess/Reporzo-Soul-Verse-V1" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;margin-top:8px;">Open Public Repo ↗</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>Need Similar Engineering?</h3>
+              <p style="font-size:0.86rem;margin-bottom:14px;">Partner with me on Python/FastAPI backends, RAG pipelines, or Edge Computer Vision systems.</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a Project →</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>More From the Blog</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="visionguard-async-pii.html" class="text-link">VisionGuard Async Worker Pattern →</a>
+                <a href="openenv-citygrid-traffic-ai.html" class="text-link">OpenEnv CityGrid RL Simulation →</a>
+                <a href="index.html" class="text-link muted">← All 14 Articles</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="index.html" class="link-gold">Engineering Blog</a> · <a href="../index.html">Portfolio Home</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">Reporzo SoulVerse Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/social/portfolio-og.webp" alt="Reporzo SoulVerse" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>

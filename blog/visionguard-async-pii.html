@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VisionGuard Async Document PII Redaction Pattern | Sajiv Jess Blog</title>
+  <meta name="description" content="Public architectural pattern note for VisionGuard — why document PII redaction with LayoutLMv3 and multi-engine OCR belongs in asynchronous Celery + Redis workers behind FastAPI.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/visionguard-async-pii.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="VisionGuard: Moving OCR &amp; LayoutLM PII Redaction Out of the HTTP Request Path | Sajiv Jess">
+  <meta property="og:description" content="Architectural design note on preventing FastAPI worker starvation when combining heavy multi-engine OCR and transformer pipelines using Celery and Redis queues.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/visionguard-async-pii.html">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/social/portfolio-og.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "VisionGuard: Moving OCR &amp; LayoutLM PII Redaction Out of the HTTP Request Path",
+        "description": "Public architectural pattern note for VisionGuard — why document PII redaction with LayoutLMv3 and multi-engine OCR belongs in asynchronous Celery + Redis workers behind FastAPI.",
+        "image": "https://studio.sajivjess.dev/assets/social/portfolio-og.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "publisher": { "@type": "Person", "name": "Sajiv Jess" },
+        "keywords": ["FastAPI", "Celery", "Redis", "LayoutLMv3", "Multi-Engine OCR", "Docker"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "VisionGuard", "item": "https://studio.sajivjess.dev/blog/visionguard-async-pii.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="index.html">Engineering Blog</a><span>/</span>
+          <span>VisionGuard</span>
+        </nav>
+
+        <div class="blog-article-header" data-reveal="up">
+          <div class="blog-badge-row">
+            <span class="blog-visibility-pill is-private">Private Repo · Public-Safe Note</span>
+            <span class="tag">Backend Pattern · FastAPI · Celery · Redis</span>
+          </div>
+          <h1>VisionGuard: Moving OCR &amp; LayoutLM PII Redaction Out of the HTTP Request Path</h1>
+          <p class="subpage-lead">Architectural design note on preventing FastAPI worker starvation when combining heavy multi-engine OCR and transformer pipelines using Celery and Redis queues.</p>
+
+          <div class="blog-meta-strip">
+            <span><strong>Author:</strong> Sajiv Jess</span>
+            <span><strong>Role:</strong> Developer</span>
+            <span><strong>Repository:</strong> Private Repository</span>
+            <span><strong>Published:</strong> Dec 2026</span>
+          </div>
+
+          <div class="blog-hero-actions">
+            <button type="button" class="btn-secondary" data-copy-url>Copy Blog Link</button>
+          </div>
+        </div>
+        
+        
+        <div class="privacy-boundary-note" role="note" data-reveal="up">
+          <div>
+            <strong>Confidentiality &amp; Private Repository Notice:</strong> The VisionGuard repository is private. This engineering note covers only the general architectural pattern already summarized publicly on the homepage — no private code, regex sets, API routes, or models are disclosed.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="article-section" id="problem" data-reveal="up">
+              <span class="section-eyebrow">01 / PROBLEM &amp; CONTEXT</span>
+              <h2>Why Synchronous Document ML Kills Web APIs</h2>
+              <p>Combining multi-engine OCR passes with layout-aware transformer inference (<code>LayoutLMv3</code>) takes seconds per document rather than milliseconds. Putting that work directly inside a FastAPI POST handler causes predictable failures:</p>
+              <ul>
+                <li><strong>HTTP gateway timeouts:</strong> Reverse proxies and browsers drop long-hanging connections mid-redaction on multi-page scans.</li>
+                <li><strong>Worker pool exhaustion:</strong> Two concurrent document uploads tie up synchronous/CPU workers so health checks and small API routes stall.</li>
+                <li><strong>Zero progress visibility:</strong> Without job state tracking, clients cannot tell whether a document is queued, redacting, or finished.</li>
+              </ul>
+            </div>
+
+            <div class="article-section" id="architecture" data-reveal="up">
+              <span class="section-eyebrow">02 / INTERACTIVE SYSTEM DIAGRAM</span>
+              <h2>Non-Blocking Queue Pattern (FastAPI + Celery + Redis)</h2>
+              <p>This conceptual pattern illustrates how separating ingress from inference keeps API latency flat:</p>
+
+              <div class="arch-studio" data-arch-inspector>
+                <div class="arch-studio-head">
+                  <span class="arch-studio-eyebrow">ASYNC WORKER PATTERN · PUBLIC ARCHITECTURAL NOTE</span>
+                  <span class="arch-studio-hint">Click nodes or use ← / → keys</span>
+                </div>
+
+                <div class="arch-svg-wrap">
+                  <svg class="arch-diagram-svg" viewBox="0 0 760 128" fill="none" aria-label="Interactive VisionGuard architecture diagram">
+                    <defs>
+                      <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8C97A"/>
+                      </marker>
+                    </defs>
+                    <line x1="176" y1="63" x2="202" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="366" y1="63" x2="392" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="556" y1="63" x2="582" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    
+                    <g class="arch-svg-node is-active" data-arch-svg-node="ingress" aria-label="Fast Admission &amp; File Validation">
+                      <rect class="node-box" x="14" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="95" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">01 · INGRESS</text>
+                      <text x="95" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">FastAPI Gate</text>
+                      <text x="95" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">202 Accepted + job_id</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="broker" aria-label="Celery + Redis Task Dispatch">
+                      <rect class="node-box" x="204" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="285" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">02 · BROKER</text>
+                      <text x="285" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Redis Queue</text>
+                      <text x="285" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Task scheduling</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="redact" aria-label="Multi-Engine OCR &amp; Token Redaction Concept">
+                      <rect class="node-box" x="394" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="475" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">03 · WORKER</text>
+                      <text x="475" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">OCR + LayoutLMv3</text>
+                      <text x="475" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Isolated inference</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="result" aria-label="Completed Artifact Retrieval">
+                      <rect class="node-box" x="584" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="665" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">04 · OUTPUT</text>
+                      <text x="665" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Redacted Output</text>
+                      <text x="665" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Auditable completion</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="arch-node-pills" role="tablist" aria-label="Inspect architecture components">
+                  
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="true" data-arch-node="ingress">
+                    <span>01 · INGRESS</span><strong>FastAPI Gate</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="broker">
+                    <span>02 · BROKER</span><strong>Redis Queue</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="redact">
+                    <span>03 · WORKER</span><strong>OCR + LayoutLMv3</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="result">
+                    <span>04 · OUTPUT</span><strong>Redacted Output</strong>
+                  </button>
+                </div>
+
+                <div class="arch-detail-stage">
+                  
+                  <div class="arch-detail-panel" data-arch-panel="ingress">
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>01 · INGRESS — Fast Admission &amp; File Validation</h4>
+                        <p>Validates document MIME types, enforces size limits cleanly, persists input artifacts safely, and returns a job identifier immediately instead of holding HTTP threads open.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Benefit</span><small>API p99 latency stays decoupled from document page counts</small></div>
+                        <div><span>Status</span><small>Clean polling / webhook status updates.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="broker" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>02 · BROKER — Celery + Redis Task Dispatch</h4>
+                        <p>Buffers burst upload spikes in Redis queues so dedicated CPU/GPU Celery workers consume heavy document pipelines at predictable concurrency.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Scaling</span><small>Scale worker replicas independently of web API containers</small></div>
+                        <div><span>Retry Control</span><small>Isolates transient OCR worker failures cleanly.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="redact" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>03 · WORKER — Multi-Engine OCR &amp; Token Redaction Concept</h4>
+                        <p>Combines text/bounding-box extraction with layout-aware token classification so detected PII regions can be masked deterministically before saving sanitized outputs.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Boundary</span><small>Heavy transformer weights live solely inside worker containers</small></div>
+                        <div><span>Packaging</span><small>Cleanly orchestrated via Docker.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="result" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>04 · OUTPUT — Completed Artifact Retrieval</h4>
+                        <p>Marks job status complete and makes sanitized deliverables available cleanly while keeping original PII handling isolated inside the pipeline boundary.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Privacy Note</span><small>Repo internals and detection configurations remain private</small></div>
+                        <div><span>Use Case</span><small>Fits legal, healthcare &amp; HR document pre-processing.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="implementation" data-reveal="up">
+              <span class="section-eyebrow">03 / ARCHITECTURE VIEWS</span>
+              <h2>Sync vs Async Document Pipeline Trade-Off</h2>
+              <div class="blog-tabs-box" data-blog-tabs>
+                <div class="blog-tabs-nav" role="tablist" aria-label="Technical breakdown views">
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="true" data-tab-target="sync">1. Blocking HTTP Handler vs Worker Queue</button> <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="ai-ops">2. Docker Container Separation</button>
+                </div>
+                
+                <div class="blog-tab-panel" data-tab-panel="sync">
+                  <p>Blocking HTTP handlers couple web availability directly to CPU-bound ML runtime. Offloading document pipelines onto Celery + Redis converts unpredictable timeouts into cleanly observable job states.</p>
+                </div>
+                <div class="blog-tab-panel" data-tab-panel="ai-ops" hidden>
+                  <p>Even in prototype environments, separating lightweight FastAPI ingress from heavy OCR/transformer worker images dramatically cuts rebuild times and clarifies memory limits.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="takeaways" data-reveal="up">
+              <span class="section-eyebrow">04 / ENGINEERING LESSONS</span>
+              <h2>Key Decisions &amp; Takeaways</h2>
+              <div class="lessons-grid" data-stagger>
+                <div class="lesson-card">
+                  <span>01 / QUEUES</span>
+                  <strong>Return 202 + Job ID for Any Second+ ML Task</strong>
+                  <p>Anything involving multi-engine OCR or document transformers should never block a web request thread.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>02 / CONTAINERS</span>
+                  <strong>Isolate Heavy OCR Dependencies From Web Ingress</strong>
+                  <p>Separate Docker containers keep API images slim while allowing ML workers dedicated memory footprints.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-rail">
+            <div class="rail-card" data-toc>
+              <h3>In This Note</h3>
+              <nav class="toc-list" aria-label="Article table of contents">
+                <a href="#problem">01 / Problem &amp; Context</a>
+                <a href="#architecture">02 / Interactive Diagram</a>
+                <a href="#implementation">03 / Architecture Views</a>
+                <a href="#takeaways">04 / Key Takeaways</a>
+              </nav>
+            </div>
+
+            <div class="rail-card">
+              <h3>Technology Tags</h3>
+              <div class="project-tags">
+                <span class="tag-neutral">FastAPI</span>
+                <span class="tag-neutral">Celery</span>
+                <span class="tag-neutral">Redis</span>
+                <span class="tag-neutral">LayoutLMv3</span>
+                <span class="tag-neutral">Multi-Engine OCR</span>
+                <span class="tag-neutral">Docker</span>
+              </div>
+              
+            </div>
+
+            <div class="rail-card">
+              <h3>Need Similar Engineering?</h3>
+              <p style="font-size:0.86rem;margin-bottom:14px;">Partner with me on Python/FastAPI backends, RAG pipelines, or Edge Computer Vision systems.</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a Project →</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>More From the Blog</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="../ai-automation/index.html" class="text-link">AI Workflow Automation Services →</a>
+                <a href="offline-rag-assistant.html" class="text-link">Offline RAG Chatbot Architecture →</a>
+                <a href="constructure-ai.html" class="text-link">Constructure AI Pattern Note →</a>
+                <a href="index.html" class="text-link muted">← All 14 Articles</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="index.html" class="link-gold">Engineering Blog</a> · <a href="../index.html">Portfolio Home</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">VisionGuard Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/social/portfolio-og.webp" alt="VisionGuard" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>

@@ -41,6 +41,66 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://studio.sajivjess.dev/blog/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/openenv-citygrid-traffic-ai.html</loc>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/offline-rag-assistant.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/museflow-mobile-ai-ide.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/kaaval-ai.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/victimlocator-360.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/pathrose-marine.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/npsh-developers.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/hrmspro-rbac-suite.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/visionguard-async-pii.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/constructure-ai.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/talentscout-hiring-assistant.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/reporzo-media-pipeline.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/imai-tele-ophthalmology.html</loc>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://studio.sajivjess.dev/blog/devs-technical-society.html</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://studio.sajivjess.dev/llms.txt</loc>
     <priority>0.6</priority>
   </url>

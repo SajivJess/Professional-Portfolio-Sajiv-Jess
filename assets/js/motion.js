@@ -163,47 +163,47 @@
       }
     }
 
-    // Generic section reveals
+    // Generic section reveals (keep horizontal slides subtle & desktop/tablet only to prevent mobile overflow)
+    const isNarrowMobile = window.matchMedia("(max-width: 640px)").matches;
     gsap.utils.toArray("[data-reveal]").forEach((element) => {
-      let initial = { autoAlpha: 0, y: MOTION.reveal.y };
+      let initial = { autoAlpha: 0, y: isNarrowMobile ? 16 : MOTION.reveal.y };
       const direction = element.dataset.reveal;
-      if (direction === "left") initial = { autoAlpha: 0, x: -MOTION.reveal.x };
-      if (direction === "right") initial = { autoAlpha: 0, x: MOTION.reveal.x };
+      if (!isNarrowMobile && direction === "left") initial = { autoAlpha: 0, x: -MOTION.reveal.x };
+      if (!isNarrowMobile && direction === "right") initial = { autoAlpha: 0, x: MOTION.reveal.x };
 
       gsap.fromTo(element, initial, {
         autoAlpha: 1,
         x: 0,
         y: 0,
-        duration: MOTION.reveal.duration,
+        duration: 0.56,
         ease: MOTION.reveal.ease,
         scrollTrigger: {
           trigger: element,
-          start: "top 88%",
+          start: "top 94%",
           once: true,
         },
       });
     });
 
-    // Staggered card groups
+    // Staggered card groups using per-viewport batching so tall grids (e.g. 14 blog cards) reveal cleanly row by row
     gsap.utils.toArray("[data-stagger]").forEach((group) => {
       const items = Array.from(group.children);
       if (!items.length) return;
-      gsap.fromTo(
-        items,
-        { autoAlpha: 0, y: MOTION.stagger.y },
-        {
-          autoAlpha: 1,
-          y: 0,
-          duration: MOTION.stagger.duration,
-          stagger: MOTION.stagger.step,
-          ease: MOTION.stagger.ease,
-          scrollTrigger: {
-            trigger: group,
-            start: "top 86%",
-            once: true,
-          },
-        }
-      );
+      gsap.set(items, { autoAlpha: 0, y: 18 });
+      ScrollTrigger.batch(items, {
+        start: "top 94%",
+        once: true,
+        onEnter: (batch) => {
+          gsap.to(batch, {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: MOTION.stagger.ease,
+            overwrite: true,
+          });
+        },
+      });
     });
 
     // Project visual reveal

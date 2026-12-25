@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pathrose Marine 6-Language Harbour Commerce | Sajiv Jess Blog</title>
+  <meta name="description" content="Technical walkthrough of SajivJess/Pathrose-Marine — Expo SDK 54 React Native, TypeScript, Supabase backend, 6-language coastal localization (src/i18n.ts), and 130+ Indian harbour mapping.">
+  <meta name="author" content="Sajiv Jess">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#F7F5F0">
+  <link rel="canonical" href="https://studio.sajivjess.dev/blog/pathrose-marine.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Sajiv Jess — Engineering Blog">
+  <meta property="og:title" content="Pathrose Marine: Localization Across 6 Coastal Languages &amp; 130+ Indian Harbours | Sajiv Jess">
+  <meta property="og:description" content="Engineering a mobile marine spare-parts platform in Expo React Native, TypeScript, and Supabase for vessel operators and mechanics across coastal landing centres.">
+  <meta property="og:url" content="https://studio.sajivjess.dev/blog/pathrose-marine.html">
+  <meta property="og:image" content="https://studio.sajivjess.dev/assets/images/pathrose-marine.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="../assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="../assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icon-192x192.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png">
+  <link rel="manifest" href="../assets/site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/base.css?v=6">
+  <link rel="stylesheet" href="../assets/css/enhancements.css?v=6">
+  <link rel="stylesheet" href="../assets/css/blog.css?v=6">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "Pathrose Marine: Localization Across 6 Coastal Languages &amp; 130+ Indian Harbours",
+        "description": "Technical walkthrough of SajivJess/Pathrose-Marine — Expo SDK 54 React Native, TypeScript, Supabase backend, 6-language coastal localization (src/i18n.ts), and 130+ Indian harbour mapping.",
+        "image": "https://studio.sajivjess.dev/assets/images/pathrose-marine.webp",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "author": { "@type": "Person", "name": "Sajiv Jess", "url": "https://studio.sajivjess.dev/" },
+        "publisher": { "@type": "Person", "name": "Sajiv Jess" },
+        "codeRepository": "https://github.com/SajivJess/Pathrose-Marine",
+        "keywords": ["Expo SDK 54", "React Native", "TypeScript", "Supabase", "i18n (6 Languages)"]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://studio.sajivjess.dev/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://studio.sajivjess.dev/blog/" },
+          { "@type": "ListItem", "position": 3, "name": "Pathrose Marine", "item": "https://studio.sajivjess.dev/blog/pathrose-marine.html" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+
+  <nav class="navbar" id="navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a href="../index.html" class="navbar-brand"><span class="brand-mark" aria-hidden="true">SJ</span><span>Sajiv Jess</span></a>
+      <div class="navbar-center" id="navLinks">
+        <a href="../index.html#projects">Work</a>
+        <a href="../index.html#solutions">Solutions</a>
+        <a href="index.html" aria-current="page">Blog</a>
+        <a href="../index.html#services">Services</a>
+        <a href="../index.html#process">Process</a>
+        <a href="../index.html#about">About</a>
+        <a href="../index.html#contact">Contact</a>
+        <a href="../index.html#contact" class="mobile-menu-cta">Discuss a Project →</a>
+      </div>
+      <div class="navbar-right">
+        <a href="../index.html#contact" class="btn-primary nav-cta">Discuss a Project</a>
+        <button class="hamburger" id="hamburger" type="button" aria-label="Toggle navigation" aria-controls="navLinks" aria-expanded="false"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main-content">
+    <section class="blog-article-hero">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a><span>/</span>
+          <a href="index.html">Engineering Blog</a><span>/</span>
+          <span>Pathrose Marine</span>
+        </nav>
+
+        <div class="blog-article-header" data-reveal="up">
+          <div class="blog-badge-row">
+            <span class="blog-visibility-pill is-oss">Open Source · Open-Source Repository</span>
+            <span class="tag">Expo React Native · TypeScript · Supabase</span>
+          </div>
+          <h1>Pathrose Marine: Localization Across 6 Coastal Languages &amp; 130+ Indian Harbours</h1>
+          <p class="subpage-lead">Engineering a mobile marine spare-parts platform in Expo React Native, TypeScript, and Supabase for vessel operators and mechanics across coastal landing centres.</p>
+
+          <div class="blog-meta-strip">
+            <span><strong>Author:</strong> Sajiv Jess</span>
+            <span><strong>Role:</strong> Developer</span>
+            <span><strong>Repository:</strong> Pathrose-Marine</span>
+            <span><strong>Published:</strong> Dec 2026</span>
+          </div>
+
+          <div class="blog-hero-actions">
+            <span class="magnetic-wrap" data-magnetic><a href="https://github.com/SajivJess/Pathrose-Marine" target="_blank" rel="noopener" class="btn-primary">Inspect GitHub Repository <span class="btn-arrow" aria-hidden="true">↗</span></a></span>
+            <a href="../work/pathrose-marine.html" class="btn-secondary">View Case Study →</a>
+            <button type="button" class="btn-secondary" data-copy-url>Copy Blog Link</button>
+          </div>
+        </div>
+        
+        <div class="case-hero-media" data-reveal="up">
+          <img src="../assets/images/pathrose-marine.webp" alt="Pathrose Marine multilingual product catalogue and harbour storefront interface" width="1200" height="675" decoding="async">
+          <button type="button" class="visual-zoom-btn" data-lightbox-src="../assets/images/pathrose-marine.webp" data-lightbox-title="Pathrose Marine" data-lightbox-caption="Engineering a mobile marine spare-parts platform in Expo React Native, TypeScript, and Supabase for vessel operators and mechanics across coastal landing centres." data-lightbox-alt="Pathrose Marine multilingual product catalogue and harbour storefront interface">Inspect ⤢</button>
+        </div>
+        
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="article-layout">
+          <article class="article-body">
+            <div class="article-section" id="problem" data-reveal="up">
+              <span class="section-eyebrow">01 / PROBLEM &amp; CONTEXT</span>
+              <h2>Why Generic English E-Commerce Fails at Coastal Harbours</h2>
+              <p>Boat mechanics, fleet owners, and fishermen ordering urgent engine hardware, lubricants, and marine safety gear rarely want complex card-gateway forms in unfamiliar technical English:</p>
+              <ul>
+                <li><strong>Regional script diversity:</strong> Buyers operate across South and West coastal states speaking Malayalam, Tamil, Telugu, Kannada, Hindi, and English.</li>
+                <li><strong>Harbour-level logistics:</strong> Standard pincode forms miss local landing centres and fisheries harbours where vessels actually dock.</li>
+                <li><strong>Slow form friction:</strong> On poor coastal mobile signal, quick WhatsApp and direct Call checkout handoffs convert better than heavy multi-step checkouts.</li>
+              </ul>
+            </div>
+
+            <div class="article-section" id="architecture" data-reveal="up">
+              <span class="section-eyebrow">02 / INTERACTIVE SYSTEM DIAGRAM</span>
+              <h2>Localized Harbour Storefront Architecture</h2>
+              <p>Explore the frontend localization, harbour registry, Supabase data layer, and checkout workflow inside <code>SajivJess/Pathrose-Marine</code>:</p>
+
+              <div class="arch-studio" data-arch-inspector>
+                <div class="arch-studio-head">
+                  <span class="arch-studio-eyebrow">MULTILINGUAL COMMERCE · INTERACTIVE FLOW</span>
+                  <span class="arch-studio-hint">Click nodes or use ← / → keys</span>
+                </div>
+
+                <div class="arch-svg-wrap">
+                  <svg class="arch-diagram-svg" viewBox="0 0 760 128" fill="none" aria-label="Interactive Pathrose Marine architecture diagram">
+                    <defs>
+                      <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                        <path d="M 0 1 L 10 5 L 0 9 z" fill="#E8C97A"/>
+                      </marker>
+                    </defs>
+                    <line x1="176" y1="63" x2="202" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="366" y1="63" x2="392" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    <line x1="556" y1="63" x2="582" y2="63" stroke="#E8C97A" stroke-width="1.8" class="arch-pulse-line" marker-end="url(#arrowGold)"/>
+                    
+                    <g class="arch-svg-node is-active" data-arch-svg-node="i18n" aria-label="Zero-Friction Regional Switcher (EN/ML/TA/TE/KN/HI)">
+                      <rect class="node-box" x="14" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="95" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">01 · I18N ENGINE</text>
+                      <text x="95" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">6-Language UI</text>
+                      <text x="95" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">src/i18n.ts</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="harbours" aria-label="Coastal Geography Across 13 States &amp; UTs">
+                      <rect class="node-box" x="204" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="285" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">02 · HARBOUR DATA</text>
+                      <text x="285" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">130+ Harbours</text>
+                      <text x="285" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">src/constants/harbours.ts</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="supabase" aria-label="Supabase Database &amp; Edge Functions">
+                      <rect class="node-box" x="394" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="475" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">03 · SUPABASE</text>
+                      <text x="475" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">Postgres + Edge</text>
+                      <text x="475" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Inventory &amp; Orders</text>
+                    </g>
+                    <g class="arch-svg-node" data-arch-svg-node="checkout" aria-label="Prefilled WhatsApp &amp; Call Order Routing">
+                      <rect class="node-box" x="584" y="22" width="162" height="82" rx="12" fill="#1A1D26" stroke="#C49338" stroke-opacity="0.5"/>
+                      <text x="665" y="46" text-anchor="middle" fill="#E8C97A" font-family="JetBrains Mono, monospace" font-size="9.5">04 · HANDOFF</text>
+                      <text x="665" y="66" text-anchor="middle" fill="#F7F5F0" font-family="Sora, sans-serif" font-size="12.5" font-weight="600">WhatsApp &amp; Call</text>
+                      <text x="665" y="86" text-anchor="middle" fill="#A9ADB8" font-family="Inter, sans-serif" font-size="9.5">Field-ready conversion</text>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="arch-node-pills" role="tablist" aria-label="Inspect architecture components">
+                  
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="true" data-arch-node="i18n">
+                    <span>01 · I18N ENGINE</span><strong>6-Language UI</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="harbours">
+                    <span>02 · HARBOUR DATA</span><strong>130+ Harbours</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="supabase">
+                    <span>03 · SUPABASE</span><strong>Postgres + Edge</strong>
+                  </button>
+                  <button type="button" class="arch-pill-btn" role="tab" aria-selected="false" data-arch-node="checkout">
+                    <span>04 · HANDOFF</span><strong>WhatsApp &amp; Call</strong>
+                  </button>
+                </div>
+
+                <div class="arch-detail-stage">
+                  
+                  <div class="arch-detail-panel" data-arch-panel="i18n">
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>01 · I18N ENGINE — Zero-Friction Regional Switcher (EN/ML/TA/TE/KN/HI)</h4>
+                        <p>Translates navigation, categories, labels, and checkout prompts across English, Malayalam, Tamil, Telugu, Kannada, and Hindi so coastal crews browse comfortably in their native script.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Onboarding</span><small>10-digit Indian phone sign-in + immediate language &amp; harbour pick</small></div>
+                        <div><span>Stack</span><small>Expo 54 · React Native 0.81 · TypeScript 5.9.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="harbours" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>02 · HARBOUR DATA — Coastal Geography Across 13 States &amp; UTs</h4>
+                        <p>Curated harbour directory spanning Gujarat to West Bengal and island territories (Lakshadweep, Andaman &amp; Nicobar, Daman &amp; Diu) driving location-relevant product visibility.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Coverage</span><small>130+ landing centres across 13 coastal states &amp; UTs</small></div>
+                        <div><span>Filtering</span><small>Supports localized harbour labels &amp; stock context.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="supabase" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>03 · SUPABASE — Supabase Database &amp; Edge Functions</h4>
+                        <p>Stores categorized spare-part inventory (propulsion, batteries, wiring, life-saving gear), stock counts, pinned promotions, customer records, and order histories cleanly.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Admin Portal</span><small>Mobile admin portal manages inventory, promos &amp; push alerts</small></div>
+                        <div><span>Order Tracking</span><small>Synchronizes WhatsApp / Phone order logs automatically.</small></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="arch-detail-panel" data-arch-panel="checkout" hidden>
+                    <div class="arch-detail-grid">
+                      <div>
+                        <h4>04 · HANDOFF — Prefilled WhatsApp &amp; Call Order Routing</h4>
+                        <p>Constructs structured, itemized WhatsApp carts and direct telephone handoffs tailored to coastal network constraints while keeping backend order status records synchronized.</p>
+                      </div>
+                      <div class="arch-detail-meta">
+                        <div><span>Resilience</span><small>Works reliably over intermittent dockside cellular data</small></div>
+                        <div><span>Deployment</span><small>Expo EAS / Android builds (Private Demo Available).</small></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="implementation" data-reveal="up">
+              <span class="section-eyebrow">03 / ARCHITECTURE VIEWS</span>
+              <h2>Engineering Decisions for Multilingual Mobile Apps</h2>
+              <div class="blog-tabs-box" data-blog-tabs>
+                <div class="blog-tabs-nav" role="tablist" aria-label="Technical breakdown views">
+                  <button type="button" class="blog-tab-btn" role="tab" aria-selected="true" data-tab-target="localization">1. Multi-Script Layout Tolerance</button> <button type="button" class="blog-tab-btn" role="tab" aria-selected="false" data-tab-target="orders">2. Hybrid Messaging + Database Orders</button>
+                </div>
+                
+                <div class="blog-tab-panel" data-tab-panel="localization">
+                  <p>Indic scripts (Malayalam, Tamil, Telugu, Kannada, Hindi) expand button widths and line heights significantly compared to English. Typing keys strictly in TypeScript + allowing flexible wrapping keeps cards legible across all 6 locales.</p>
+                </div>
+                <div class="blog-tab-panel" data-tab-panel="orders" hidden>
+                  <p>Letting mechanics tap straight into a prefilled WhatsApp enquiry while simultaneously recording an order row in Supabase gives small maritime suppliers human responsiveness without losing inventory auditability.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="article-section" id="takeaways" data-reveal="up">
+              <span class="section-eyebrow">04 / ENGINEERING LESSONS</span>
+              <h2>Key Decisions &amp; Takeaways</h2>
+              <div class="lessons-grid" data-stagger>
+                <div class="lesson-card">
+                  <span>01 / UX CONTEXT</span>
+                  <strong>Model Real Domain Units Instead of Pincodes</strong>
+                  <p>Mapping 130+ coastal harbours made discovery natural for mechanics who think in landing centres rather than postal zones.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>02 / CHECKOUT</span>
+                  <strong>Match Checkout to Bandwidth &amp; Trust</strong>
+                  <p>In regional B2B trades, prefilled WhatsApp + Phone call triggers backed by DB logging outperform rigid card-only carts.</p>
+                </div>
+                <div class="lesson-card">
+                  <span>03 / TYPESCRIPT</span>
+                  <strong>Keep Translation Keys Type-Checked</strong>
+                  <p>Centralized typed translation dictionaries catch missing Tamil or Malayalam strings before production builds ship.</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <aside class="article-rail">
+            <div class="rail-card" data-toc>
+              <h3>In This Note</h3>
+              <nav class="toc-list" aria-label="Article table of contents">
+                <a href="#problem">01 / Problem &amp; Context</a>
+                <a href="#architecture">02 / Interactive Diagram</a>
+                <a href="#implementation">03 / Architecture Views</a>
+                <a href="#takeaways">04 / Key Takeaways</a>
+              </nav>
+            </div>
+
+            <div class="rail-card">
+              <h3>Technology Tags</h3>
+              <div class="project-tags">
+                <span class="tag">Expo SDK 54</span>
+                <span class="tag">React Native</span>
+                <span class="tag">TypeScript</span>
+                <span class="tag">Supabase</span>
+                <span class="tag">i18n (6 Languages)</span>
+              </div>
+              <a href="https://github.com/SajivJess/Pathrose-Marine" target="_blank" rel="noopener" class="btn-secondary" style="width:100%;margin-top:8px;">Open Public Repo ↗</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>Need Similar Engineering?</h3>
+              <p style="font-size:0.86rem;margin-bottom:14px;">Partner with me on Python/FastAPI backends, RAG pipelines, or Edge Computer Vision systems.</p>
+              <a href="../index.html#contact" class="btn-primary" style="width:100%;">Discuss a Project →</a>
+            </div>
+
+            <div class="rail-card">
+              <h3>More From the Blog</h3>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <a href="hrmspro-rbac-suite.html" class="text-link">HRMSPro Supabase RBAC →</a>
+                <a href="npsh-developers.html" class="text-link">NPSH Developers Case Note →</a>
+                <a href="../work/pathrose-marine.html" class="text-link">Pathrose Marine Case Study →</a>
+                <a href="index.html" class="text-link muted">← All 14 Articles</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <p>© 2026 Sajiv Jess · <a href="index.html" class="link-gold">Engineering Blog</a> · <a href="../index.html">Portfolio Home</a></p>
+        <p><a href="mailto:sajiv2580@gmail.com">sajiv2580@gmail.com</a></p>
+      </div>
+    </div>
+  </footer>
+  <div class="lightbox" id="imageLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" hidden>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header"><div class="lightbox-title" id="lightboxTitle">Pathrose Marine Preview</div><button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close image preview">×</button></div>
+      <div class="lightbox-media"><img id="lightboxImg" src="../assets/images/pathrose-marine.webp" alt="Pathrose Marine" width="1200" height="675"></div>
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
+  <button class="back-to-top" id="backToTop" aria-label="Back to top" type="button">↑</button>
+  <script src="../assets/js/vendor/gsap.min.js" defer></script>
+  <script src="../assets/js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../assets/js/analytics.js" defer></script>
+  <script src="../assets/js/motion.js?v=6" defer></script>
+  <script src="../assets/js/main.js?v=6" defer></script>
+  <script src="../assets/js/blog.js?v=6" defer></script>
+</body>
+</html>
